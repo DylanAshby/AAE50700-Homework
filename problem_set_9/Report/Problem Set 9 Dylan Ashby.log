@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.3)  16 NOV 2026 12:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.3)  16 NOV 2026 23:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -526,61 +526,51 @@ Underfull \hbox (badness 10000) in paragraph at lines 160--161
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 172--173
-
- []
-
-Package mdframed Info: Not enough space on this page on input line 178.
+Package mdframed Info: Not enough space on this page on input line 176.
 [3]
-Package mdframed Info: Not enough space on this page on input line 178.
- [4]
-Underfull \hbox (badness 10000) in paragraph at lines 197--199
-
- []
-
-[5] [6] [7] [8] [9]
+Package mdframed Info: Not enough space on this page on input line 176.
+ [4] [5] [6] [7] [8] [9]
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 367.
-Package mdframed Info: Not enough space on this page on input line 372.
+(mdframed)              on input line 364.
+Package mdframed Info: Not enough space on this page on input line 369.
 
-Underfull \hbox (badness 10000) in paragraph at lines 379--381
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 382--383
+Underfull \hbox (badness 10000) in paragraph at lines 376--378
 
  []
 
 
-Overfull \hbox (8.32124pt too wide) in paragraph at lines 415--417
-\OT1/cmr/bx/n/10 DO I NEED TO PROVE HAMIL-TO-NIAN EQUALS WHATS GIVEN? 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 415--417
+Underfull \hbox (badness 10000) in paragraph at lines 379--380
 
  []
 
 [10]
-Underfull \hbox (badness 10000) in paragraph at lines 426--427
+Underfull \hbox (badness 10000) in paragraph at lines 430--432
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 445--446
+Overfull \hbox (6.95114pt too wide) detected at line 451
+[]\OMS/cmsy/m/n/10 k[] ^^B []k[] \OT1/cmr/m/n/10 = [] = [] = \OML/cmm/m/it/10 r
+[][]
+ []
+
+[11]
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 475.
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--485
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 447--448
+Underfull \hbox (badness 10000) in paragraph at lines 486--487
 
  []
 
 
-Overfull \hbox (20.11427pt too wide) detected at line 457
+Overfull \hbox (20.11427pt too wide) detected at line 496
 []\OML/cmm/m/it/10 L[] \OT1/cmr/m/n/10 = []   =[]\OMS/cmsy/m/n/10 )   [] \OT1/c
 mr/m/n/10 = []   =[]\OMS/cmsy/m/n/10 )   ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 H
  \OT1/cmr/m/n/10 = []   =[]\OMS/cmsy/m/n/10 )   \OML/cmm/m/it/10 H \OT1/cmr/m/n
@@ -589,288 +579,437 @@ mr/m/n/10 = []   =[]\OMS/cmsy/m/n/10 )   ^^@\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 H
 
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 459.
-[11]
-Package mdframed Info: Not enough space on this page on input line 479.
+(mdframed)              on input line 498.
+[12]
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 486.
- [12]
+(mdframed)              on input line 525.
+ [13]
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 496.
+(mdframed)              on input line 535.
 
-Underfull \hbox (badness 10000) in paragraph at lines 503--504
-
- []
-
-Package mdframed Info: Not enough space on this page on input line 506.
-[13]
-Underfull \hbox (badness 10000) in paragraph at lines 512--513
+Underfull \hbox (badness 10000) in paragraph at lines 542--543
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 538--539
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 540--541
-
- []
-
+Package mdframed Info: Not enough space on this page on input line 545.
 [14]
-Overfull \hbox (31.17386pt too wide) detected at line 578
-[][] [] \OT1/cmr/m/n/10 = [][] [] = [] [] = [] [] = [][]
+Underfull \hbox (badness 10000) in paragraph at lines 551--552
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 577--578
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 579--580
+
  []
 
 [15]
-Package mdframed Info: mdframed detected package amsthm 
- changed the theorem header of amsthm
-(mdframed)              on input line 592.
-Package mdframed Info: Not enough space on this page on input line 602.
-
-Underfull \hbox (badness 10000) in paragraph at lines 606--607
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 608--609
-
- []
-
-
-Overfull \hbox (11.8161pt too wide) detected at line 646
-[]
+Overfull \hbox (31.17386pt too wide) detected at line 617
+[][] [] \OT1/cmr/m/n/10 = [][] [] = [] [] = [] [] = [][]
  []
 
 [16]
-Overfull \hbox (28.00073pt too wide) detected at line 655
-[]
- []
-
-
-Overfull \hbox (71.08032pt too wide) detected at line 677
-[]
- []
-
-[17] [18]
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 724.
+(mdframed)              on input line 631.
+Package mdframed Info: Not enough space on this page on input line 641.
 
-Underfull \hbox (badness 10000) in paragraph at lines 747--748
+Underfull \hbox (badness 10000) in paragraph at lines 645--646
 
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 647--648
+
+ []
+
+
+Overfull \hbox (11.8161pt too wide) detected at line 685
+[]
+ []
+
+[17]
+Overfull \hbox (28.00073pt too wide) detected at line 694
+[]
+ []
+
+
+Overfull \hbox (71.08032pt too wide) detected at line 716
+[]
+ []
+
+[18] [19]
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 758.
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 771.
+
+Underfull \hbox (badness 10000) in paragraph at lines 794--795
+
+ []
+
+[20]
 LaTeX Font Info:    Trying to load font information for OMS+cmr on input line 7
-51.
-(/usr/share/texlive/texmf-dist/tex/latex/base/omscmr.fd
+98.
+ (/usr/share/texlive/texmf-dist/tex/latex/base/omscmr.fd
 File: omscmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OMS/cmr/bx/n' in size <10> not available
-(Font)              Font shape `OMS/cmsy/b/n' tried instead on input line 751.
- [19{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 755--756
+(Font)              Font shape `OMS/cmsy/b/n' tried instead on input line 798.
+
+Underfull \hbox (badness 10000) in paragraph at lines 802--803
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 764--766
+Underfull \hbox (badness 10000) in paragraph at lines 811--813
 
  []
 
 
-Overfull \hbox (33.38242pt too wide) detected at line 770
+Overfull \hbox (33.38242pt too wide) detected at line 817
 []\OML/cmm/m/it/10 T[] \OT1/cmr/m/n/10 = [] = [] = 2\OML/cmm/m/it/10 :\OT1/cmr/
 m/n/10 3573912135 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 10[] s \OMS/cmsy/m/n/10 
 ^^B [] ^^Y \OT1/cmr/m/n/10 27\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 28 []
  []
 
-[20]
+[21{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
 
-LaTeX Font Warning: Command \footnotesize invalid in math mode on input line 84
-2.
-
-
-LaTeX Font Warning: Command \normalsize invalid in math mode on input line 863.
+LaTeX Font Warning: Command \footnotesize invalid in math mode on input line 88
+9.
 
 
+LaTeX Font Warning: Command \normalsize invalid in math mode on input line 910.
 
-Underfull \hbox (badness 10000) in paragraph at lines 864--866
 
- []
 
-[21]
-Overfull \hbox (1.74622pt too wide) detected at line 988
-[]
+Underfull \hbox (badness 10000) in paragraph at lines 911--913
+
  []
 
 [22]
-Underfull \hbox (badness 10000) in paragraph at lines 998--999
+Overfull \hbox (1.74622pt too wide) detected at line 1035
+[]
+ []
+
+[23]
+Underfull \hbox (badness 10000) in paragraph at lines 1045--1046
 
  []
 
-<b3_trajectory_3d.png, id=97, 803.1606pt x 562.0197pt>
+<b3_trajectory_3d.png, id=100, 803.1606pt x 562.0197pt>
 File: b3_trajectory_3d.png Graphic file (type png)
 <use b3_trajectory_3d.png>
-Package pdftex.def Info: b3_trajectory_3d.png  used on input line 1005.
+Package pdftex.def Info: b3_trajectory_3d.png  used on input line 1052.
 (pdftex.def)             Requested size: 165.59853pt x 115.8751pt.
-<b3_trajectory_topdown.png, id=98, 693.3102pt x 594.3003pt>
+<b3_trajectory_topdown.png, id=101, 693.3102pt x 594.3003pt>
 File: b3_trajectory_topdown.png Graphic file (type png)
 <use b3_trajectory_topdown.png>
-Package pdftex.def Info: b3_trajectory_topdown.png  used on input line 1012.
+Package pdftex.def Info: b3_trajectory_topdown.png  used on input line 1059.
 (pdftex.def)             Requested size: 165.59853pt x 141.94579pt.
-<b3_trajectory_edgeon_xz.png, id=99, 880.9713pt x 411.939pt>
+<b3_trajectory_edgeon_xz.png, id=102, 880.9713pt x 411.939pt>
 File: b3_trajectory_edgeon_xz.png Graphic file (type png)
 <use b3_trajectory_edgeon_xz.png>
-Package pdftex.def Info: b3_trajectory_edgeon_xz.png  used on input line 1019.
+Package pdftex.def Info: b3_trajectory_edgeon_xz.png  used on input line 1066.
 (pdftex.def)             Requested size: 165.59853pt x 77.43321pt.
-<b3_trajectory_edgeon_yz.png, id=100, 880.7304pt x 420.8523pt>
+<b3_trajectory_edgeon_yz.png, id=103, 880.7304pt x 420.8523pt>
 File: b3_trajectory_edgeon_yz.png Graphic file (type png)
 <use b3_trajectory_edgeon_yz.png>
-Package pdftex.def Info: b3_trajectory_edgeon_yz.png  used on input line 1026.
+Package pdftex.def Info: b3_trajectory_edgeon_yz.png  used on input line 1073.
 (pdftex.def)             Requested size: 165.59853pt x 79.12794pt.
-[23 <./b3_trajectory_3d.png (PNG copy)> <./b3_trajectory_topdown.png (PNG copy)
-> <./b3_trajectory_edgeon_xz.png (PNG copy)> <./b3_trajectory_edgeon_yz.png (PN
-G copy)>]
-<b3_q.png, id=106, 868.2036pt x 588.0369pt>
+[24]
+<b3_q.png, id=108, 868.2036pt x 588.0369pt>
 File: b3_q.png Graphic file (type png)
 <use b3_q.png>
-Package pdftex.def Info: b3_q.png  used on input line 1039.
+Package pdftex.def Info: b3_q.png  used on input line 1084.
 (pdftex.def)             Requested size: 310.4979pt x 210.30234pt.
-<b3_p.png, id=107, 868.2036pt x 595.2639pt>
+<b3_p.png, id=109, 868.2036pt x 595.2639pt>
 File: b3_p.png Graphic file (type png)
 <use b3_p.png>
-Package pdftex.def Info: b3_p.png  used on input line 1047.
+Package pdftex.def Info: b3_p.png  used on input line 1092.
 (pdftex.def)             Requested size: 310.4979pt x 212.88698pt.
-<b3_H.png, id=108, 884.5848pt x 595.7457pt>
+ [25 <./b3_trajectory_3d.png (PNG copy)> <./b3_trajectory_topdown.png (PNG copy
+)> <./b3_trajectory_edgeon_xz.png (PNG copy)> <./b3_trajectory_edgeon_yz.png (P
+NG copy)> <./b3_q.png (PNG copy)>]
+<b3_H.png, id=115, 884.5848pt x 595.7457pt>
 File: b3_H.png Graphic file (type png)
 <use b3_H.png>
-Package pdftex.def Info: b3_H.png  used on input line 1055.
+Package pdftex.def Info: b3_H.png  used on input line 1100.
 (pdftex.def)             Requested size: 310.4979pt x 209.11407pt.
- [24 <./b3_q.png (PNG copy)> <./b3_p.png (PNG copy)>]
-<b3_Hhat.png, id=113, 872.058pt x 595.5048pt>
+<b3_Hhat.png, id=116, 872.058pt x 595.5048pt>
 File: b3_Hhat.png Graphic file (type png)
 <use b3_Hhat.png>
-Package pdftex.def Info: b3_Hhat.png  used on input line 1063.
+Package pdftex.def Info: b3_Hhat.png  used on input line 1108.
 (pdftex.def)             Requested size: 310.4979pt x 212.02812pt.
- [25 <./b3_H.png (PNG copy)> <./b3_Hhat.png (PNG copy)>]
+ [26 <./b3_p.png (PNG copy)> <./b3_H.png (PNG copy)>]
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 1070.
+(mdframed)              on input line 1113.
 
-Underfull \hbox (badness 10000) in paragraph at lines 1071--1072
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1084--1086
+Underfull \hbox (badness 10000) in paragraph at lines 1114--1115
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1087--1088
-
- []
-
-Package mdframed Info: Not enough space on this page on input line 1090.
-[26]
-Underfull \hbox (badness 10000) in paragraph at lines 1094--1095
+Underfull \hbox (badness 10000) in paragraph at lines 1127--1129
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1096--1097
+Underfull \hbox (badness 10000) in paragraph at lines 1130--1131
 
  []
 
+Package mdframed Info: Box was splittet wrong
+ starting loop to iterate the splitting point
+(mdframed)              on input line 1133.
+[27 <./b3_Hhat.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 1137--1138
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1139--1140
+
+ []
+
+[28]
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 1126.
-Package mdframed Info: Not enough space on this page on input line 1143.
-[27]
-Package mdframed Info: Not enough space on this page on input line 1143.
-<b4_trajectory_3d.png, id=123, 803.1606pt x 562.0197pt>
+(mdframed)              on input line 1169.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1188--1189
+
+ []
+
+<b4_trajectory_3d.png, id=126, 803.1606pt x 562.0197pt>
 File: b4_trajectory_3d.png Graphic file (type png)
 <use b4_trajectory_3d.png>
-Package pdftex.def Info: b4_trajectory_3d.png  used on input line 1152.
+Package pdftex.def Info: b4_trajectory_3d.png  used on input line 1195.
 (pdftex.def)             Requested size: 165.59853pt x 115.8751pt.
-<b4_trajectory_topdown.png, id=124, 693.3102pt x 594.3003pt>
+<b4_trajectory_topdown.png, id=127, 693.3102pt x 594.3003pt>
 File: b4_trajectory_topdown.png Graphic file (type png)
 <use b4_trajectory_topdown.png>
-Package pdftex.def Info: b4_trajectory_topdown.png  used on input line 1159.
+Package pdftex.def Info: b4_trajectory_topdown.png  used on input line 1202.
 (pdftex.def)             Requested size: 165.59853pt x 141.94579pt.
-<b4_trajectory_edgeon_xz.png, id=125, 880.9713pt x 411.939pt>
+<b4_trajectory_edgeon_xz.png, id=128, 880.9713pt x 411.939pt>
 File: b4_trajectory_edgeon_xz.png Graphic file (type png)
 <use b4_trajectory_edgeon_xz.png>
-Package pdftex.def Info: b4_trajectory_edgeon_xz.png  used on input line 1166.
+Package pdftex.def Info: b4_trajectory_edgeon_xz.png  used on input line 1209.
 (pdftex.def)             Requested size: 165.59853pt x 77.43321pt.
-<b4_trajectory_edgeon_yz.png, id=126, 880.7304pt x 420.8523pt>
+<b4_trajectory_edgeon_yz.png, id=129, 880.7304pt x 420.8523pt>
 File: b4_trajectory_edgeon_yz.png Graphic file (type png)
 <use b4_trajectory_edgeon_yz.png>
-Package pdftex.def Info: b4_trajectory_edgeon_yz.png  used on input line 1173.
+Package pdftex.def Info: b4_trajectory_edgeon_yz.png  used on input line 1216.
 (pdftex.def)             Requested size: 165.59853pt x 79.12794pt.
- [28 <./b4_trajectory_3d.png (PNG copy)> <./b4_trajectory_topdown.png (PNG copy
-)> <./b4_trajectory_edgeon_xz.png (PNG copy)> <./b4_trajectory_edgeon_yz.png (P
-NG copy)>]
-<b4_q.png, id=130, 868.2036pt x 588.0369pt>
+[29]
+<b4_q.png, id=133, 868.2036pt x 588.0369pt>
 File: b4_q.png Graphic file (type png)
 <use b4_q.png>
-Package pdftex.def Info: b4_q.png  used on input line 1186.
+Package pdftex.def Info: b4_q.png  used on input line 1227.
 (pdftex.def)             Requested size: 310.4979pt x 210.30234pt.
-<b4_p.png, id=131, 868.2036pt x 595.2639pt>
+ [30 <./b4_trajectory_3d.png (PNG copy)> <./b4_trajectory_topdown.png (PNG copy
+)> <./b4_trajectory_edgeon_xz.png (PNG copy)> <./b4_trajectory_edgeon_yz.png (P
+NG copy)>]
+<b4_p.png, id=138, 868.2036pt x 595.2639pt>
 File: b4_p.png Graphic file (type png)
 <use b4_p.png>
-Package pdftex.def Info: b4_p.png  used on input line 1194.
+Package pdftex.def Info: b4_p.png  used on input line 1235.
 (pdftex.def)             Requested size: 310.4979pt x 212.88698pt.
-<b4_H.png, id=132, 884.5848pt x 595.7457pt>
+<b4_H.png, id=139, 884.5848pt x 595.7457pt>
 File: b4_H.png Graphic file (type png)
 <use b4_H.png>
-Package pdftex.def Info: b4_H.png  used on input line 1202.
+Package pdftex.def Info: b4_H.png  used on input line 1243.
 (pdftex.def)             Requested size: 310.4979pt x 209.11407pt.
- [29 <./b4_q.png (PNG copy)> <./b4_p.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 1207--1208
+ [31 <./b4_q.png (PNG copy)> <./b4_p.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 1248--1249
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1216--1218
+Underfull \hbox (badness 10000) in paragraph at lines 1257--1259
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
+Underfull \hbox (badness 10000) in paragraph at lines 1263--1265
+
+ []
+
+<b4_dq.png, id=143, 876.876pt x 595.5048pt>
+File: b4_dq.png Graphic file (type png)
+<use b4_dq.png>
+Package pdftex.def Info: b4_dq.png  used on input line 1269.
+(pdftex.def)             Requested size: 310.4979pt x 210.86502pt.
+[32 <./b4_H.png (PNG copy)>]
+<b4_dp.png, id=147, 861.9402pt x 595.5048pt>
+File: b4_dp.png Graphic file (type png)
+<use b4_dp.png>
+Package pdftex.def Info: b4_dp.png  used on input line 1277.
+(pdftex.def)             Requested size: 310.4979pt x 214.51787pt.
+ [33 <./b4_dq.png (PNG copy)> <./b4_dp.png (PNG copy)>]
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 1284.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1318--1319
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1320--1321
+
+ []
+
+[34] [35] [36] [37]
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 1614.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1623--1624
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1625--1626
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1638--1640
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1646--1647
+
+ []
+
+<b6_H_hz.png, id=165, 884.5848pt x 595.7457pt>
+File: b6_H_hz.png Graphic file (type png)
+<use b6_H_hz.png>
+Package pdftex.def Info: b6_H_hz.png  used on input line 1651.
+(pdftex.def)             Requested size: 310.4979pt x 209.11407pt.
+[38]
+<b6_Fc.png, id=169, 872.2989pt x 598.1547pt>
+File: b6_Fc.png Graphic file (type png)
+<use b6_Fc.png>
+Package pdftex.def Info: b6_Fc.png  used on input line 1659.
+(pdftex.def)             Requested size: 310.4979pt x 212.91684pt.
+ [39 <./b6_H_hz.png (PNG copy)> <./b6_Fc.png (PNG copy)>]
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 1664.
+
+Underfull \hbox (badness 10000) in paragraph at lines 1684--1685
+
+ []
+
+Package mdframed Info: Not enough space on this page on input line 1691.
+[40]
+Underfull \hbox (badness 10000) in paragraph at lines 1701--1702
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1703--1704
+
+ []
+
+[41]
+Overfull \hbox (13.42307pt too wide) detected at line 1753
+[][] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 R[][][]   \OT1/cmr/m/n/10 =[]\OMS/cmsy/
+m/n/10 )   \OML/cmm/m/it/10 R[][] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 R[]R[][][]
+ \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 I[][] \OT1/cmr/m/n/10 = [][]   =[]\OMS/cmsy
+/m/n/10 )   [][] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 R[]\OT1/cmr/m/n/10 (\OML/cm
+m/m/it/10 n[]t \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^^[]\OT1/cmr/m/n/10 )[][]
+ []
+
+
+Overfull \hbox (19.87132pt too wide) detected at line 1774
+[]
+ []
+
+
+Overfull \hbox (59.39836pt too wide) detected at line 1823
+[]
+ []
+
+[42] [43]
+
+LaTeX Font Warning: Command \footnotesize invalid in math mode on input line 18
+79.
+
+
+LaTeX Font Warning: Command \normalsize invalid in math mode on input line 1912
+.
+
+
+LaTeX Font Warning: Command \footnotesize invalid in math mode on input line 19
+22.
+
+
+LaTeX Font Warning: Command \normalsize invalid in math mode on input line 1948
+.
+
+
+Overfull \hbox (42.9223pt too wide) detected at line 1949
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1949--1951
+
+ []
+
+[44]
+Overfull \hbox (13.35812pt too wide) detected at line 1975
+[][]\OML/cmm/m/it/10 R[][][] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 n[] [] [] \OT1/
+cmr/m/n/10 = \OML/cmm/m/it/10 n[] [] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 n[] []
+ []
+
+
+Overfull \hbox (20.8827pt too wide) detected at line 2001
+[]
+ []
+
+Package mdframed Info: mdframed detected package amsthm 
+ changed the theorem header of amsthm
+(mdframed)              on input line 2003.
+
+Underfull \hbox (badness 10000) in paragraph at lines 2023--2024
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2025--2026
 
  []
 
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 1225.
-[30 <./b4_H.png (PNG copy)>]
-Package mdframed Info: Not enough space on this page on input line 1248.
-
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1253
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1254--1255
-
- []
-
-[31] (./Problem Set 9 Dylan Ashby.aux)
+(mdframed)              on input line 2027.
+[45]
+Package mdframed Info: Not enough space on this page on input line 2036.
+ [46] (./Problem Set 9 Dylan Ashby.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 8713 strings out of 469263
- 144920 string characters out of 5464811
+ 8749 strings out of 469263
+ 145464 string characters out of 5464811
  777456 words of memory out of 6000000
- 37406 multiletter control sequences out of 15000+600000
+ 37442 multiletter control sequences out of 15000+600000
  639913 words of font info for 86 fonts, out of 8000000 for 9000
  56 hyphenation exceptions out of 8191
  84i,26n,93p,909b,565s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -881,26 +1020,29 @@ live/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cmextra/cmmib7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
-12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb>
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/sh
-are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/
-sfrm1000.pfb>
-Output written on "Problem Set 9 Dylan Ashby.pdf" (32 pages, 4171933 bytes).
+fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi
+b10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmi
+b7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/sha
+re/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on "Problem Set 9 Dylan Ashby.pdf" (47 pages, 5017438 bytes).
 PDF statistics:
- 244 PDF objects out of 1000 (max. 8388607)
- 145 compressed objects within 2 object streams
+ 317 PDF objects out of 1000 (max. 8388607)
+ 191 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 76 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 96 words of extra memory for PDF output out of 10000 (max. 10000000)
 

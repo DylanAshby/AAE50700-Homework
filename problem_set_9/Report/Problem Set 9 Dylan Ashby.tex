@@ -164,12 +164,10 @@ From the left hand side expression above, we can then find the equation for $\al
 		\alpha_1=H<0
 	\end{equation}
 	
-	Then in Eq.~(\ref{eq:alphaphi}), we determined $p_\phi=\alpha_\phi$ from the cyclic coordinate $\phi$. We know from problem set 8 that the specific momentum $p_\phi$ is equal to the specific angular momentum about the $z$ axis. This problem considers orbits of inclination $i$ between $0$ and $\pi/2$ ($0$ degrees to $90$ degrees). This means angular momentum vector will always have its $z$ component pointed in the positive direction because the orbital plane does not flip over within these bounds of $i$. This means the z component of specific angular momentum is always positive, and by extension $p_\phi$ must be positive since they are equal. Thus this means:
+	Then in Eq.~(\ref{eq:alphaphi}), we determined $p_\phi=\alpha_\phi$ from the cyclic coordinate $\phi$. We know from problem set 8 that the specific momentum $p_\phi$ is equal to the z component of the specific angular momentum vector of the orbit $h_z$. This problem considers orbits of inclination $i$ between $0$ and $\pi/2$ ($0$ degrees to $90$ degrees). This means angular momentum vector will always have its $z$ component pointed in the positive direction because the orbital plane does not flip over within these bounds of $i$, and the specific angular momentum vector always stays on the positive $z$ side of the $x-y$ plane. This means the z component of specific angular momentum is always positive, and by extension $p_\phi$ must be positive since they are equal. Thus this means:
 	\begin{equation}
 		\alpha_\phi=p_\phi>0
 	\end{equation}
-	
-	\textbf{DO I NEED TO EXPLAIN WHY h=p TA?} \\
 	
 	Finally in Eq.~(\ref{eq:alphatheta}) it was derived from the separability of $\theta$ and $r$ coordinates in the HJ equation that $\alpha_\theta$ has the following value:
 	\begin{equation}
@@ -177,7 +175,7 @@ From the left hand side expression above, we can then find the equation for $\al
 	\end{equation}
 \end{mdframed}
 
-We can then take the left and right hand side expressions from Eq.~(\ref{eq:rhslhs}) to get expressions for specific momenta $p_\theta$ and $p_r$:
+We can then take the left and right hand side expressions from Eq.~(\ref{eq:rhslhs}) to get expressions for specific momenta $p_\theta$ and $p_r$. Taking the square root has us consider both positive and negative values of the squared momenta:
 \begin{equation}
 	\begin{split}
 		\alpha_\theta^2&=\frac{\alpha_\phi^2}{\cos^2\theta}+p_\theta^2 \\
@@ -195,7 +193,6 @@ Then for $p_r$:
 		p_r&=\pm\sqrt{2\alpha_1+\frac{2\mu}{r}-\frac{\alpha_\theta^2}{r^2}}
 	\end{split}
 \end{equation}
-\textbf{DO I NEED TO EXPLAIN WHY THE PM TA?} \\
 
 Then the above $p_r$ and $p_\theta$ expressions as well as the $p_\phi$ expression derived in Eq.~(\ref{eq:alphaphi}) can be substituted into the action variable $J$ expressions:
 \begin{equation}
@@ -353,7 +350,7 @@ So, we then substitute back into the original integral to get:
 
 Then we return to the action variable expression:
 \begin{equation}
-	J_\theta=\frac{2\alpha_\theta}{\pi}\int_{0}^{\gamma}\sqrt{1-\frac{\cos^2\gamma}{\cos^2\theta}}\,\mathrm{d}\theta=\frac{2\alpha_\theta}{\pi}\left(\frac{\pi}{2}-\cos\gamma\frac{\pi}{2}\right)=\alpha_\theta-\alpha\theta\cos\gamma
+	J_\theta=\frac{2\alpha_\theta}{\pi}\int_{0}^{\gamma}\sqrt{1-\frac{\cos^2\gamma}{\cos^2\theta}}\,\mathrm{d}\theta=\frac{2\alpha_\theta}{\pi}\left(\frac{\pi}{2}-\cos\gamma\frac{\pi}{2}\right)=\alpha_\theta-\alpha_\theta\cos\gamma
 \end{equation}
 
 Then we reuse the change of variables $\cos\gamma=\alpha_\phi/\alpha_\theta$:
@@ -412,8 +409,8 @@ Then we substitute in the found values for the separation constants in (a.1):
 Then we substitute the Hamiltonian $H$ into $L_D$ using the given $H=-\mu/(2a)$:
 \begin{equation}
 	L_D=\frac{\mu}{\sqrt{-2H}}=\frac{\mu}{\sqrt{-2\left(-\frac{\mu}{2a}\right)}}=\frac{\mu}{\sqrt{\frac{\mu}{a}}}=\mu\sqrt{\frac{a}{\mu}}=\sqrt{\mu^2}\sqrt{\frac{a}{\mu}}=\sqrt{\frac{\mu^2a}{\mu}}=\sqrt{\mu a}
+	\label{eq:LD}
 \end{equation}
-\textbf{DO I NEED TO PROVE HAMILTONIAN EQUALS WHATS GIVEN?} \\
 
 Then we substitute $p_\theta$ and $p_\phi$ into $G_D$ using the given $p_\theta=r^2\dot{\theta}$ and $p_\phi=r^2\cos^2\theta\,\dot{\phi}$:
 \begin{equation}
@@ -423,7 +420,64 @@ Then we substitute $p_\theta$ and $p_\phi$ into $G_D$ using the given $p_\theta=
 	\end{split}
 \end{equation}
 
-\textbf{IM NOT SURE WHAT TO DO HERE} \\
+One major hint for the problem said that:
+\begin{equation}
+	\|\boldsymbol{r}\times\dot{\boldsymbol{r}}\|_2=\sqrt{\mu a(1-e^2)}
+\end{equation}
+Since $L_D=\sqrt{\mu a}$, this is exactly the target expression $G_D=L_D\sqrt{1-e^2}$:
+\begin{equation}
+	\|\boldsymbol{r}\times\dot{\boldsymbol{r}}\|_2=\sqrt{\mu a(1-e^2)}=\sqrt{\mu a}\sqrt{1-e^2}=L_D\sqrt{1-e^2}
+\end{equation}
+So to express $G_D$ in terms of orbital elements, we need to show that the above expression for $G_D$ is the magnitude of the specific angular momentum $\boldsymbol{h}=\boldsymbol{r}\times\dot{\boldsymbol{r}}$. \\
+
+Using the expressions for position and velocity in spherical coordinates given explicitly in the review slides:
+\begin{equation}
+	\boldsymbol{r}=r\,\hat{\boldsymbol{e}}_r,\qquad\dot{\boldsymbol{r}}=\dot{r}\,\hat{\boldsymbol{e}}_r+r\dot{\phi}\cos\theta\,\hat{\boldsymbol{e}}_\phi+r\dot{\theta}\,\hat{\boldsymbol{e}}_\theta
+\end{equation}
+
+The specific angular momentum is then:
+\begin{equation}
+	\begin{split}
+		\boldsymbol{r}\times\dot{\boldsymbol{r}}&=\left(r\,\hat{\boldsymbol{e}}_r\right)\times\left(\dot{r}\,\hat{\boldsymbol{e}}_r+r\dot{\phi}\cos\theta\,\hat{\boldsymbol{e}}_\phi+r\dot{\theta}\,\hat{\boldsymbol{e}}_\theta\right) \\
+		&=r\dot{r}\left(\hat{\boldsymbol{e}}_r\times\hat{\boldsymbol{e}}_r\right)+r^2\dot{\phi}\cos\theta\left(\hat{\boldsymbol{e}}_r\times\hat{\boldsymbol{e}}_\phi\right)+r^2\dot{\theta}\left(\hat{\boldsymbol{e}}_r\times\hat{\boldsymbol{e}}_\theta\right) \\
+		&=0+r^2\dot{\phi}\cos\theta\left(\hat{\boldsymbol{e}}_r\times\hat{\boldsymbol{e}}_\phi\right)+r^2\dot{\theta}\left(\hat{\boldsymbol{e}}_r\times\hat{\boldsymbol{e}}_\theta\right) \\
+		&=r^2\dot{\phi}\cos\theta\,\hat{\boldsymbol{e}}_\theta-r^2\dot{\theta}\,\hat{\boldsymbol{e}}_\phi
+	\end{split}
+\end{equation}
+
+So the norm of the specific angular momentum computes as:
+\begin{equation}
+	\|\boldsymbol{r}\times\dot{\boldsymbol{r}}\|_2=\sqrt{\left(r^2\dot{\phi}\cos\theta\right)^2+\left(-r^2\dot{\theta}\right)^2}=\sqrt{r^4\dot{\phi}^2\cos^2\theta+r^4\dot{\theta}^2}=r^2\sqrt{\dot{\theta}^2+\cos^2\theta\,\dot{\phi}^2}
+\end{equation}
+
+Which is the same expression found for $G_D$, so:
+\begin{equation}
+	G_D=r^2\sqrt{\dot{\theta}^2+\cos^2\theta\,\dot{\phi}^2}=\|\boldsymbol{r}\times\dot{\boldsymbol{r}}\|_2=\|\boldsymbol{h}\|_2=\sqrt{\mu a(1-e^2)}=L_D\sqrt{1-e^2}
+	\label{eq:GD}
+\end{equation}
+
+For $H_D$, we first consider the fact that the inclination $i$ is restricted to be between $0$ and $\pi/2$. Since $i$ is measured from the $z$-axis basis vector to the specific angular momentum vector of the orbit $\boldsymbol{h}$, this means that $i$ has the following relationship with $\boldsymbol{h}$ and its $z$-component $h_z$ ($\|\boldsymbol{h}\|_2$ is the hypotenuse of the triangle, $h_z$ is the adjacent side, and $i$ is the angle between the two vectors):
+\begin{equation}
+	\cos(i)=\frac{h_z}{\|\boldsymbol{h}\|_2}\quad\implies\quad h_z=\|\boldsymbol{h}\|_2\cos(i)
+\end{equation}
+
+Then, as established in (a.1), we know that $h_z=p_\phi$. Furthermore, from the above derivation of $G_D$, we also know that $G_D=\|\boldsymbol{h}\|_2$. Using these values, we can then say:
+\begin{equation}
+	h_z=\|\boldsymbol{h}\|_2\cos(i)\quad\implies\quad p_\phi=G_D\cos(i)
+\end{equation}
+
+Then, we simply plug the above expression back into the expression for $H_D$:
+\begin{equation}
+	H_D=p_\phi=G_D\cos i
+	\label{eq:HD}
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Thus, substituting the separation constants from (a.1) into the definitions of the Delaunay actions, Eq.~(\ref{eq:LD}) used the given $H=-\mu/(2a)$ to find $L_D$, Eq.~(\ref{eq:GD}) used the given $\|\boldsymbol{r}\times\dot{\boldsymbol{r}}\|=\sqrt{\mu a(1-e^2)}$ to find $G_D$, and Eq.~(\ref{eq:HD}) used the definition of inclination $i$ to find $H_D$. Between these three equations, we confirmed that the Delaunay actions are equivalently expressed as:
+	\begin{equation}
+		L_D=\sqrt{\mu a},\quad G_D=L_D\sqrt{1-e^2},\quad H_D=G_D\cos i
+	\end{equation}
+\end{mdframed}
 
 \subsection*{(a.3): Find}
 
@@ -700,6 +754,14 @@ Substituting both back in:
 		&=\mu_Mn_M\left(\frac{1}{\|\boldsymbol{R}-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\boldsymbol{q}\cdot\left(\hat{\boldsymbol{e}}_z\times\boldsymbol{R}\right)
 	\end{split}
 \end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Thus, evaluated at fixed $\boldsymbol{q}$ and $\boldsymbol{p}$, the partial derivative of $H$ with respect to $q_0$ is:
+	\begin{equation}
+		\frac{\partial H}{\partial q_0}=\mu_Mn_M\left(\frac{1}{d_M^3}-\frac{1}{\|\boldsymbol{R}(q_0)-\boldsymbol{q}\|_2^3}\right)\boldsymbol{q}\cdot\left(\hat{\boldsymbol{e}}_z\times\boldsymbol{R}(q_0)\right)
+	\end{equation}
+	This is nonzero in general, so $H$ depends explicitly on time and is not conserved.
+\end{mdframed}
 
 Then, as covered previously, we evaluate $\frac{\partial\widehat{H}}{\partial p_0}$ as:
 \begin{equation}
@@ -1016,8 +1078,6 @@ Below is the plot of the orbit in the configuration space:
 	\label{fig:b3_trajectory}
 \end{figure}
 
-\newpage
-
 Plot of the time history of $\boldsymbol{q}$ coordinates:
 \begin{figure}[H]
 	\centering
@@ -1049,8 +1109,6 @@ And the time history fo the extended Hamiltonian $\widehat{H}(t)$:
 	\caption{Extended Hamiltonian $\widehat{H}(t)$ over one lunar revolution.}
 	\label{fig:b3_Hhat}
 \end{figure}
-
-\newpage
 
 \begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
 	From the above plots we see that the spacecraft successfully maintains a nearly circular orbit about the Earth at what appears to be the correct inclination. \\
@@ -1095,12 +1153,12 @@ Where the position of the Moon is now written directly in terms of $t$:
 	\end{bmatrix}
 \end{equation}
 
-The equations of motion then come from the same Hamilton's equations from (b.2), excluding the equations for $q_0$ or $p_0$:
+The equations of motion then come from the same Hamilton's equations from (b.2), excluding the equations for $q_0$ and $p_0$:
 \begin{equation}
 	\dot{\boldsymbol{q}}=\frac{\partial H}{\partial\boldsymbol{p}},\quad\dot{\boldsymbol{p}}=-\frac{\partial H}{\partial\boldsymbol{q}}
 \end{equation}
 
-Both of these partial derivatives are taken at a fixed $t$, so the explicit time dependence through $\boldsymbol{R}(t)$ does not change how they are evaluated. This means the derivations from (b.2) carry over directly, with $q_0$ replaced by $t$. For $\dot{\boldsymbol{q}}$ and $\dot{\boldsymbol{p}}$, $\boldsymbol{R}(t)$ does not depend on $\boldsymbol{p}$ and $\boldsymbol{q}$ respectively, and we get the exact same equations as (b.2) with $q_0$ replaced for $t$:
+Both of these partial derivatives are taken at a fixed $t$, so the explicit time dependence through $\boldsymbol{R}(t)$ does not change how they are evaluated. This means the derivations from (b.2) carry over directly, with $q_0$ replaced by $t$. For $\dot{\boldsymbol{q}}$ and $\dot{\boldsymbol{p}}$, $\boldsymbol{R}(t)$ does not depend on $\boldsymbol{p}$ and $\boldsymbol{q}$ respectively, and we get the exact same equations as (b.2) with $q_0$ replaced by $t$:
 \begin{equation}
 	\begin{split}
 		\dot{\boldsymbol{q}}&=\frac{\partial H}{\partial\boldsymbol{p}}=\frac{\partial}{\partial\boldsymbol{p}}\left(\frac{1}{2}\|\boldsymbol{p}\|_2^2\right)=\boldsymbol{p} \\
@@ -1127,7 +1185,7 @@ Both of these partial derivatives are taken at a fixed $t$, so the explicit time
 	\end{equation}
 \end{mdframed}
 
-Then, numerically integrating the above equations over the same time period and initial conditions for $\boldsymbol{q}(0)$ and $\boldsymbol{p}(0)$, we get the following plots:
+Then, numerically integrating the above equations over the same time period and initial conditions for $\boldsymbol{q}(0)$ and $\boldsymbol{p}(0)$, we get the following plots: \\
 
 Below is the plot of the orbit in the configuration space:
 \begin{figure}[H]
@@ -1162,8 +1220,6 @@ Below is the plot of the orbit in the configuration space:
 	\caption{Spacecraft trajectory in configuration space over one lunar revolution without extending the phase space.}
 	\label{fig:b4_trajectory}
 \end{figure}
-
-\newpage
 
 Plot of the time history of $\boldsymbol{q}$ coordinates:
 \begin{figure}[H]
@@ -1207,6 +1263,24 @@ From Hamilton's equations in (b.2) and above, $\dot{\boldsymbol{q}}=\boldsymbol{
 \end{equation}
 So the momentum differences $\Delta\boldsymbol{p}$ are directly the velocity differences requested by the problem, in units of km/s. \\
 
+The time history of the position difference norm between the two solutions:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{b4_dq.png}
+	\caption{Position difference $\|\Delta\boldsymbol{q}\|_2$ between the extended and non-extended solutions over one lunar revolution.}
+	\label{fig:b4_dq}
+\end{figure}
+
+And the time history of the velocity difference norm:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{b4_dp.png}
+	\caption{Velocity difference $\|\Delta\boldsymbol{p}\|_2$ between the extended and non-extended solutions over one lunar revolution.}
+	\label{fig:b4_dp}
+\end{figure}
+
+Both differences remain small over the full lunar revolution, with a small spike at the final time likely caused by the integrator's forced final step to $T_M$.
+
 \begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
 	Then, the following table shows the max differences found by the program:
 	\begin{table}[H]
@@ -1229,7 +1303,14 @@ So the momentum differences $\Delta\boldsymbol{p}$ are directly the velocity dif
 			\hline
 		\end{tabular}
 	\end{table}
-	We see that none of the differences are larger than an order of $10^{-8}$ for position, and $10^{-13}$ for velocity, which is consistent with what is expected for numerical drift. This is expected, since both share the same equations for $\dot{\boldsymbol{q}}$ and $\dot{\boldsymbol{p}}$, with the extended formulation only adding the time coordinate $q_0$ and its conjugate momentum $p_0$, which do not affect the motion of the spacecraft, and instead only provide a conserved extended Hamiltonian $\widehat{H}$.
+	We see that none of the differences are larger than an order of $10^{-8}$ km for position, and $10^{-13}$ km/s for velocity. While the position difference appears several orders of magnitude larger than the velocity difference, the position itself is several orders of magnitude larger than the velocity. From the initial conditions, $\|\boldsymbol{q}(0)\|_2\approx41742.36$ km is on the order of $10^4$ km, while $\|\boldsymbol{p}(0)\|_2\approx3.105567$ km/s is on the order of $10^0$ km/s. Comparing each difference relative to these magnitudes:
+	\begin{equation}
+		\begin{split}
+			\frac{\max\|\Delta\boldsymbol{q}\|_2}{\|\boldsymbol{q}(0)\|_2}&\approx\frac{1.137470\times10^{-8}\ \mathrm{km}}{41742.36\ \mathrm{km}}\approx2.7\times10^{-13} \\
+			\frac{\max\|\Delta\boldsymbol{p}\|_2}{\|\boldsymbol{p}(0)\|_2}&\approx\frac{7.984083\times10^{-13}\ \mathrm{km/s}}{3.105567\ \mathrm{km/s}}\approx2.6\times10^{-13}
+		\end{split}
+	\end{equation}
+	Both relative differences are on the order of $10^{-13}$, which is consistent with what is expected for numerical drift within the given integration tolerance of $10^{-12}$. This is expected, since both share the same equations for $\dot{\boldsymbol{q}}$ and $\dot{\boldsymbol{p}}$, with the extended formulation only adding the time coordinate $q_0$ and its conjugate momentum $p_0$, which do not affect the motion of the spacecraft, and instead only provide a conserved extended Hamiltonian $\widehat{H}$.
 \end{mdframed}
 
 \subsection*{(b.5): Find}
@@ -1237,5 +1318,721 @@ So the momentum differences $\Delta\boldsymbol{p}$ are directly the velocity dif
 Let $h_z=(\boldsymbol{q}\times\boldsymbol{p})\cdot\hat{\boldsymbol{e}}_z$ be the component of specific angular momentum normal to the lunar orbital plane. Using Poisson brackets in $(\boldsymbol{q},\boldsymbol{p})$, determine whether a constant $c$ exists such that $F_c=H+c\,h_z$ is conserved. Account for the explicit time dependence of $H$. \\
 
 \textbf{Analysis/Conclusions:}\\
+
+A Poisson bracket considers a function of $(\boldsymbol{q},\boldsymbol{p})$, and possibly time $t$. In this case the function will be:
+\begin{equation}
+	F_c=H+c\,h_z=H+c(\boldsymbol{q}\times\boldsymbol{p})\cdot\hat{\boldsymbol{e}}_z
+\end{equation}
+
+To check if $F_c$ has a constant $c$ where it is conserved, we want to determine if $\dot{F}_c$ is zero for some value of $c$. We can find this by considering the Poisson bracket between $F_c$ and $H$:
+\begin{equation}
+	\{F_c,H\}_{\boldsymbol{q},\boldsymbol{p}}
+\end{equation}
+
+Because $F_c$ has explicit time dependence through $H$, its time derivative also includes its partial time derivative $\partial F_c/\partial t$. Then, using the linearity property of Poisson brackets, we can split bracket across $H$ and $c\,h_z$. The time derivative can also be split in the same way. The bracket $\{H,H\}$ is zeroed out by the property $\{f,f\}=0$, and $\partial h_z/\partial t$ is zero since $h_z$ has no explicit time dependence:
+\begin{equation}
+	\begin{split}
+		\dot{F}_c&=\{F_c,H\}_{\boldsymbol{q},\boldsymbol{p}}+\frac{\partial F_c}{\partial t} \\
+		&=\{H+c\,h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}+\frac{\partial}{\partial t}\left(H+c\,h_z\right) \\
+		&=\{H,H\}_{\boldsymbol{q},\boldsymbol{p}}+c\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}+\frac{\partial H}{\partial t}+c\frac{\partial h_z}{\partial t} \\
+		&=0+c\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}+\frac{\partial H}{\partial t}+0 \\
+		&=c\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}+\frac{\partial H}{\partial t} \\
+	\end{split}
+\end{equation}
+
+The Poisson bracket in symplectic form looks like:
+\begin{equation}
+	\{h_z,H\}_{\boldsymbol{x}}=\frac{\partial h_z}{\partial\boldsymbol{x}}J\frac{\partial H}{\partial\boldsymbol{x}}^\top,\qquad\boldsymbol{x}=
+	\begin{bmatrix}
+		\boldsymbol{q} \\
+		\boldsymbol{p}
+	\end{bmatrix},\qquad J=
+	\begin{bmatrix}
+		0_{3\times3} & I_{3\times3} \\
+		-I_{3\times3} & 0_{3\times3}
+	\end{bmatrix}
+\end{equation}
+
+Which, splitting $\boldsymbol{x}$ into its $\boldsymbol{q}$ and $\boldsymbol{p}$ blocks, expands to:
+\begin{equation}
+	\{h_z,H\}_{\boldsymbol{x}}=
+	\begin{bmatrix}
+		\frac{\partial h_z}{\partial\boldsymbol{q}} & \frac{\partial h_z}{\partial\boldsymbol{p}}
+	\end{bmatrix}
+	\begin{bmatrix}
+		0_{3\times3} & I_{3\times3} \\
+		-I_{3\times3} & 0_{3\times3}
+	\end{bmatrix}
+	\begin{bmatrix}
+		\frac{\partial H}{\partial\boldsymbol{q}}^\top \\
+		\frac{\partial H}{\partial\boldsymbol{p}}^\top
+	\end{bmatrix}
+	=\frac{\partial h_z}{\partial\boldsymbol{q}}\frac{\partial H}{\partial\boldsymbol{p}}^\top-\frac{\partial h_z}{\partial\boldsymbol{p}}\frac{\partial H}{\partial\boldsymbol{q}}^\top
+\end{equation}
+
+Since each term is a row vector multiplied by a column vector, each is equivalently a dot product between the two vectors:
+\begin{equation}
+	\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}=\frac{\partial h_z}{\partial\boldsymbol{q}}\cdot\frac{\partial H}{\partial\boldsymbol{p}}-\frac{\partial h_z}{\partial\boldsymbol{p}}\cdot\frac{\partial H}{\partial\boldsymbol{q}}
+\end{equation}
+
+The gradients $\frac{\partial H}{\partial\boldsymbol{p}}$ and $\frac{\partial H}{\partial\boldsymbol{q}}$ were both already derived between (b.2) and (b.4):
+\begin{equation}
+	\begin{split}
+		\frac{\partial H}{\partial\boldsymbol{p}}&=\boldsymbol{p} \\
+		\frac{\partial H}{\partial\boldsymbol{q}}&=\mu\frac{\boldsymbol{q}}{\|\boldsymbol{q}\|_2^3}+\mu_M\left(\frac{\boldsymbol{q}-\boldsymbol{R}}{\|\boldsymbol{q}-\boldsymbol{R}\|_2^3}+\frac{\boldsymbol{R}}{\|\boldsymbol{R}\|_2^3}\right)
+	\end{split}
+\end{equation}
+
+Then we find the gradient $\frac{\partial h_z}{\partial\boldsymbol{q}}$. First, expanding $h_z$ in Cartesian components:
+\begin{equation}
+	h_z=(\boldsymbol{q}\times\boldsymbol{p})\cdot\hat{\boldsymbol{e}}_z=
+	\left(
+	\begin{bmatrix}
+		q_x \\
+		q_y \\
+		q_z
+	\end{bmatrix}\times
+	\begin{bmatrix}
+		p_x \\
+		p_y \\
+		p_z
+	\end{bmatrix}\right)\cdot
+	\begin{bmatrix}
+		0 \\
+		0 \\
+		1
+	\end{bmatrix}=
+	\begin{bmatrix}
+		q_yp_z-q_zp_y \\
+		q_zp_x-q_xp_z \\
+		q_xp_y-q_yp_x
+	\end{bmatrix}\cdot
+	\begin{bmatrix}
+		0 \\
+		0 \\
+		1
+	\end{bmatrix}=q_xp_y-q_yp_x
+\end{equation}
+
+Then taking the partial derivative with respect to each component of $\boldsymbol{q}$:
+\begin{equation}
+	\frac{\partial h_z}{\partial\boldsymbol{q}}=
+	\begin{bmatrix}
+		\frac{\partial h_z}{\partial q_x} \\
+		\frac{\partial h_z}{\partial q_y} \\
+		\frac{\partial h_z}{\partial q_z}
+	\end{bmatrix}=
+	\begin{bmatrix}
+		\frac{\partial}{\partial q_x}\left(q_xp_y-q_yp_x\right) \\
+		\frac{\partial}{\partial q_y}\left(q_xp_y-q_yp_x\right) \\
+		\frac{\partial}{\partial q_z}\left(q_xp_y-q_yp_x\right)
+	\end{bmatrix}=
+	\begin{bmatrix}
+		(1)p_y-(0)p_x \\
+		(0)p_y-(1)p_x \\
+		(0)p_y-(0)p_x
+	\end{bmatrix}=
+	\begin{bmatrix}
+		p_y \\
+		-p_x \\
+		0
+	\end{bmatrix}
+\end{equation}
+
+Then we find the gradient $\frac{\partial h_z}{\partial\boldsymbol{p}}$, taking the partial derivative with respect to each component of $\boldsymbol{p}$:
+\begin{equation}
+	\frac{\partial h_z}{\partial\boldsymbol{p}}=
+	\begin{bmatrix}
+		\frac{\partial h_z}{\partial p_x} \\
+		\frac{\partial h_z}{\partial p_y} \\
+		\frac{\partial h_z}{\partial p_z}
+	\end{bmatrix}=
+	\begin{bmatrix}
+		\frac{\partial}{\partial p_x}\left(q_xp_y-q_yp_x\right) \\
+		\frac{\partial}{\partial p_y}\left(q_xp_y-q_yp_x\right) \\
+		\frac{\partial}{\partial p_z}\left(q_xp_y-q_yp_x\right)
+	\end{bmatrix}=
+	\begin{bmatrix}
+		(0)q_x-(1)q_y \\
+		(1)q_x-(0)q_y \\
+		(0)q_x-(0)q_y
+	\end{bmatrix}=
+	\begin{bmatrix}
+		-q_y \\
+		q_x \\
+		0
+	\end{bmatrix}
+\end{equation}
+
+Then we substitute all terms back into the Poisson bracket expression:
+\begin{equation}
+	\begin{split}
+		\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}&=\frac{\partial h_z}{\partial\boldsymbol{q}}\cdot\frac{\partial H}{\partial\boldsymbol{p}}-\frac{\partial h_z}{\partial\boldsymbol{p}}\cdot\frac{\partial H}{\partial\boldsymbol{q}} \\
+		&=
+		\begin{bmatrix}
+			p_y \\
+			-p_x \\
+			0
+		\end{bmatrix}\cdot
+		\begin{bmatrix}
+			p_x \\
+			p_y \\
+			p_z
+		\end{bmatrix}-
+		\begin{bmatrix}
+			-q_y \\
+			q_x \\
+			0
+		\end{bmatrix}\cdot\left(\mu\frac{\boldsymbol{q}}{\|\boldsymbol{q}\|_2^3}+\mu_M\left(\frac{\boldsymbol{q}-\boldsymbol{R}}{\|\boldsymbol{q}-\boldsymbol{R}\|_2^3}+\frac{\boldsymbol{R}}{\|\boldsymbol{R}\|_2^3}\right)\right)
+	\end{split}
+\end{equation}
+
+The first dot product cancels:
+\begin{equation}
+	\begin{bmatrix}
+		p_y \\
+		-p_x \\
+		0
+	\end{bmatrix}\cdot
+	\begin{bmatrix}
+		p_x \\
+		p_y \\
+		p_z
+	\end{bmatrix}=p_yp_x-p_xp_y+(0)p_z=0
+\end{equation}
+
+For the second, we evaluate the dot product of $\frac{\partial h_z}{\partial\boldsymbol{p}}$ with each vector in $\frac{\partial H}{\partial\boldsymbol{q}}$, where $\boldsymbol{R}=[R_x,R_y,0]^\top$:
+\begin{equation}
+	\begin{split}
+		\begin{bmatrix}
+			-q_y \\
+			q_x \\
+			0
+		\end{bmatrix}\cdot\boldsymbol{q}&=-q_yq_x+q_xq_y+(0)q_z=0 \\
+		\begin{bmatrix}
+			-q_y \\
+			q_x \\
+			0
+		\end{bmatrix}\cdot\boldsymbol{R}&=-q_yR_x+q_xR_y+(0)(0)=q_xR_y-q_yR_x \\
+		\begin{bmatrix}
+			-q_y \\
+			q_x \\
+			0
+		\end{bmatrix}\cdot\left(\boldsymbol{q}-\boldsymbol{R}\right)&=-q_y(q_x-R_x)+q_x(q_y-R_y)+(0)(q_z-0) \\
+		&=-q_yq_x+q_yR_x+q_xq_y-q_xR_y=-\left(q_xR_y-q_yR_x\right)
+	\end{split}
+\end{equation}
+
+And serveral terms drop out entirely:
+\begin{equation}
+	\begin{split}
+		\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}&=0-\left(\mu(0)+\mu_M\left(\frac{-\left(q_xR_y-q_yR_x\right)}{\|\boldsymbol{q}-\boldsymbol{R}\|_2^3}+\frac{q_xR_y-q_yR_x}{\|\boldsymbol{R}\|_2^3}\right)\right) \\
+		&=\mu_M\left(\frac{1}{\|\boldsymbol{q}-\boldsymbol{R}\|_2^3}-\frac{1}{\|\boldsymbol{R}\|_2^3}\right)\left(q_xR_y-q_yR_x\right) \\
+		&=\mu_M\left(\frac{1}{\|\boldsymbol{R}-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\left(q_xR_y-q_yR_x\right)
+	\end{split}
+\end{equation}
+
+Then for $\frac{\partial H}{\partial t}$ recall, we already computed this, but substituted $t$ for $q_0$ exactly. So the partial is the same expression but with $q_0$ subbed for $t$:
+\begin{equation}
+	\frac{\partial H}{\partial t}=-\dot{p}_0=\mu_Mn_M\left(\frac{1}{d_M^3}-\frac{1}{\|\boldsymbol{R}-\boldsymbol{q}\|_2^3}\right)\boldsymbol{q}\cdot\left(\hat{\boldsymbol{e}}_z\times\boldsymbol{R}\right)
+\end{equation}
+
+Expanding the cross product with $\boldsymbol{R}=[R_x,R_y,0]^\top$:
+\begin{equation}
+	\hat{\boldsymbol{e}}_z\times\boldsymbol{R}=
+	\begin{bmatrix}
+		0 \\
+		0 \\
+		1
+	\end{bmatrix}\times
+	\begin{bmatrix}
+		R_x \\
+		R_y \\
+		0
+	\end{bmatrix}=
+	\begin{bmatrix}
+		(0)(0)-(1)R_y \\
+		(1)R_x-(0)(0) \\
+		(0)R_y-(0)R_x
+	\end{bmatrix}=
+	\begin{bmatrix}
+		-R_y \\
+		R_x \\
+		0
+	\end{bmatrix}
+\end{equation}
+
+And then the dot product with $\boldsymbol{q}$:
+\begin{equation}
+	\boldsymbol{q}\cdot\left(\hat{\boldsymbol{e}}_z\times\boldsymbol{R}\right)=
+	\begin{bmatrix}
+		q_x \\
+		q_y \\
+		q_z
+	\end{bmatrix}\cdot
+	\begin{bmatrix}
+		-R_y \\
+		R_x \\
+		0
+	\end{bmatrix}=-q_xR_y+q_yR_x+(0)q_z=-\left(q_xR_y-q_yR_x\right)
+\end{equation}
+
+So the partial time derivative of the Hamiltonian is:
+\begin{equation}
+	\begin{split}
+		\frac{\partial H}{\partial t}&=-\mu_Mn_M\left(\frac{1}{d_M^3}-\frac{1}{\|\boldsymbol{R}-\boldsymbol{q}\|_2^3}\right)\left(q_xR_y-q_yR_x\right) \\
+		&=\mu_Mn_M\left(\frac{1}{\|\boldsymbol{R}-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\left(q_xR_y-q_yR_x\right)
+	\end{split}
+\end{equation}
+
+And we substitute $\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}$ and $\frac{\partial H}{\partial t}$ back into the expression for $\dot{F}_c$:
+\begin{equation}
+	\begin{split}
+		\dot{F}_c&=c\{h_z,H\}_{\boldsymbol{q},\boldsymbol{p}}+\frac{\partial H}{\partial t} \\
+		&=c\,\mu_M\left(\frac{1}{\|\boldsymbol{R}(t)-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\left(q_xR_y(t)-q_yR_x(t)\right) \\
+		&\qquad+\mu_Mn_M\left(\frac{1}{\|\boldsymbol{R}(t)-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\left(q_xR_y(t)-q_yR_x(t)\right) \\
+		&=\left(c+n_M\right)\mu_M\left(\frac{1}{\|\boldsymbol{R}(t)-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\left(q_xR_y(t)-q_yR_x(t)\right) \\
+		&\text{where}\quad\boldsymbol{R}(t)=d_M
+		\begin{bmatrix}
+			\cos(n_Mt+\phi_M) \\
+			\sin(n_Mt+\phi_M) \\
+			0
+		\end{bmatrix}=
+		\begin{bmatrix}
+			R_x(t) \\
+			R_y(t) \\
+			0
+		\end{bmatrix}
+	\end{split}
+\end{equation}
+
+For $F_c$ to be conserved, $\dot{F}_c=0$ must hold for all $\boldsymbol{q}$, $\boldsymbol{p}$, and $t$. Since the factor $\mu_M\left(\frac{1}{\|\boldsymbol{R}-\boldsymbol{q}\|_2^3}-\frac{1}{d_M^3}\right)\left(q_xR_y-q_yR_x\right)$ is not zero in general, the only way for this to hold is for $(c+n_M)$ to zero out the rest of the expression:
+\begin{equation}
+	c+n_M=0\quad\implies\quad c=-n_M
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	So, $F_c=H+ch_z$ is conserved if the constant $c$ equals the negative of the mean motion of the Moon $c=-n_M$. Using the value of $n_M$ calculated in (b.3):
+	\begin{equation}
+		c=-n_M=-2.6653129406\times10^{-6}\ \mathrm{rad/s}
+	\end{equation}
+\end{mdframed}
+
+\subsection*{(b.6): Find}
+
+Using the extended phase-space trajectory from part (b.3) and the value of $c$ from part (b.5), plot time histories of $H(t)-H(0)$ and $-c[h_z(t)-h_z(0)]$ in the same figure. Also plot $F_c(t)-F_c(0)$ in a separate figure. Report the maximum absolute variation of $F_c$ and compare it with that of $H$. Discuss how the variations in $H$ and $h_z$ are related. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+As stated in the (b.5) conclusion, the value of the constant $c$ is:
+\begin{equation}
+	c=-n_M=-2.6653129406\times10^{-6}\ \mathrm{rad/s}
+\end{equation}
+
+Since $F_c$ is conserved for this value of $c$, $F_c(t)=F_c(0)$, so the changes in $H$ and $h_z$ over time must cancel:
+\begin{equation}
+	\begin{split}
+		F_c(t)-F_c(0)&=\left(H(t)+c\,h_z(t)\right)-\left(H(0)+c\,h_z(0)\right)=0 \\
+		H(t)-H(0)&=-c\left[h_z(t)-h_z(0)\right]=n_M\left[h_z(t)-h_z(0)\right]
+	\end{split}
+\end{equation}
+So the two time histories $H(t)-H(0)$ and $-c[h_z(t)-h_z(0)]$ are equal and thus expected to lie on top of each other, while $F_c(t)-F_c(0)$ is expected to remain at the level of numerical error, similar to the extended Hamiltonian $\widehat{H}$ from (b.3), since it itself is conserved. \\
+
+Using the extended phase-space trajectory from (b.3), $h_z$ and $F_c$ are evaluated at each time step from the simulated $\boldsymbol{q}$ and $\boldsymbol{p}$, using the expanded form of $h_z$ from (b.5):
+\begin{equation}
+	h_z(t)=q_x(t)p_y(t)-q_y(t)p_x(t),\qquad F_c(t)=H(t)+c\,h_z(t)
+\end{equation}
+
+So, using the expressions above, as well as the previously implemented code for $H$, the following are the plots requested by the problem: \\
+
+Below is the time history of the Hamiltonian variation $H(t)-H(0)$ plotted together with $-c[h_z(t)-h_z(0)]$:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{b6_H_hz.png}
+	\caption{Variation of the Hamiltonian $H(t)-H(0)$ and the scaled $z$ angular momentum variation $-c[h_z(t)-h_z(0)]$ over one lunar revolution.}
+	\label{fig:b6_H_hz}
+\end{figure}
+
+And the time history of the variation of $F_c$:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{b6_Fc.png}
+	\caption{Variation of $F_c(t)-F_c(0)$ over one lunar revolution, with $c=-n_M$.}
+	\label{fig:b6_Fc}
+\end{figure}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	The maximum absolute variations of $F_c$ and $H$ are found by taking the absolute difference of each quantity from its initial value at every time step of the simulation, and keeping the largest value over the full lunar revolution:
+	\begin{equation}
+		\max_t\left|F_c(t)-F_c(0)\right|,\qquad\max_t\left|H(t)-H(0)\right|
+	\end{equation}
+	Which, from the simulation, evaluate to:
+	\begin{table}[H]
+		\centering
+		\caption{Maximum absolute variations of $F_c$ and $H$ over one lunar revolution}
+		\label{tab:b6_variations}
+		\begin{tabular}{|c|c|}
+			\hline
+			Quantity & Value [km$^2$/s$^2$] \\
+			\hline
+			$\max|F_c(t)-F_c(0)|$ & $7.862777\times10^{-11}$ \\
+			\hline
+			$\max|H(t)-H(0)|$ & $1.161657\times10^{-5}$ \\
+			\hline
+		\end{tabular}
+	\end{table}
+	The maximum variation of $F_c$ is about six orders of magnitude smaller than that of $H$, and is on the same order as the variation of the extended Hamiltonian $\widehat{H}$ from (b.3), consistent with numerical error from the integrator. The variation of $H$ is still identical to its result in (b.3), since it is computed from the same extended phase-space trajectory. \\
+	
+	From Figure~\ref{fig:b6_H_hz}, we see that $H(t)-H(0)$ and $-c[h_z(t)-h_z(0)]$ lie on top of each other over the full lunar revolution. This matches the relationship derived before the plots, where conservation of $F_c$ requires the changes in $H$ and $h_z$ to cancel:
+	\begin{equation}
+		H(t)-H(0)=-c\left[h_z(t)-h_z(0)\right]=n_M\left[h_z(t)-h_z(0)\right]
+	\end{equation}
+	So every change in the Hamiltonian is matched by a proportional change in the $z$ component of angular momentum, at the fixed ratio $n_M$. Neither $H$ nor $h_z$ is conserved individually, since the Moon's motion changes both, but their changes cancel in the combination $F_c=H+c\,h_z$.
+\end{mdframed}
+
+\newpage
+
+\section*{(c): Given}
+
+Let $S(t)=R_z(n_Mt+\phi_M)$ represent the orientation of the rotating frame with respect to the inertial frame. In the new coordinates $\boldsymbol{q}^*=S(t)^\top\boldsymbol{q}$, the Moon is fixed on the positive $q_x^*$ axis.
+
+\subsection*{(c.1): Find}
+
+Construct a type-2 generating function for this transformation, linear in the new momentum $\boldsymbol{p}^*$. Derive the momentum map and the transformed Hamiltonian using $K=H+\partial W_2/\partial t$. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+From the problem description we are given $\boldsymbol{q}^*$ as a function of $\boldsymbol{q}$:
+\begin{equation}
+	\boldsymbol{q}^*=S(t)^\top\boldsymbol{q}=R_z(n_Mt+\phi_M)^\top\boldsymbol{q}
+\end{equation}
+
+Because $R_z$ is supposed to represent the orientation of the rotating frame of the Moon about the Earth, we can assume that $R_z$ is a direction cosine matrix (DCM) of a $z$-axis rotation, since the $x-y$ plane is defined as being aligned with the Moon's orbital plane. The general form for a $z$-axis DCM is:
+\begin{equation}
+	R_z(\theta)=
+	\begin{bmatrix}
+		\cos\theta & -\sin\theta & 0 \\
+		\sin\theta & \cos\theta & 0 \\
+		0 & 0 & 1
+	\end{bmatrix}
+\end{equation}
+
+$R_z(n_Mt+\phi_M)$ is a function of the current orientation, given by the very argument in its construction, as that was the previously given function for the Moon's angle about the Earth at any time. Likewise, we substitute it into $\theta$:
+\begin{equation}
+	R_z(n_Mt+\phi_M)=
+	\begin{bmatrix}
+		\cos(n_Mt+\phi_M) & -\sin(n_Mt+\phi_M) & 0 \\
+		\sin(n_Mt+\phi_M) & \cos(n_Mt+\phi_M) & 0 \\
+		0 & 0 & 1
+	\end{bmatrix}
+\end{equation}
+
+So our function of $\boldsymbol{q}^*$ as a function of $\boldsymbol{q}$ is:
+\begin{equation}
+	\boldsymbol{q}^*=\boldsymbol{f}(\boldsymbol{q},t)=R_z(n_Mt+\phi_M)^\top\boldsymbol{q}
+\end{equation}
+
+Then, we define our Type-2 generating function as:
+\begin{equation}
+	W_2(\boldsymbol{q},\boldsymbol{p}^*,t)=\boldsymbol{f}(\boldsymbol{q},t)\cdot\boldsymbol{p}^*
+\end{equation}
+
+Then we can find the transformed conjugate momenta $\boldsymbol{p}^*$ by:
+\begin{equation}
+	\begin{split}
+		\boldsymbol{p}&=\left[\nabla_{\boldsymbol{q}}W_2\right]_{\boldsymbol{q},\boldsymbol{p}^*}=\frac{\partial W_2}{\partial\boldsymbol{q}}=\frac{\partial}{\partial\boldsymbol{q}}\left(\boldsymbol{f}(\boldsymbol{q},t)\cdot\boldsymbol{p}^*\right) \\
+		&=\frac{\partial}{\partial\boldsymbol{q}}\left(\left(R_z^\top\boldsymbol{q}\right)\cdot\boldsymbol{p}^*\right)=\frac{\partial}{\partial\boldsymbol{q}}\left(\left(R_z^\top\boldsymbol{q}\right)^\top\boldsymbol{p}^*\right)=\frac{\partial}{\partial\boldsymbol{q}}\left(\boldsymbol{q}^\top R_z\boldsymbol{p}^*\right) \\
+		&=\frac{\partial}{\partial\boldsymbol{q}}\left(\boldsymbol{q}\cdot\left(R_z\boldsymbol{p}^*\right)\right)=\frac{\partial\boldsymbol{q}}{\partial\boldsymbol{q}}\cdot\left(R_z\boldsymbol{p}^*\right)+\boldsymbol{q}\cdot\frac{\partial\left(R_z\boldsymbol{p}^*\right)}{\partial\boldsymbol{q}} \\
+		&=I\left(R_z\boldsymbol{p}^*\right)+\boldsymbol{0}=R_z\boldsymbol{p}^*
+	\end{split}
+\end{equation}
+
+Since $R_z$ is a DCM, it is orthogonal, so $R_z^\top R_z=I$. Multiplying both sides by $R_z^\top$ to solve for $\boldsymbol{p}^*$:
+\begin{equation}
+	\boldsymbol{p}=R_z\boldsymbol{p}^*\quad\implies\quad R_z^\top\boldsymbol{p}=R_z^\top R_z\boldsymbol{p}^*=I\boldsymbol{p}^*=\boldsymbol{p}^*\quad\implies\quad\boldsymbol{p}^*=R_z(n_Mt+\phi_M)^\top\boldsymbol{p}
+\end{equation}
+
+Thus this gives explicit functions for $\boldsymbol{q}^*$ and $\boldsymbol{p}^*$ as a function of $\boldsymbol{q}$ and $\boldsymbol{p}$ respectively:
+\begin{equation}
+	\boldsymbol{q}^*=R_z(n_Mt+\phi_M)^\top\boldsymbol{q},\qquad\boldsymbol{p}^*=R_z(n_Mt+\phi_M)^\top\boldsymbol{p}
+\end{equation}
+
+And multiplying both sides of the $\boldsymbol{q}^*$ expression by $R_z$, using $R_zR_z^\top=I$, gives the inverse map, alongside the $\boldsymbol{p}$ expression already found above:
+\begin{equation}
+	R_z\boldsymbol{q}^*=R_zR_z^\top\boldsymbol{q}=I\boldsymbol{q}=\boldsymbol{q}\quad\implies\quad\boldsymbol{q}=R_z\boldsymbol{q}^*,\qquad\boldsymbol{p}=R_z\boldsymbol{p}^*
+\end{equation}
+
+Which means the next step is to substitute these values to form the Kamiltonian $K$ using the given time-dependent transforming expression for $H$ to $K$:
+\begin{equation}
+	\begin{split}
+		&= K(\boldsymbol{q}^*,\boldsymbol{p}^*,t) \\
+		&=H(\boldsymbol{q},\boldsymbol{p},t)+\frac{\partial W_2}{\partial t} \\
+		&=H\left(R_z\boldsymbol{q}^*,R_z\boldsymbol{p}^*,t\right)+\frac{\partial}{\partial t}\left(\boldsymbol{f}(\boldsymbol{q},t)\cdot\boldsymbol{p}^*\right) \\
+		&=\frac{1}{2}\|R_z\boldsymbol{p}^*\|_2^2-\frac{\mu}{\|R_z\boldsymbol{q}^*\|_2}-\frac{\mu_M}{\|\boldsymbol{R}(t)-R_z\boldsymbol{q}^*\|_2}+\frac{\mu_M}{d_M^3}\left(R_z\boldsymbol{q}^*\right)\cdot\boldsymbol{R}(t)+\frac{\partial}{\partial t}\left(\left(R_z^\top\boldsymbol{q}\right)\cdot\boldsymbol{p}^*\right) \\
+		&=\frac{1}{2}\|R_z\boldsymbol{p}^*\|_2^2-\frac{\mu}{\|R_z\boldsymbol{q}^*\|_2}-\frac{\mu_M}{\|\boldsymbol{R}(t)-R_z\boldsymbol{q}^*\|_2}+\frac{\mu_M}{d_M^3}\boldsymbol{q}^{*\top}R_z^\top\boldsymbol{R}(t)+\frac{\partial}{\partial t}\left(\left(R_z^\top\boldsymbol{q}\right)\cdot\boldsymbol{p}^*\right)
+	\end{split}
+\end{equation}
+
+Since $R_z$ is orthogonal, $R_z^\top R_z=I$, below norms in the $K$ construction are unchanged by the rotation:
+\begin{equation}
+	\begin{split}
+		\|R_z\boldsymbol{p}^*\|_2^2&=\left(R_z\boldsymbol{p}^*\right)^\top\left(R_z\boldsymbol{p}^*\right)=\boldsymbol{p}^{*\top}R_z^\top R_z\boldsymbol{p}^*=\boldsymbol{p}^{*\top}I\boldsymbol{p}^*=\|\boldsymbol{p}^*\|_2^2 \\
+		\|R_z\boldsymbol{q}^*\|_2&=\sqrt{\left(R_z\boldsymbol{q}^*\right)^\top\left(R_z\boldsymbol{q}^*\right)}=\sqrt{\boldsymbol{q}^{*\top}R_z^\top R_z\boldsymbol{q}^*}=\sqrt{\boldsymbol{q}^{*\top}I\boldsymbol{q}^*}=\|\boldsymbol{q}^*\|_2
+	\end{split}
+\end{equation}
+
+For the matrix product $R_z^\top\boldsymbol{R}(t)$:
+\begin{equation}
+	\begin{split}
+		R_z^\top\boldsymbol{R}(t)&=
+		\begin{bmatrix}
+			\cos(n_Mt+\phi_M) & \sin(n_Mt+\phi_M) & 0 \\
+			-\sin(n_Mt+\phi_M) & \cos(n_Mt+\phi_M) & 0 \\
+			0 & 0 & 1
+		\end{bmatrix}
+		d_M
+		\begin{bmatrix}
+			\cos(n_Mt+\phi_M) \\
+			\sin(n_Mt+\phi_M) \\
+			0
+		\end{bmatrix} \\
+		&=d_M
+		\begin{bmatrix}
+			\cos(n_Mt+\phi_M)\cos(n_Mt+\phi_M)+\sin(n_Mt+\phi_M)\sin(n_Mt+\phi_M)+(0)(0) \\
+			-\sin(n_Mt+\phi_M)\cos(n_Mt+\phi_M)+\cos(n_Mt+\phi_M)\sin(n_Mt+\phi_M)+(0)(0) \\
+			(0)\cos(n_Mt+\phi_M)+(0)\sin(n_Mt+\phi_M)+(1)(0)
+		\end{bmatrix} \\
+		&=d_M
+		\begin{bmatrix}
+			\cos^2(n_Mt+\phi_M)+\sin^2(n_Mt+\phi_M) \\
+			-\sin(n_Mt+\phi_M)\cos(n_Mt+\phi_M)+\sin(n_Mt+\phi_M)\cos(n_Mt+\phi_M) \\
+			0
+		\end{bmatrix} \\
+		&=d_M
+		\begin{bmatrix}
+			1 \\
+			0 \\
+			0
+		\end{bmatrix}=
+		\begin{bmatrix}
+			d_M \\
+			0 \\
+			0
+		\end{bmatrix}
+	\end{split}
+\end{equation}
+
+Then, substituting this matrix product into the dot product term in the $K$ construction:
+\begin{equation}
+	\begin{split}
+		\frac{\mu_M}{d_M^3}\boldsymbol{q}^{*\top}R_z^\top\boldsymbol{R}(t)&=\frac{\mu_M}{d_M^3}\boldsymbol{q}^*\cdot\left(R_z^\top\boldsymbol{R}(t)\right)=\frac{\mu_M}{d_M^3}
+		\begin{bmatrix}
+			q_x^* \\
+			q_y^* \\
+			q_z^*
+		\end{bmatrix}\cdot
+		\begin{bmatrix}
+			d_M \\
+			0 \\
+			0
+		\end{bmatrix} \\
+		&=\frac{\mu_M}{d_M^3}\left(q_x^*d_M+q_y^*(0)+q_z^*(0)\right)=\frac{\mu_M}{d_M^3}\left(d_Mq_x^*\right)=\frac{\mu_M}{d_M^2}q_x^*
+	\end{split}
+\end{equation}
+
+Then, we can insert this matrix product into the other remaining norm by inserting $I=R_zR_z^\top$ in front of $\boldsymbol{R}(t)$ to remove time dependence from the last part of $H$:
+\begin{equation}
+	\begin{split}
+		&=\|\boldsymbol{R}(t)-R_z\boldsymbol{q}^*\|_2 \\
+		&=\|R_zR_z^\top\boldsymbol{R}(t)-R_z\boldsymbol{q}^*\|_2=\|R_z\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)\|_2 \\
+		&=\sqrt{\left(R_z\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)\right)^\top\left(R_z\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)\right)} \\
+		&=\sqrt{\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)^\top R_z^\top R_z\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)} \\
+		&=\sqrt{\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)^\top I\left(R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\right)}=\|R_z^\top\boldsymbol{R}(t)-\boldsymbol{q}^*\|_2 \\
+		&=\left\|
+		\begin{bmatrix}
+			d_M \\
+			0 \\
+			0
+		\end{bmatrix}-
+		\begin{bmatrix}
+			q_x^* \\
+			q_y^* \\
+			q_z^*
+		\end{bmatrix}\right\|_2=\sqrt{\left(d_M-q_x^*\right)^2+\left(q_y^*\right)^2+\left(q_z^*\right)^2}
+	\end{split}
+\end{equation}
+
+Then we evaluate the time partial noting that $\boldsymbol{q}$ and $\boldsymbol{p}^*$ are held fixed in the partial derivative, since they are independent arguments of $W_2$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial W_2}{\partial t}&=\frac{\partial}{\partial t}\left(\left(R_z^\top\boldsymbol{q}\right)\cdot\boldsymbol{p}^*\right) \\
+		&=\frac{\partial\left(R_z^\top\boldsymbol{q}\right)}{\partial t}\cdot\boldsymbol{p}^*+\left(R_z^\top\boldsymbol{q}\right)\cdot\frac{\partial\boldsymbol{p}^*}{\partial t} \\
+		&=\left(\frac{\partial R_z^\top}{\partial t}\boldsymbol{q}+R_z^\top\frac{\partial\boldsymbol{q}}{\partial t}\right)\cdot\boldsymbol{p}^*+\left(R_z^\top\boldsymbol{q}\right)\cdot\frac{\partial\boldsymbol{p}^*}{\partial t} \\
+		&=\left(\frac{\partial R_z^\top}{\partial t}\boldsymbol{q}+R_z^\top\boldsymbol{0}\right)\cdot\boldsymbol{p}^*+\left(R_z^\top\boldsymbol{q}\right)\cdot\boldsymbol{0} \\
+		&=\left(\frac{\partial R_z^\top}{\partial t}\boldsymbol{q}+\boldsymbol{0}\right)\cdot\boldsymbol{p}^*+0 \\
+		&=\left(\frac{\partial R_z^\top}{\partial t}\boldsymbol{q}\right)\cdot\boldsymbol{p}^*
+	\end{split}
+\end{equation}
+
+Taking the time derivative of each element of $R_z^\top$ with the chain rule:
+\begin{equation}
+	\footnotesize
+	\begin{split}
+		\frac{\partial R_z^\top}{\partial t}&=\frac{\partial}{\partial t}
+		\begin{bmatrix}
+			\cos(n_Mt+\phi_M) & \sin(n_Mt+\phi_M) & 0 \\
+			-\sin(n_Mt+\phi_M) & \cos(n_Mt+\phi_M) & 0 \\
+			0 & 0 & 1
+		\end{bmatrix} \\
+		&=
+		\begin{bmatrix}
+			\frac{\partial}{\partial t}\cos(n_Mt+\phi_M) & \frac{\partial}{\partial t}\sin(n_Mt+\phi_M) & \frac{\partial}{\partial t}(0) \\
+			-\frac{\partial}{\partial t}\sin(n_Mt+\phi_M) & \frac{\partial}{\partial t}\cos(n_Mt+\phi_M) & \frac{\partial}{\partial t}(0) \\
+			\frac{\partial}{\partial t}(0) & \frac{\partial}{\partial t}(0) & \frac{\partial}{\partial t}(1)
+		\end{bmatrix} \\
+		&=
+		\begin{bmatrix}
+			\frac{\partial\cos(n_Mt+\phi_M)}{\partial(n_Mt+\phi_M)}\frac{\partial(n_Mt+\phi_M)}{\partial t} & \frac{\partial\sin(n_Mt+\phi_M)}{\partial(n_Mt+\phi_M)}\frac{\partial(n_Mt+\phi_M)}{\partial t} & 0 \\
+			-\frac{\partial\sin(n_Mt+\phi_M)}{\partial(n_Mt+\phi_M)}\frac{\partial(n_Mt+\phi_M)}{\partial t} & \frac{\partial\cos(n_Mt+\phi_M)}{\partial(n_Mt+\phi_M)}\frac{\partial(n_Mt+\phi_M)}{\partial t} & 0 \\
+			0 & 0 & 0
+		\end{bmatrix} \\
+		&=
+		\begin{bmatrix}
+			-\sin(n_Mt+\phi_M)(n_M+0) & \cos(n_Mt+\phi_M)(n_M+0) & 0 \\
+			-\cos(n_Mt+\phi_M)(n_M+0) & -\sin(n_Mt+\phi_M)(n_M+0) & 0 \\
+			0 & 0 & 0
+		\end{bmatrix} \\
+		&=n_M
+		\begin{bmatrix}
+			-\sin(n_Mt+\phi_M) & \cos(n_Mt+\phi_M) & 0 \\
+			-\cos(n_Mt+\phi_M) & -\sin(n_Mt+\phi_M) & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+	\end{split}
+	\normalsize
+\end{equation}
+
+Before multiplying $\frac{\partial R_z^\top}{\partial t}$ by $\boldsymbol{q}$, we substitute the inverse of the coordinate transformation, $\boldsymbol{q}=R_z\boldsymbol{q}^*$:
+\begin{equation}
+	\frac{\partial R_z^\top}{\partial t}\boldsymbol{q}=\frac{\partial R_z^\top}{\partial t}R_z\boldsymbol{q}^*
+\end{equation}
+
+Evaluating the matrix product $\frac{\partial R_z^\top}{\partial t}R_z$ first:
+\begin{equation}
+	\footnotesize
+	\begin{split}
+		\frac{\partial R_z^\top}{\partial t}R_z&=n_M
+		\begin{bmatrix}
+			-\sin(n_Mt+\phi_M) & \cos(n_Mt+\phi_M) & 0 \\
+			-\cos(n_Mt+\phi_M) & -\sin(n_Mt+\phi_M) & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+		\begin{bmatrix}
+			\cos(n_Mt+\phi_M) & -\sin(n_Mt+\phi_M) & 0 \\
+			\sin(n_Mt+\phi_M) & \cos(n_Mt+\phi_M) & 0 \\
+			0 & 0 & 1
+		\end{bmatrix} \\
+		&=n_M
+		\begin{bmatrix}
+			-\sin\cos+\cos\sin+(0)(0) & \sin^2+\cos^2+(0)(0) & (-\sin)(0)+(\cos)(0)+(0)(1) \\
+			-\cos^2-\sin^2+(0)(0) & \cos\sin-\sin\cos+(0)(0) & (-\cos)(0)+(-\sin)(0)+(0)(1) \\
+			(0)\cos+(0)\sin+(0)(0) & -(0)\sin+(0)\cos+(0)(0) & (0)(0)+(0)(0)+(0)(1)
+		\end{bmatrix} \\
+		&=n_M
+		\begin{bmatrix}
+			0 & 1 & 0 \\
+			-1 & 0 & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+	\end{split}
+	\normalsize
+\end{equation}
+where the arguments $(n_Mt+\phi_M)$ are dropped in the middle line for space. \\
+
+Then multiplying by $\boldsymbol{q}^*$:
+\begin{equation}
+	\frac{\partial R_z^\top}{\partial t}R_z\boldsymbol{q}^*=n_M
+	\begin{bmatrix}
+		0 & 1 & 0 \\
+		-1 & 0 & 0 \\
+		0 & 0 & 0
+	\end{bmatrix}
+	\begin{bmatrix}
+		q_x^* \\
+		q_y^* \\
+		q_z^*
+	\end{bmatrix}=n_M
+	\begin{bmatrix}
+		(0)q_x^*+(1)q_y^*+(0)q_z^* \\
+		(-1)q_x^*+(0)q_y^*+(0)q_z^* \\
+		(0)q_x^*+(0)q_y^*+(0)q_z^*
+	\end{bmatrix}=n_M
+	\begin{bmatrix}
+		q_y^* \\
+		-q_x^* \\
+		0
+	\end{bmatrix}
+\end{equation}
+
+Then taking the dot product with $\boldsymbol{p}^*$:
+\begin{equation}
+	\begin{split}
+		\left(\frac{\partial R_z^\top}{\partial t}R_z\boldsymbol{q}^*\right)\cdot\boldsymbol{p}^*&=n_M
+		\begin{bmatrix}
+			q_y^* \\
+			-q_x^* \\
+			0
+		\end{bmatrix}\cdot
+		\begin{bmatrix}
+			p_x^* \\
+			p_y^* \\
+			p_z^*
+		\end{bmatrix}=n_M\left(q_y^*p_x^*-q_x^*p_y^*+(0)p_z^*\right) \\
+		&=-n_M\left(q_x^*p_y^*-q_y^*p_x^*\right)
+	\end{split}
+\end{equation}
+
+So, we can then substitute all of the above terms into the Kamiltonian construction:
+\begin{equation}
+	\begin{split}
+		K&=\frac{1}{2}\|R_z\boldsymbol{p}^*\|_2^2-\frac{\mu}{\|R_z\boldsymbol{q}^*\|_2}-\frac{\mu_M}{\|\boldsymbol{R}(t)-R_z\boldsymbol{q}^*\|_2}+\frac{\mu_M}{d_M^3}\boldsymbol{q}^{*\top}R_z^\top\boldsymbol{R}(t)+\frac{\partial}{\partial t}\left(\left(R_z^\top\boldsymbol{q}\right)\cdot\boldsymbol{p}^*\right) \\
+		&=\frac{1}{2}\|\boldsymbol{p}^*\|_2^2-\frac{\mu}{\|\boldsymbol{q}^*\|_2}-\frac{\mu_M}{\sqrt{\left(d_M-q_x^*\right)^2+\left(q_y^*\right)^2+\left(q_z^*\right)^2}}+\frac{\mu_M}{d_M^2}q_x^*-n_M\left(q_x^*p_y^*-q_y^*p_x^*\right)
+	\end{split}
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Thus, the type-2 generating function linear in the new momentum $\boldsymbol{p}^*$ is:
+	\begin{equation}
+		W_2(\boldsymbol{q},\boldsymbol{p}^*,t)=\left(R_z(n_Mt+\phi_M)^\top\boldsymbol{q}\right)\cdot\boldsymbol{p}^*
+	\end{equation}
+	Which gives the coordinate transformation and momentum map:
+	\begin{equation}
+		\boldsymbol{q}^*=R_z(n_Mt+\phi_M)^\top\boldsymbol{q},\qquad\boldsymbol{p}^*=R_z(n_Mt+\phi_M)^\top\boldsymbol{p}
+	\end{equation}
+	And the transformed Kamiltonian is:
+	\begin{equation}
+		\begin{split}
+			K=&\frac{1}{2}\|\boldsymbol{p}^*\|_2^2-\frac{\mu}{\|\boldsymbol{q}^*\|_2}-\frac{\mu_M}{\sqrt{\left(d_M-q_x^*\right)^2+\left(q_y^*\right)^2+\left(q_z^*\right)^2}} \\
+			&+\frac{\mu_M}{d_M^2}q_x^*-n_M\left(q_x^*p_y^*-q_y^*p_x^*\right)
+		\end{split}
+	\end{equation}
+\end{mdframed}
+
+\subsection*{(c.2): Find}
+
+Show that $K$ is autonomous and that, when expressed in the original variables, it equals the conserved quantity found in part (b.5). \\
+
+\textbf{Analysis/Conclusions:}\\
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	We see in the final result for (c.1) that there is no explicit time dependence in $K$:
+	\begin{equation}
+		\begin{split}
+			K=&\frac{1}{2}\|\boldsymbol{p}^*\|_2^2-\frac{\mu}{\|\boldsymbol{q}^*\|_2}-\frac{\mu_M}{\sqrt{\left(d_M-q_x^*\right)^2+\left(q_y^*\right)^2+\left(q_z^*\right)^2}} \\
+			&+\frac{\mu_M}{d_M^2}q_x^*-n_M\left(q_x^*p_y^*-q_y^*p_x^*\right)
+		\end{split}
+	\end{equation}
+	By definition, this makes $K$ autonomous.
+\end{mdframed}
 
 \end{document}

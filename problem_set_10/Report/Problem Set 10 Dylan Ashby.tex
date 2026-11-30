@@ -1,0 +1,1128 @@
+\documentclass[titlepage]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{algorithmicx}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{mdframed}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{mathtools}
+
+\newcommand{\diag}{\operatorname{diag}}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+\lstset{frame=single,
+	language=matlab,
+	aboveskip=3mm,
+	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	basicstyle={\small\ttfamily},
+	numbers=none,
+	numberstyle=\tiny\color{gray},
+	keywordstyle=\color{blue},
+	commentstyle=\color{dkgreen},
+	stringstyle=\color{mauve},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=3
+}
+
+\setlength{\parindent}{0pt}
+
+\title{AAE 50700: Principles of Dynamics\\ Problem Set 10 Report}
+\author{Dylan Ashby}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{(a): Given}
+
+Consider a spacecraft orbiting Earth under $J_2$ gravity. Use an inertial Earth-centered frame with the positive $z$ axis along Earth's symmetry axis. Let $\boldsymbol{r}=[x,y,z]^\top$ be the spacecraft position and $r=\|\boldsymbol{r}\|_2$. Taking $\boldsymbol{q}=\boldsymbol{r}$, the specific momentum is $\boldsymbol{p}=\dot{\boldsymbol{r}}$, and the specific Hamiltonian is given by:
+\begin{equation}
+	H=H_0+V_{J_2},\quad H_0=\frac{1}{2}\|\boldsymbol{p}\|_2^2-\frac{\mu}{r},\quad V_{J_2}=\frac{\mu J_2R_E^2}{2r^3}\left(3\frac{z^2}{r^2}-1\right)
+	\label{eq:potential}
+\end{equation}
+where $H_0$ is the Hamiltonian for the pure Keplerian motion, and $V_{J_2}$ is the perturbing potential. As discussed in class, celestial mechanics often use the negative of potential, i.e., $\mathcal{R}_{J_2}=-V_{J_2}$ for $J_2$ perturbation. Use $\mu=398600\,km^3/s^2$, $R_E=6378.137\,km$, and $J_2=1.08263\times 10^{-3}$. \\
+
+Recall from PS9 that the Delaunay variables are related to the classical orbital elements by
+\begin{equation}
+	(l,g,h)=(M,\omega,\Omega),\quad L_D=\sqrt{\mu a},\quad G_D=L_D\sqrt{1-e^2},\quad H_D=G_D\cos(i)
+	\label{eq:delaunay}
+\end{equation}
+
+Note that $r=\frac{a(1-e^2)}{1+e\cos\nu}$ and $\frac{z}{r}=\sin i\sin(\omega+\nu)$, where $\nu$ is true anomaly.
+
+\subsection*{(a.1): Find}
+
+Derive the EoM in Delaunay variables from Hamilton's equations, where you can use $H_0=-\mu^2/(2L_D^2)$ without derivation (derived in class). You do not need to carry out the partial derivatives of $\mathcal{R}_{J_2}$ for now. Identify cyclic angle(s) and conserved conjugate momenta. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+From the problem definition, we know the Hamiltonian is of the form $H=H_0+V_{J_2}$ where $V_{J_2}$ is the perturbing potential. Likewise, since $\mathcal{R}_{J_2}=-V_{J_2}$:
+\begin{equation}
+	H=H_0+V_{J_2}\quad\implies\quad H=H_0-\mathcal{R}_{J_2}
+\end{equation}
+
+The definition of $H_0$ in terms of Delaunay variables is given without derivation, so the only thing left to derive is $\mathcal{R}_{J_2}$ in terms of Delaunay variables. Substituting the given values in Eq.~(\ref{eq:delaunay}) as well as the given definitions for $r$ and $\frac{z}{r}$ into Eq.~(\ref{eq:potential}), we get:
+\begin{equation}
+	\begin{split}
+		\mathcal{R}_{J_2}&=-\frac{\mu J_2R_E^2}{2r^3}\left(3\frac{z^2}{r^2}-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}r^{-3}\left(3\left(\frac{z}{r}\right)^2-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}\left(\frac{a(1-e^2)}{1+e\cos\nu}\right)^{-3}\left(3\left(\sin i\sin(\omega+\nu)\right)^2-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}\left(\frac{1+e\cos\nu}{a(1-e^2)}\right)^{3}\left(3\sin^2 i\sin^2(\omega+\nu)-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}\left(\frac{1+e\cos\nu}{a(1-e^2)}\right)^{3}\left(3\left(1-\cos^2 i\right)\sin^2(\omega+\nu)-1\right) \\
+	\end{split}
+\end{equation}
+
+With some simple algebra we can rewrite our Delaunay action variables in terms of Keplerian elements:
+\begin{equation}
+	\begin{aligned}
+		L_D&=\sqrt{\mu a}&&\implies\quad L_D^2=\mu a&&\implies\quad a=\frac{L_D^2}{\mu} \\
+		G_D&=L_D\sqrt{1-e^2}&&\implies\quad \left(\frac{G_D}{L_D}\right)^2=1-e^2&&\implies\quad e=\sqrt{1-\left(\frac{G_D}{L_D}\right)^2} \\
+		H_D&=G_D\cos i&&\implies\quad \cos i=\frac{H_D}{G_D}&&
+	\end{aligned}
+	\label{eq:kep2delaunay}
+\end{equation}
+
+Which then substitute into our algebra of $\mathcal{R}_{J_2}$:
+\begin{equation}
+	\begin{split}
+		\mathcal{R}_{J_2}&=-\frac{\mu J_2R_E^2}{2}\left(\frac{1+e\cos\nu}{\frac{L_D^2}{\mu}\left(\frac{G_D}{L_D}\right)^2}\right)^{3}\left(3\left(1-\left(\frac{H_D}{G_D}\right)^2\right)\sin^2(\omega+\nu)-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}\left(\frac{1+e\cos\nu}{\frac{L_D^2}{\mu}\frac{G_D^2}{L_D^2}}\right)^{3}\left(3\left(1-\frac{H_D^2}{G_D^2}\right)\sin^2(\omega+\nu)-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}\left(\frac{\mu\left(1+e\cos\nu\right)}{G_D^2}\right)^{3}\left(3\left(1-\frac{H_D^2}{G_D^2}\right)\sin^2(\omega+\nu)-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2}\frac{\mu^3\left(1+e\cos\nu\right)^3}{G_D^6}\left(3\left(1-\frac{H_D^2}{G_D^2}\right)\sin^2(\omega+\nu)-1\right) \\
+		&=-\frac{\mu^4J_2R_E^2}{2G_D^6}\left(1+e\cos\nu\right)^3\left(3\left(1-\frac{H_D^2}{G_D^2}\right)\sin^2(\omega+\nu)-1\right) \\
+		&=-\frac{\mu^4J_2R_E^2}{2G_D^6}\left(1+\sqrt{1-\frac{G_D^2}{L_D^2}}\cos\nu\right)^3\left(3\left(1-\frac{H_D^2}{G_D^2}\right)\sin^2(\omega+\nu)-1\right)
+	\end{split}
+	\label{eq:rj2progress}
+\end{equation}
+
+Then, we must then substitute in the relationships to the angle variables, which as stated in the problem definition map directly to Keplerian elements:
+\begin{equation}
+	(l,g,h)=(M,\omega,\Omega)
+\end{equation}
+
+The expression for $\mathcal{R}_{J_2}$ at the end of Eq.~(\ref{eq:rj2progress}) is a function of true anomaly $\nu$, which can be related directly to mean anomaly $M$ using Kepler's equation, and the half-angle relation between eccentric anomaly $E$ and true anomaly:
+\begin{equation}
+	\begin{aligned}
+		M&=E-e\sin E \\
+		\tan\frac{E}{2}&=\sqrt{\frac{1-e}{1+e}}\tan\frac{\nu}{2}
+	\end{aligned}
+	\label{eq:Mtonurelation}
+\end{equation}
+
+We then see in Eq.~(\ref{eq:Mtonurelation}) that $\nu$ is a function of $E$ and $e$, where $E$ is itself a function of $M$ and $e$, meaning $\nu$ is a function of $M$ and $e$. Since $M=l$ and $e$ is a function of $L_D$ and $G_D$, the true anomaly is a function of Delaunay variables only:
+\begin{equation}
+	\nu(M,e)\quad\implies\quad\nu(l,L_D,G_D)
+\end{equation}
+
+And then, $\omega$ can be directly substituted for $g$. This makes the $\mathcal{R}_{J_2}$ equation in Eq.~(\ref{eq:rj2progress}) become:
+\begin{equation}
+	\mathcal{R}_{J_2}=-\frac{\mu^4J_2R_E^2}{2G_D^6}\left(1+\sqrt{1-\frac{G_D^2}{L_D^2}}\cos\nu(l,L_D,G_D)\right)^3\left(3\left(1-\frac{H_D^2}{G_D^2}\right)\sin^2(g+\nu(l,L_D,G_D))-1\right)
+\end{equation}
+
+Thus this puts the potential function $\mathcal{R}_{J_2}$ in terms of purely Delaunay variables, specifically it is a function of all of them except for Right Ascension of the Ascending node $\Omega=h$. Since this problem does not require partials of $\mathcal{R}_{J_2}$ to be evaluated, we can compactly write the Hamiltonian $H$ as:
+\begin{equation}
+	H(l,g,L_D,G_D,H_D)=H_0(L_D)-\mathcal{R}_{J_2}(l,g,L_D,G_D,H_D)
+\end{equation}
+
+Which shows that $H$ is a function of $l$, $g$, $L_D$, $G_D$, and $H_D$. Then, we can substitute in the given expression for $H_0$ derived in class to get:
+\begin{equation}
+	H(l,g,L_D,G_D,H_D)=-\frac{\mu^2}{2L_D^2}-\mathcal{R}_{J_2}(l,g,L_D,G_D,H_D)
+\end{equation}
+
+Then, using Hamiltons equations, we find the equations for the Delaunay angle variables and action variables, which are analogous to generalized coordinates $\boldsymbol{q}$ and conjugate momenta $\boldsymbol{p}$ respectively, using:
+\begin{equation}
+	\boldsymbol{q}=\begin{bmatrix}l\\g\\h\end{bmatrix}\quad\quad\quad\boldsymbol{p}=\begin{bmatrix}L_D\\G_D\\H_D\end{bmatrix}\quad\quad\quad\dot{\boldsymbol{q}}=\frac{\partial H}{\partial\boldsymbol{p}}\quad\quad\quad\dot{\boldsymbol{p}}=-\frac{\partial H}{\partial\boldsymbol{q}}
+\end{equation}
+
+Which then results in the following gradients:
+\begin{equation}
+	\begin{split}
+		\dot{l}&=\frac{\partial H}{\partial L_D}=\frac{\partial}{\partial L_D}\left(-\frac{\mu^2}{2L_D^2}\right)-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}=\frac{\mu^2}{L_D^3}-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D} \\
+		\\
+		\dot{g}&=\frac{\partial H}{\partial G_D}=\frac{\partial}{\partial G_D}\left(-\frac{\mu^2}{2L_D^2}\right)-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D}=0-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D}=-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D} \\
+		\\
+		\dot{h}&=\frac{\partial H}{\partial H_D}=\frac{\partial}{\partial H_D}\left(-\frac{\mu^2}{2L_D^2}\right)-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}=0-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}=-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D} \\
+		\\
+		\dot{L}_D&=-\frac{\partial H}{\partial l}=-\frac{\partial}{\partial l}\left(-\frac{\mu^2}{2L_D^2}\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial l}=0+\frac{\partial\mathcal{R}_{J_2}}{\partial l}=\frac{\partial\mathcal{R}_{J_2}}{\partial l} \\
+		\\
+		\dot{G}_D&=-\frac{\partial H}{\partial g}=-\frac{\partial}{\partial g}\left(-\frac{\mu^2}{2L_D^2}\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial g}=0+\frac{\partial\mathcal{R}_{J_2}}{\partial g}=\frac{\partial\mathcal{R}_{J_2}}{\partial g} \\
+		\\
+		\dot{H}_D&=-\frac{\partial H}{\partial h}=-\frac{\partial}{\partial h}\left(-\frac{\mu^2}{2L_D^2}\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial h}=0+0=0
+	\end{split}
+\end{equation}
+Note that because $H$ is not a function of $h$, its conjugate momenta $H_D$ is conserved.\\
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	For clarity, the equations of motion are written as:
+	\begin{equation}
+		\begin{aligned}
+			\dot{l}&=\frac{\mu^2}{L_D^3}-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D} &\qquad \dot{L}_D&=\frac{\partial\mathcal{R}_{J_2}}{\partial l} \\
+			\dot{g}&=-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D} &\qquad \dot{G}_D&=\frac{\partial\mathcal{R}_{J_2}}{\partial g} \\
+			\dot{h}&=-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D} &\qquad \dot{H}_D&=0
+		\end{aligned}
+	\end{equation}
+	\textbf{The only cyclic angle is $h=\Omega$} because the Hamiltonian $H$ is not a function of $h$. This means \textbf{its conserved conjugate momenta is $H_D$}, which we see that confirmed from $\dot{H}_D=0$ from the equations of motion above.
+\end{mdframed}
+
+\newpage
+
+\subsection*{(a.2): Find}
+
+Using the EOM from (a.1), derive the Lagrange planetary equations (LPEs) for classical orbital elements, which expresses the time derivatives of $(a,e,i,M,\omega,\Omega)$. Again, you do not need to carry out the partial derivatives of $\mathcal{R}_{J_2}$ w.r.t. $(a,e,i,M,\omega,\Omega)$ for now. Discuss which angles become undefined as $e\to0$ or $i\to0$ and how the singularities appear in the LPEs. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+To use the result from (a.1) to get the LPE's, we first revisit our relations of the Keplerian elements to the Delaunay variables shown in Eq.~(\ref{eq:kep2delaunay}) starting with just $a$, $e$, and $i$:
+\begin{equation}
+	a=\frac{L_D^2}{\mu}\quad\quad\quad e^2=1-\left(\frac{G_D}{L_D}\right)^2\quad\quad\quad\cos i=\frac{H_D}{G_D}
+\end{equation}
+
+Then we take the differentials of each of these relationships:
+\begin{equation}
+	\begin{split}
+		da&=\frac{\partial a}{\partial L_D}\,dL_D=\frac{2L_D}{\mu}\,dL_D \\
+		\\
+		\frac{d\left(e^2\right)}{de}\,de=2e\,de&=\frac{\partial\left(e^2\right)}{\partial L_D}\,dL_D+\frac{\partial\left(e^2\right)}{\partial G_D}\,dG_D=\frac{2G_D^2}{L_D^3}\,dL_D-\frac{2G_D}{L_D^2}\,dG_D \\
+		\\
+		\frac{d\left(\cos i\right)}{di}\,di=-\sin i\,di&=\frac{\partial\left(\cos i\right)}{\partial H_D}\,dH_D+\frac{\partial\left(\cos i\right)}{\partial G_D}\,dG_D \\
+		&=\frac{1}{G_D}\,dH_D-\frac{H_D}{G_D^2}\,dG_D=\frac{1}{G_D}\,dH_D-\frac{\cos i}{G_D}\,dG_D
+	\end{split}
+	\label{eq:keplerdifferential}
+\end{equation}
+
+So, then using the above differentials and the Hamilton's Equations for Delaunay variables derived in (a.1), we can obtain the time derivatives of $a$, $e$, $i$, $\omega$, $\Omega$, and $M$.\\
+
+So for $a$, $e$, and $i$:
+\begin{equation}
+	\begin{split}
+		\frac{\mathrm{d}a}{\mathrm{d}t}&=\frac{2L_D}{\mu}\frac{\mathrm{d}L_D}{\mathrm{d}t}=\frac{2L_D}{\mu}\frac{\partial\mathcal{R}_{J_2}}{\partial l}=\frac{2L_D}{\mu}\frac{\partial\mathcal{R}_{J_2}}{\partial M} \\
+		\\
+		\frac{\mathrm{d}e}{\mathrm{d}t}&=\frac{1}{2e}\left(\frac{2G_D^2}{L_D^3}\frac{\mathrm{d}L_D}{\mathrm{d}t}-\frac{2G_D}{L_D^2}\frac{\mathrm{d}G_D}{\mathrm{d}t}\right)=\frac{1}{2e}\left(\frac{2G_D^2}{L_D^3}\frac{\partial\mathcal{R}_{J_2}}{\partial l}-\frac{2G_D}{L_D^2}\frac{\partial\mathcal{R}_{J_2}}{\partial g}\right) \\
+		&=\frac{1}{2e}\left(\frac{2G_D^2}{L_D^3}\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\frac{2G_D}{L_D^2}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right) \\
+		\\
+		\frac{\mathrm{d}i}{\mathrm{d}t}&=-\frac{1}{\sin i}\left(\frac{1}{G_D}\frac{\mathrm{d}H_D}{\mathrm{d}t}-\frac{\cos i}{G_D}\frac{\mathrm{d}G_D}{\mathrm{d}t}\right)=-\frac{1}{G_D\sin i}\left(\frac{\partial\mathcal{R}_{J_2}}{\partial h}-\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial g}\right) \\
+		&=-\frac{1}{G_D\sin i}\left(\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}-\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right)
+	\end{split}
+	\label{eq:elementratespartial}
+\end{equation}
+Where we substitute $\dot{L}_D$, $\dot{G}_D$, and $\dot{H}_D$ from the Hamilton's equations derived in (a.1), and then replace the Delaunay angles with their classical counterparts $(l,g,h)=(M,\omega,\Omega)$. \\
+
+To express these in terms of classical elements only, we can use the given relations of the action variables to Keplerian elements, which for simplicity we write in terms of the mean motion ($n=\sqrt{\mu/a^3}\to\mu=n^2a^3$):
+\begin{equation}
+	\begin{aligned}
+		L_D&=\sqrt{\mu a}=\sqrt{n^2a^3a}=\sqrt{n^2a^4}=na^2 \\
+		G_D&=L_D\sqrt{1-e^2}=na^2\sqrt{1-e^2} \\
+		H_D&=G_D\cos i=na^2\sqrt{1-e^2}\cos i
+	\end{aligned}
+\end{equation}
+
+So, then we substitute these action relationships into Eq.(\ref{eq:elementratespartial}):
+\begin{equation}
+	\begin{split}
+		\frac{\mathrm{d}a}{\mathrm{d}t}&=\frac{2L_D}{\mu}\frac{\partial\mathcal{R}_{J_2}}{\partial M}=\frac{2na^2}{n^2a^3}\frac{\partial\mathcal{R}_{J_2}}{\partial M}=\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial M} \\
+		\\
+		\frac{\mathrm{d}e}{\mathrm{d}t}&=\frac{1}{2e}\left(\frac{2G_D^2}{L_D^3}\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\frac{2G_D}{L_D^2}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right)=\frac{1}{2e}\left(\frac{2n^2a^4\left(1-e^2\right)}{n^3a^6}\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\frac{2na^2\sqrt{1-e^2}}{n^2a^4}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right) \\
+		&=\frac{1}{2e}\left(\frac{2\left(1-e^2\right)}{na^2}\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\frac{2\sqrt{1-e^2}}{na^2}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right)=\frac{1}{na^2e}\left(\left(1-e^2\right)\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\sqrt{1-e^2}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right) \\
+		\\
+		\frac{\mathrm{d}i}{\mathrm{d}t}&=-\frac{1}{G_D\sin i}\left(\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}-\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right)=-\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}-\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}\right) \\
+		&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}-\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}\right)
+	\end{split}
+	\label{eq:lagrangep1}
+\end{equation}
+
+Then, the derivation for $M$, $\omega$, and $\Omega$ time derivative can come directly from their respective Delaunay variable EoM's since they have a direct relationship with their respective angle variables. Note too, that we can use earlier stated expressions of $L_D$ and $n$ to substitute the first term of $\dot{M}$ as mean motion:
+\begin{equation}
+	\begin{split}
+		\dot{M}&=\dot{l}=\frac{\mu^2}{L_D^3}-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}=\frac{\left(n^2a^3\right)^2}{\left(na^2\right)^3}-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}=\frac{n^4a^6}{n^3a^6}-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}=n-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D} \\
+		\\
+		\dot{\omega}&=\dot{g}=-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D} \\
+		\\
+		\dot{\Omega}&=\dot{h}=-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}
+	\end{split}
+	\label{eq:elementratespartial2}
+\end{equation}
+
+Then, $L_D$, $G_D$, and $H_D$ are really just functions of the Keplerian elements $a$, $e$ and $i$, and we can substitute the relationships of these values to Keplerian elements into the differentials found in Eq.~(\ref{eq:keplerdifferential}):
+\begin{equation}
+	\begin{split}
+		da&=\frac{2L_D}{\mu}\,dL_D=\frac{2na^2}{n^2a^3}\,dL_D=\frac{2}{na}\,dL_D \\
+		\\
+		de&=\frac{1}{2e}\left(\frac{2G_D^2}{L_D^3}\,dL_D-\frac{2G_D}{L_D^2}\,dG_D\right)=\frac{1}{2e}\left(\frac{2n^2a^4\left(1-e^2\right)}{n^3a^6}\,dL_D-\frac{2na^2\sqrt{1-e^2}}{n^2a^4}\,dG_D\right) \\
+		&=\frac{1-e^2}{na^2e}\,dL_D-\frac{\sqrt{1-e^2}}{na^2e}\,dG_D \\
+		\\
+		di&=-\frac{1}{\sin i}\left(\frac{1}{G_D}\,dH_D-\frac{\cos i}{G_D}\,dG_D\right)=-\frac{1}{G_D\sin i}\left(dH_D-\cos i\,dG_D\right) \\
+		&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(-dH_D+\cos i\,dG_D\right)
+	\end{split}
+	\label{eq:keplerdifferentialclassical}
+\end{equation}
+
+So, to put the three partial derivatives in Eq.~(\ref{eq:elementratespartial2}) in terms of Keplerian elements, we can consider the three differentials in Eq.~(\ref{eq:keplerdifferentialclassical}) with respect to $L_D$, $H_D$, or $G_D$ respectively.\\
+
+So to put $\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}$ in terms of Keplerian elements, we hold $H_D$ and $G_D$ fixed:
+\begin{equation}
+	\begin{split}
+		da&=\frac{2}{na}\,dL_D\quad\implies\quad\frac{\partial a}{\partial L_D}=\frac{2}{na} \\
+		de&=\frac{1-e^2}{na^2e}\,dL_D-\frac{\sqrt{1-e^2}}{na^2e}\,(0)=\frac{1-e^2}{na^2e}\,dL_D\quad\implies\quad\frac{\partial e}{\partial L_D}=\frac{1-e^2}{na^2e} \\
+		di&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(-(0)+\cos i\,(0)\right)=0\quad\implies\quad\frac{\partial i}{\partial L_D}=0 \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}&=\frac{\partial\mathcal{R}_{J_2}}{\partial a}\frac{\partial a}{\partial L_D}+\frac{\partial\mathcal{R}_{J_2}}{\partial e}\frac{\partial e}{\partial L_D}+\frac{\partial\mathcal{R}_{J_2}}{\partial i}\frac{\partial i}{\partial L_D} \\
+		&=\frac{\partial\mathcal{R}_{J_2}}{\partial a}\left(\frac{2}{na}\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial e}\left(\frac{1-e^2}{na^2e}\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial i}\left(0\right) \\
+		&=\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial a}+\frac{1-e^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e}
+	\end{split}
+	\label{eq:dRdLD}
+\end{equation}
+
+Then to put $\frac{\partial\mathcal{R}_{J_2}}{\partial G_D}$ in terms of Keplerian elements, we hold $L_D$ and $H_D$ fixed:
+\begin{equation}
+	\begin{split}
+		da&=\frac{2}{na}\,(0)=0\quad\implies\quad\frac{\partial a}{\partial G_D}=0 \\
+		de&=\frac{1-e^2}{na^2e}\,(0)-\frac{\sqrt{1-e^2}}{na^2e}\,dG_D=-\frac{\sqrt{1-e^2}}{na^2e}\,dG_D\quad\implies\quad\frac{\partial e}{\partial G_D}=-\frac{\sqrt{1-e^2}}{na^2e} \\
+		di&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(-(0)+\cos i\,dG_D\right)=\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\,dG_D \\
+		&\quad\implies\quad\frac{\partial i}{\partial G_D}=\frac{\cos i}{na^2\sqrt{1-e^2}\sin i} \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial G_D}&=\frac{\partial\mathcal{R}_{J_2}}{\partial a}\frac{\partial a}{\partial G_D}+\frac{\partial\mathcal{R}_{J_2}}{\partial e}\frac{\partial e}{\partial G_D}+\frac{\partial\mathcal{R}_{J_2}}{\partial i}\frac{\partial i}{\partial G_D} \\
+		&=\frac{\partial\mathcal{R}_{J_2}}{\partial a}\left(0\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial e}\left(-\frac{\sqrt{1-e^2}}{na^2e}\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial i}\left(\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\right) \\
+		&=-\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e}+\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i}
+	\end{split}
+	\label{eq:dRdGD}
+\end{equation}
+
+Finally to put $\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}$ in terms of Keplerian elements, we hold $L_D$ and $G_D$ fixed:
+\begin{equation}
+	\begin{split}
+		da&=\frac{2}{na}\,(0)=0\quad\implies\quad\frac{\partial a}{\partial H_D}=0 \\
+		de&=\frac{1-e^2}{na^2e}\,(0)-\frac{\sqrt{1-e^2}}{na^2e}\,(0)=0\quad\implies\quad\frac{\partial e}{\partial H_D}=0 \\
+		di&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(-dH_D+\cos i\,(0)\right)=-\frac{1}{na^2\sqrt{1-e^2}\sin i}\,dH_D \\
+		&\quad\implies\quad\frac{\partial i}{\partial H_D}=-\frac{1}{na^2\sqrt{1-e^2}\sin i} \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}&=\frac{\partial\mathcal{R}_{J_2}}{\partial a}\frac{\partial a}{\partial H_D}+\frac{\partial\mathcal{R}_{J_2}}{\partial e}\frac{\partial e}{\partial H_D}+\frac{\partial\mathcal{R}_{J_2}}{\partial i}\frac{\partial i}{\partial H_D} \\
+		&=\frac{\partial\mathcal{R}_{J_2}}{\partial a}\left(0\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial e}\left(0\right)+\frac{\partial\mathcal{R}_{J_2}}{\partial i}\left(-\frac{1}{na^2\sqrt{1-e^2}\sin i}\right) \\
+		&=-\frac{1}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i}
+	\end{split}
+	\label{eq:dRdHD}
+\end{equation}
+
+Substituting these three partials into Eq.~(\ref{eq:elementratespartial2}):
+\begin{equation}
+	\begin{split}
+		\dot{M}&=n-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}=n-\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial a}-\frac{1-e^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e} \\
+		\\
+		\dot{\omega}&=-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D}=\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e}-\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i} \\
+		\\
+		\dot{\Omega}&=-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}=\frac{1}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i}
+	\end{split}
+	\label{eq:lagrangep2}
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	So, from the results of Eq.~(\ref{eq:lagrangep1}) and (\ref{eq:lagrangep2}) we get the Lagrange Planetary Equations:
+	\begin{equation}
+		\begin{split}
+			\dot{a}&=\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial M} \\
+			\dot{e}&=\frac{1-e^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega} \\
+			\dot{i}&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}-\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}\right) \\
+			\dot{M}&=n-\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial a}-\frac{1-e^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e} \\
+			\dot{\omega}&=\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e}-\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i} \\
+			\dot{\Omega}&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i}
+		\end{split}
+		\label{eq:lpe1}
+	\end{equation}	
+	
+	In this formulation, recall three of the elements are directly equal to the three angles used to derive these equations:
+	\begin{equation}
+		l=M,\quad g=\omega,\quad h=\Omega
+	\end{equation}
+	
+	From general knowledge in Keplerian mechanics, it is known that \textbf{when eccentricity $e$ approaches zero, argument of periapsis $\omega$ and mean anomaly $M$ become undefined}. This is because $e=0$ means the orbit is circular, and there is no geometrically defined point for periapsis. Both $\omega$ and $M$ are angles measured to periapsis on one end so they become undefined. \\
+	
+	Furthermore, it is also known that \textbf{when inclination $i$ approaches zero, right ascension $\Omega$ and argument of periapsis $\omega$ become undefined}. This is because at zero inclination, the orbit does not cross the $x$-$y$ plane at two points, and instead is aligned with it at every point. This means there is no geometrically defined point for either the ascending or descending node. Both $\Omega$ and $\omega$ are angles measured to the ascending node on one end (the other point to measure to besides periapsis for $\omega$) so they become undefined. \\
+	
+	In short:
+		\begin{equation}
+		\begin{aligned}
+			e&\to0&&\implies\quad\omega,\ M\ \text{undefined} \\
+			i&\to0&&\implies\quad\Omega,\ \omega\ \text{undefined}
+		\end{aligned}
+	\end{equation}
+	
+	These singularities also appear directly in the derived LPEs. \textbf{When $e$ approaches zero, the $\frac{1}{e}$ terms in $\dot{e}$, $\dot{M}$, and $\dot{\omega}$ go to infinity}. These terms come from the $\frac{1}{2e}$ factor introduced when taking the differential of $e^2$, so the equations break down for near-circular orbits. \\
+	
+	Similarly, \textbf{when $i$ approaches zero, the $\frac{1}{\sin i}$ terms in $\dot{i}$, $\dot{\omega}$, and $\dot{\Omega}$ go to infinity}. These terms come from the $-\frac{1}{\sin i}$ factor introduced when taking the differential of $\cos i$, so the equations also break down for near-equatorial orbits. \\
+	
+	Note that $\dot{\omega}$ contains both $\frac{1}{e}$ and $\frac{1}{\sin i}$ terms, which is consistent with $\omega$ being undefined in both cases.
+\end{mdframed}
+
+\subsection*{(a.3): Find}
+
+Calculate the orbit-averaged disturbing potential $\overline{\mathcal{R}}_{J_2}=\frac{1}{2\pi}\int_0^{2\pi}\mathcal{R}_{J_2}\,\mathrm{d}M$, where $(a,e,i,\omega,\Omega)$ are held fixed. You may use the following identities without derivation:
+\begin{equation}
+	\frac{1}{2\pi}\int_0^{2\pi}\frac{1}{r^3}\,\mathrm{d}M=\frac{1}{a^3\beta^3},\quad\frac{1}{2\pi}\int_0^{2\pi}\frac{\sin^2(\omega+\nu)}{r^3}\,\mathrm{d}M=\frac{1}{2a^3\beta^3},\quad\beta=\sqrt{1-e^2}
+	\label{eq:avgidentities}
+\end{equation}
+
+\textbf{Analysis/Conclusions:}\\
+
+To find the orbit-averaged disturbing potential, we must simply compute the integral:
+\begin{equation}
+	\overline{\mathcal{R}}_{J_2}=\frac{1}{2\pi}\int_0^{2\pi}\mathcal{R}_{J_2}\,\mathrm{d}M
+\end{equation}
+
+First, we take the perturbing potential, and substitute in the given expression $\frac{z}{r}=\sin i\sin(\omega+\nu)$:
+\begin{equation}
+	\begin{split}
+		\mathcal{R}_{J_2}&=-\frac{\mu J_2R_E^2}{2r^3}\left(3\frac{z^2}{r^2}-1\right)=-\frac{\mu J_2R_E^2}{2r^3}\left(3\left(\frac{z}{r}\right)^2-1\right) \\
+		&=-\frac{\mu J_2R_E^2}{2r^3}\left(3\sin^2 i\sin^2(\omega+\nu)-1\right)
+	\end{split}
+\end{equation}
+
+And then substitute it into the integral with respect to $M$:
+\begin{equation}
+	\begin{split}
+		\overline{\mathcal{R}}_{J_2}&=\frac{1}{2\pi}\int_0^{2\pi}-\frac{\mu J_2R_E^2}{2r^3}\left(3\sin^2 i\sin^2(\omega+\nu)-1\right)\mathrm{d}M \\
+		&=-\frac{\mu J_2R_E^2}{2}\left(3\sin^2 i\,\frac{1}{2\pi}\int_0^{2\pi}\frac{\sin^2(\omega+\nu)}{r^3}\,\mathrm{d}M-\frac{1}{2\pi}\int_0^{2\pi}\frac{1}{r^3}\,\mathrm{d}M\right)
+	\end{split}
+\end{equation}
+
+Then we can substitute the two identities given in Eq.~(\ref{eq:avgidentities}):
+\begin{equation}
+	\begin{split}
+		\overline{\mathcal{R}}_{J_2}&=-\frac{\mu J_2R_E^2}{2}\left(3\sin^2 i\,\frac{1}{2a^3\beta^3}-\frac{1}{a^3\beta^3}\right)=-\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(3\sin^2 i-2\right) \\
+		&=\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\sin^2 i\right)
+	\end{split}
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	So, the orbit-averaged disturbing potential is:
+	\begin{equation}
+		\overline{\mathcal{R}}_{J_2}=\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\sin^2 i\right),\qquad\beta=\sqrt{1-e^2}
+		\label{eq:Rbar}
+	\end{equation}
+\end{mdframed}
+
+\subsection*{(a.4): Find}
+
+Derive the first-order secular rates of $(a,e,i,M,\omega,\Omega)$, i.e., $(\dot{\overline{a}},\dot{\overline{e}},\dot{\overline{i}},\dot{\overline{M}},\dot{\overline{\omega}},\dot{\overline{\Omega}})$, using the averaged potential $\overline{\mathcal{R}}_{J_2}$ and LPEs. Identify which elements are constant in the averaged dynamics, and discuss how it compares to the constants in the unaveraged dynamics. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+To find the first order secular rates, we can simply substitute the potential $\mathcal{R}_{J_2}$ for the orbit-averaged disturbing potential $\overline{\mathcal{R}}_{J_2}$ in the Lagrange Planetary Equations derived in (a.2):
+\begin{equation}
+	\begin{split}
+		\dot{\overline{a}}&=\frac{2}{na}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M} \\
+		\dot{\overline{e}}&=\frac{1-e^2}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M}-\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega} \\
+		\dot{\overline{i}}&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(\cos i\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega}-\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\Omega}\right) \\
+		\dot{\overline{M}}&=n-\frac{2}{na}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial a}-\frac{1-e^2}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e} \\
+		\dot{\overline{\omega}}&=\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e}-\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i} \\
+		\dot{\overline{\Omega}}&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i}
+	\end{split}
+	\label{eq:LPEavg}
+\end{equation}
+
+To evaluate these equations, we must find the partial derivatives $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial a}$, $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e}$, $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i}$, $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M}$, $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega}$, and $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\Omega}$.\\
+
+First to find $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial a}$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial a}&=\frac{\mu J_2R_E^2}{4}\frac{\partial}{\partial a}\left(a^{-3}\beta^{-3}\left(2-3\sin^2 i\right)\right) \\
+		&=\frac{\mu J_2R_E^2}{4}\left(\frac{\partial\left(a^{-3}\right)}{\partial a}\beta^{-3}\left(2-3\sin^2 i\right)+a^{-3}\frac{\partial\left(\beta^{-3}\right)}{\partial a}\left(2-3\sin^2 i\right)\right. \\
+		&\quad\left.+a^{-3}\beta^{-3}\frac{\partial\left(2-3\sin^2 i\right)}{\partial a}\right) \\
+		&=\frac{\mu J_2R_E^2}{4}\left(\left(-3a^{-4}\right)\beta^{-3}\left(2-3\sin^2 i\right)+a^{-3}\left(0\right)\left(2-3\sin^2 i\right)+a^{-3}\beta^{-3}\left(0\right)\right) \\
+		&=-\frac{3\mu J_2R_E^2}{4a^4\beta^3}\left(2-3\sin^2 i\right)
+	\end{split}
+\end{equation}
+
+Then to find $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e}$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e}&=\frac{\mu J_2R_E^2}{4}\frac{\partial}{\partial e}\left(a^{-3}\beta^{-3}\left(2-3\sin^2 i\right)\right) \\
+		&=\frac{\mu J_2R_E^2}{4}\left(\frac{\partial\left(a^{-3}\right)}{\partial e}\beta^{-3}\left(2-3\sin^2 i\right)+a^{-3}\frac{\partial\left(\beta^{-3}\right)}{\partial\beta}\frac{\partial\beta}{\partial e}\left(2-3\sin^2 i\right)\right. \\
+		&\quad\left.+a^{-3}\beta^{-3}\frac{\partial\left(2-3\sin^2 i\right)}{\partial e}\right) \\
+		&=\frac{\mu J_2R_E^2}{4}\left(\left(0\right)\beta^{-3}\left(2-3\sin^2 i\right)+a^{-3}\left(-3\beta^{-4}\right)\left(-\frac{e}{\beta}\right)\left(2-3\sin^2 i\right)+a^{-3}\beta^{-3}\left(0\right)\right) \\
+		&=\frac{3\mu J_2R_E^2e}{4a^3\beta^5}\left(2-3\sin^2 i\right)
+	\end{split}
+\end{equation}
+
+Then to find $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i}$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i}&=\frac{\mu J_2R_E^2}{4}\frac{\partial}{\partial i}\left(a^{-3}\beta^{-3}\left(2-3\sin^2 i\right)\right) \\
+		&=\frac{\mu J_2R_E^2}{4}\left(\frac{\partial\left(a^{-3}\right)}{\partial i}\beta^{-3}\left(2-3\sin^2 i\right)+a^{-3}\frac{\partial\left(\beta^{-3}\right)}{\partial i}\left(2-3\sin^2 i\right)\right. \\
+		&\quad\left.+a^{-3}\beta^{-3}\left(\frac{\partial\left(2\right)}{\partial i}-3\frac{\partial\left(\sin^2 i\right)}{\partial\left(\sin i\right)}\frac{\partial\left(\sin i\right)}{\partial i}\right)\right) \\
+		&=\frac{\mu J_2R_E^2}{4}\left(\left(0\right)\beta^{-3}\left(2-3\sin^2 i\right)+a^{-3}\left(0\right)\left(2-3\sin^2 i\right)\right. \\
+		&\quad\left.+a^{-3}\beta^{-3}\left(\left(0\right)-3\left(2\sin i\right)\left(\cos i\right)\right)\right) \\
+		&=-\frac{3\mu J_2R_E^2}{2a^3\beta^3}\sin i\cos i
+	\end{split}
+\end{equation}
+
+Finally $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M}$, $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega}$, and $\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\Omega}$ are trivial, since the orbit-averaged disturbing potential in Eq.~(\ref{eq:Rbar}) is a function of only $a$, $e$, and $i$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M}&=\frac{\partial}{\partial M}\left(\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\sin^2 i\right)\right)=0 \\
+		\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega}&=\frac{\partial}{\partial\omega}\left(\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\sin^2 i\right)\right)=0 \\
+		\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\Omega}&=\frac{\partial}{\partial\Omega}\left(\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\sin^2 i\right)\right)=0
+	\end{split}
+\end{equation}
+
+\newpage
+
+Then, we substitute the above partial derivative evaluations into Eq.~(\ref{eq:LPEavg}), and for compactness define $C_{J_2}=\frac{\mu J_2R_E^2}{4a^3\beta^3}$:
+\begin{equation}
+	\begin{split}
+		\dot{\overline{a}}&=\frac{2}{na}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M}=\frac{2}{na}\left(0\right)=0 \\
+		\\
+		\dot{\overline{e}}&=\frac{1-e^2}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial M}-\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega}=\frac{1-e^2}{na^2e}\left(0\right)-\frac{\sqrt{1-e^2}}{na^2e}\left(0\right)=0 \\
+		\\
+		\dot{\overline{i}}&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(\cos i\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\omega}-\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial\Omega}\right)=\frac{1}{na^2\sqrt{1-e^2}\sin i}\left(\cos i\left(0\right)-\left(0\right)\right)=0 \\
+		\\
+		\dot{\overline{M}}&=n-\frac{2}{na}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial a}-\frac{1-e^2}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e} \\
+		&=n-\frac{2}{na}\left(-\frac{3\mu J_2R_E^2}{4a^4\beta^3}\left(2-3\sin^2 i\right)\right)-\frac{\beta^2}{na^2e}\left(\frac{3\mu J_2R_E^2e}{4a^3\beta^5}\left(2-3\sin^2 i\right)\right) \\
+		&=n+\frac{6\mu J_2R_E^2}{4na^5\beta^3}\left(2-3\sin^2 i\right)-\frac{3\mu J_2R_E^2}{4na^5\beta^3}\left(2-3\sin^2 i\right)=n+\frac{3\mu J_2R_E^2}{4na^5\beta^3}\left(2-3\sin^2 i\right) \\
+		&=n+\frac{3}{na^2}\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\left(1-\cos^2 i\right)\right)=n+\frac{3C_{J_2}}{na^2}\left(2-3+3\cos^2 i\right) \\
+		&=n+\frac{3C_{J_2}}{na^2}\left(3\cos^2 i-1\right) \\
+		\\
+		\dot{\overline{\omega}}&=\frac{\sqrt{1-e^2}}{na^2e}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial e}-\frac{\cos i}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i} \\
+		&=\frac{\beta}{na^2e}\left(\frac{3\mu J_2R_E^2e}{4a^3\beta^5}\left(2-3\sin^2 i\right)\right)-\frac{\cos i}{na^2\beta\sin i}\left(-\frac{3\mu J_2R_E^2}{2a^3\beta^3}\sin i\cos i\right) \\
+		&=\frac{3\mu J_2R_E^2}{4na^5\beta^4}\left(2-3\sin^2 i\right)+\frac{3\mu J_2R_E^2}{2na^5\beta^4}\cos^2 i=\frac{3\mu J_2R_E^2}{4na^5\beta^4}\left(2-3\sin^2 i+2\cos^2 i\right) \\
+		&=\frac{3}{na^2\beta}\frac{\mu J_2R_E^2}{4a^3\beta^3}\left(2-3\left(1-\cos^2 i\right)+2\cos^2 i\right)=\frac{3C_{J_2}}{na^2\beta}\left(2-3+3\cos^2 i+2\cos^2 i\right) \\
+		&=\frac{3C_{J_2}}{na^2\beta}\left(5\cos^2 i-1\right) \\
+		\\
+		\dot{\overline{\Omega}}&=\frac{1}{na^2\sqrt{1-e^2}\sin i}\frac{\partial\overline{\mathcal{R}}_{J_2}}{\partial i}=\frac{1}{na^2\beta\sin i}\left(-\frac{3\mu J_2R_E^2}{2a^3\beta^3}\sin i\cos i\right) \\
+		&=-\frac{3\mu J_2R_E^2}{2na^5\beta^4}\cos i=-\frac{6}{na^2\beta}\frac{\mu J_2R_E^2}{4a^3\beta^3}\cos i=-\frac{6C_{J_2}\cos i}{na^2\beta}
+	\end{split}
+	\label{eq:secularrates}
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	So, the first-order secular rates are:
+	\begin{equation}
+		\begin{split}
+			\dot{\overline{a}}&=\dot{\overline{e}}=\dot{\overline{i}}=0 \\
+			\dot{\overline{M}}&=n+\frac{3C_{J_2}}{na^2}\left(3\cos^2 i-1\right) \\
+			\dot{\overline{\omega}}&=\frac{3C_{J_2}}{na^2\beta}\left(5\cos^2 i-1\right) \\
+			\dot{\overline{\Omega}}&=-\frac{6C_{J_2}\cos i}{na^2\beta}
+		\end{split}
+	\end{equation}
+	where $C_{J_2}=\frac{\mu J_2R_E^2}{4a^3\beta^3}$ and $\beta=\sqrt{1-e^2}$. \\
+	
+	We see from the above expressions \textbf{that $\overline{a}$, $\overline{e}$ and $\overline{i}$ have a rate of change of zero and thus are constant in the averaged dynamics}. \\
+	
+	This is because the orbit-averaged disturbing potential $\overline{\mathcal{R}}_{J_2}$ in Eq.~(\ref{eq:Rbar}) is a function of only $a$, $e$, and $i$, meaning all three Delaunay angles $l$, $g$, and $h$ are cyclic. As a result, all three conjugate momenta $L_D$, $G_D$, and $H_D$ are conserved, and since $a$, $e$, and $i$ are functions of only these actions, they are also constant. \\
+	
+	Compared to the unaveraged dynamics found in (a.1), \textbf{only $H_D$ was conserved}, since $h=\Omega$ was the only cyclic angle. In the unaveraged dynamics, $\mathcal{R}_{J_2}$ still depends on $l$ and $g$, so $L_D$ and $G_D$ are not conserved. Since $L_D$ is a function of $a$ and $G_D$ is a function of $a$ and $e$, this means $a$ and $e$ vary over each orbit. Additionally, since $H_D=G_D\cos i$ is conserved while $G_D$ varies, $i$ must also vary to compensate. These variations are periodic oscillations about mean values, and averaging removes these oscillations, leaving only the constant mean values.
+\end{mdframed}
+
+\newpage
+
+\section*{(b): Given}
+
+Let us now numerically propagate the orbit using the LPEs derived above. Use $a_0=6978\,km$, $e_0=0.01$, $i_0=\pi/4$, and $M_0=\omega_0=\Omega_0=0$ for the initial osculating elements. Denote the nominal (=unperturbed) Keplerian period by $T_0=2\pi\sqrt{a_0^3/\mu}$.
+
+\subsection*{(b.1): Find}
+
+Calculate the partial derivatives of $\mathcal{R}_{J_2}$ w.r.t. $(a,e,i,M,\omega,\Omega)$, and derive the full expression of LPEs for classical elements. \\
+
+Hint: use the chain rule. The following identities are useful:
+\begin{equation}
+	r=a(1-e\cos E),\quad\quad\quad z=a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)
+	\label{eq:rzidentities}
+\end{equation}
+where $E$ is eccentric anomaly and $\beta=\sqrt{1-e^2}$. You can relate the partials of $E$ w.r.t. $M$ and $e$ by differentiating $E-e\sin E=M$. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+For the Lagrange Planetary Equations derived in (a.2), we must compute the partial derivatives of $\mathcal{R}_{J_2}$ w.r.t. $(a,e,i,M,\omega,\Omega)$. Since $\mathcal{R}_{J_2}$ is a function of only $r$ and $z$:
+\begin{equation}
+	\mathcal{R}_{J_2}=-\frac{\mu J_2R_E^2}{2r^3}\left(3\frac{z^2}{r^2}-1\right)=-\frac{\mu J_2R_E^2}{2}\left(3z^2r^{-5}-r^{-3}\right)
+\end{equation}
+we can use the chain rule through $r$ and $z$ for any element $x\in(a,e,i,M,\omega,\Omega)$:
+\begin{equation}
+	\frac{\partial\mathcal{R}_{J_2}}{\partial x}=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial x}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial x}
+	\label{eq:chainrz}
+\end{equation}
+
+First, the outer partials of $\mathcal{R}_{J_2}$ w.r.t. $r$ and $z$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial\mathcal{R}_{J_2}}{\partial r}&=-\frac{\mu J_2R_E^2}{2}\left(3z^2\frac{\partial\left(r^{-5}\right)}{\partial r}-\frac{\partial\left(r^{-3}\right)}{\partial r}\right)=-\frac{\mu J_2R_E^2}{2}\left(3z^2\left(-5r^{-6}\right)-\left(-3r^{-4}\right)\right) \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right) \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial z}&=-\frac{\mu J_2R_E^2}{2}\left(3r^{-5}\frac{\partial\left(z^2\right)}{\partial z}-\frac{\partial\left(r^{-3}\right)}{\partial z}\right)=-\frac{\mu J_2R_E^2}{2}\left(3r^{-5}\left(2z\right)-\left(0\right)\right)=-\frac{3\mu J_2R_E^2z}{r^5}
+	\end{split}
+	\label{eq:dRdrdz}
+\end{equation}
+
+\newpage
+
+Since $r$ and $z$ depend on $M$ and $e$ only through $E$, we differentiate Kepler's equation $E-e\sin E=M$ w.r.t. $M$ and $e$:
+\begin{equation}
+	\begin{split}
+		\frac{\partial}{\partial M}\left(E-e\sin E\right)&=\frac{\partial M}{\partial M} \\
+		\frac{\partial E}{\partial M}-e\frac{\partial\left(\sin E\right)}{\partial E}\frac{\partial E}{\partial M}&=1 \\
+		\frac{\partial E}{\partial M}-e\cos E\frac{\partial E}{\partial M}&=1 \\
+		\frac{\partial E}{\partial M}\left(1-e\cos E\right)&=1\quad\implies\quad\frac{\partial E}{\partial M}=\frac{1}{1-e\cos E} \\
+		\\
+		\frac{\partial}{\partial e}\left(E-e\sin E\right)&=\frac{\partial M}{\partial e} \\
+		\frac{\partial E}{\partial e}-\left(\frac{\partial e}{\partial e}\sin E+e\frac{\partial\left(\sin E\right)}{\partial E}\frac{\partial E}{\partial e}\right)&=0 \\
+		\frac{\partial E}{\partial e}-\sin E-e\cos E\frac{\partial E}{\partial e}&=0 \\
+		\frac{\partial E}{\partial e}\left(1-e\cos E\right)&=\sin E\quad\implies\quad\frac{\partial E}{\partial e}=\frac{\sin E}{1-e\cos E}
+	\end{split}
+	\label{eq:dEdMde}
+\end{equation}
+
+Then, we can do the other half of the chain rule partials of $r$ from Eq.~(\ref{eq:chainrz}):
+\begin{equation}
+	\begin{split}
+		\frac{\partial r}{\partial a}&=\frac{\partial}{\partial a}\left(a\left(1-e\cos E\right)\right)=\frac{\partial a}{\partial a}\left(1-e\cos E\right)=1-e\cos E \\
+		\\
+		\frac{\partial r}{\partial i}&=\frac{\partial}{\partial i}\left(a\left(1-e\cos E\right)\right)=0 \\
+		\\
+		\frac{\partial r}{\partial\omega}&=\frac{\partial}{\partial\omega}\left(a\left(1-e\cos E\right)\right)=0 \\
+		\\
+		\frac{\partial r}{\partial\Omega}&=\frac{\partial}{\partial\Omega}\left(a\left(1-e\cos E\right)\right)=0
+	\end{split}
+	\label{eq:drdx}
+\end{equation}
+
+\newpage
+
+Then for $e$ and $M$, which enter $r$ through $E$, we use the chain rule with the partials of $E$ from Eq.~(\ref{eq:dEdMde}):
+\begin{equation}
+	\begin{split}
+		\frac{\partial r}{\partial e}&=\frac{\partial}{\partial e}\left(a\left(1-e\cos E\right)\right)=a\left(\frac{\partial\left(1\right)}{\partial e}-\left(\frac{\partial e}{\partial e}\cos E+e\frac{\partial\left(\cos E\right)}{\partial E}\frac{\partial E}{\partial e}\right)\right) \\
+		&=a\left(\left(0\right)-\left(\cos E+e\left(-\sin E\right)\frac{\sin E}{1-e\cos E}\right)\right)=a\left(-\cos E+\frac{e\sin^2 E}{1-e\cos E}\right) \\
+		\\
+		\frac{\partial r}{\partial M}&=\frac{\partial}{\partial M}\left(a\left(1-e\cos E\right)\right)=a\left(\frac{\partial\left(1\right)}{\partial M}-e\frac{\partial\left(\cos E\right)}{\partial E}\frac{\partial E}{\partial M}\right) \\
+		&=a\left(\left(0\right)-e\left(-\sin E\right)\frac{1}{1-e\cos E}\right)=a\left(\frac{e\sin E}{1-e\cos E}\right)
+	\end{split}
+	\label{eq:drdxE}
+\end{equation}
+
+And the other half of the chain rule partials of $z$ from Eq.~(\ref{eq:chainrz}):
+\begin{equation}
+	\begin{split}
+		\frac{\partial z}{\partial a}&=\frac{\partial}{\partial a}\left(a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)\right) \\
+		&=\frac{\partial a}{\partial a}\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		&=\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		\\
+		\frac{\partial z}{\partial i}&=\frac{\partial}{\partial i}\left(a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)\right) \\
+		&=a\frac{\partial\left(\sin i\right)}{\partial i}\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		&=a\cos i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		\\
+		\frac{\partial z}{\partial\omega}&=\frac{\partial}{\partial\omega}\left(a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)\right) \\
+		&=a\sin i\left(\left(\cos E-e\right)\frac{\partial\left(\sin\omega\right)}{\partial\omega}+\beta\sin E\frac{\partial\left(\cos\omega\right)}{\partial\omega}\right) \\
+		&=a\sin i\left(\left(\cos E-e\right)\cos\omega-\beta\sin E\sin\omega\right) \\
+		\\
+		\frac{\partial z}{\partial\Omega}&=\frac{\partial}{\partial\Omega}\left(a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)\right)=0
+	\end{split}
+	\label{eq:dzdx}
+\end{equation}
+
+\newpage
+
+Then for $e$ and $M$, which enter $z$ through $E$, we use the chain rule with the partials of $E$ from Eq.~(\ref{eq:dEdMde}), substituting $\beta=\sqrt{1-e^2}$ directly:
+\begin{equation}
+	\begin{split}
+		\frac{\partial z}{\partial e}&=\frac{\partial}{\partial e}\left(a\sin i\left(\left(\cos E-e\right)\sin\omega+\sqrt{1-e^2}\sin E\cos\omega\right)\right) \\
+		&=a\sin i\left(\frac{\partial\left(\cos E-e\right)}{\partial e}\sin\omega+\frac{\partial\left(\sqrt{1-e^2}\sin E\right)}{\partial e}\cos\omega\right) \\
+		&=a\sin i\left(\left(\frac{\partial\left(\cos E\right)}{\partial E}\frac{\partial E}{\partial e}-\frac{\partial e}{\partial e}\right)\sin\omega\right. \\
+		&\quad\left.+\left(\frac{\partial\left(1-e^2\right)^{1/2}}{\partial\left(1-e^2\right)}\frac{\partial\left(1-e^2\right)}{\partial e}\sin E+\sqrt{1-e^2}\frac{\partial\left(\sin E\right)}{\partial E}\frac{\partial E}{\partial e}\right)\cos\omega\right) \\
+		&=a\sin i\left(\left(-\sin E\frac{\sin E}{1-e\cos E}-1\right)\sin\omega\right. \\
+		&\quad\left.+\left(\frac{1}{2}\left(1-e^2\right)^{-1/2}\left(-2e\right)\sin E+\sqrt{1-e^2}\cos E\frac{\sin E}{1-e\cos E}\right)\cos\omega\right) \\
+		&=a\sin i\left(-\left(\frac{\sin^2 E}{1-e\cos E}+1\right)\sin\omega+\left(\frac{\sqrt{1-e^2}\sin E\cos E}{1-e\cos E}-\frac{e\sin E}{\sqrt{1-e^2}}\right)\cos\omega\right) \\
+		&=a\sin i\left(-\frac{\sin^2 E\sin\omega}{1-e\cos E}-\sin\omega+\frac{\sqrt{1-e^2}\sin E\cos E\cos\omega}{1-e\cos E}-\frac{e\sin E\cos\omega}{\sqrt{1-e^2}}\right) \\
+		&=a\sin i\left(-\frac{\sin^2 E\sin\omega}{1-e\cos E}-\sin\omega+\frac{\beta\sin E\cos E\cos\omega}{1-e\cos E}-\frac{e\sin E\cos\omega}{\beta}\right) \\
+		\\
+		\frac{\partial z}{\partial M}&=\frac{\partial}{\partial M}\left(a\sin i\left(\left(\cos E-e\right)\sin\omega+\sqrt{1-e^2}\sin E\cos\omega\right)\right) \\
+		&=a\sin i\left(\frac{\partial\left(\cos E\right)}{\partial E}\frac{\partial E}{\partial M}\sin\omega+\sqrt{1-e^2}\frac{\partial\left(\sin E\right)}{\partial E}\frac{\partial E}{\partial M}\cos\omega\right) \\
+		&=a\sin i\left(-\sin E\frac{1}{1-e\cos E}\sin\omega+\sqrt{1-e^2}\cos E\frac{1}{1-e\cos E}\cos\omega\right) \\
+		&=a\sin i\left(\frac{-\sin E\sin\omega+\sqrt{1-e^2}\cos E\cos\omega}{1-e\cos E}\right) \\
+		&=a\sin i\left(\frac{-\sin E\sin\omega+\beta\cos E\cos\omega}{1-e\cos E}\right)
+	\end{split}
+	\label{eq:dzdxE}
+\end{equation}
+
+Substituting Eqs.~(\ref{eq:dRdrdz}), (\ref{eq:drdx}), (\ref{eq:drdxE}), (\ref{eq:dzdx}), and (\ref{eq:dzdxE}) into Eq.~(\ref{eq:chainrz}):
+\begin{equation}
+	\begin{split}
+		\frac{\partial\mathcal{R}_{J_2}}{\partial a}&=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial a}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial a} \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right)\left(1-e\cos E\right) \\
+		&\quad-\frac{3\mu J_2R_E^2z}{r^5}\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial e}&=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial e}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial e} \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right)a\left(-\cos E+\frac{e\sin^2 E}{1-e\cos E}\right) \\
+		&\quad-\frac{3\mu J_2R_E^2z}{r^5}a\sin i\left(-\frac{\sin^2 E\sin\omega}{1-e\cos E}-\sin\omega+\frac{\beta\sin E\cos E\cos\omega}{1-e\cos E}-\frac{e\sin E\cos\omega}{\beta}\right) \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial i}&=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial i}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial i} \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right)\left(0\right)-\frac{3\mu J_2R_E^2z}{r^5}a\cos i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		&=\left(0\right)-\frac{3\mu J_2R_E^2z}{r^5}a\cos i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		&=-\frac{3\mu J_2R_E^2z}{r^5}a\cos i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial M}&=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial M}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial M} \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right)a\left(\frac{e\sin E}{1-e\cos E}\right) \\
+		&\quad-\frac{3\mu J_2R_E^2z}{r^5}a\sin i\left(\frac{-\sin E\sin\omega+\beta\cos E\cos\omega}{1-e\cos E}\right) \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}&=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial\omega}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial\omega} \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right)\left(0\right)-\frac{3\mu J_2R_E^2z}{r^5}a\sin i\left(\left(\cos E-e\right)\cos\omega-\beta\sin E\sin\omega\right) \\
+		&=\left(0\right)-\frac{3\mu J_2R_E^2z}{r^5}a\sin i\left(\left(\cos E-e\right)\cos\omega-\beta\sin E\sin\omega\right) \\
+		&=-\frac{3\mu J_2R_E^2z}{r^5}a\sin i\left(\left(\cos E-e\right)\cos\omega-\beta\sin E\sin\omega\right) \\
+		\\
+		\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}&=\frac{\partial\mathcal{R}_{J_2}}{\partial r}\frac{\partial r}{\partial\Omega}+\frac{\partial\mathcal{R}_{J_2}}{\partial z}\frac{\partial z}{\partial\Omega} \\
+		&=\frac{3\mu J_2R_E^2}{2r^4}\left(5\frac{z^2}{r^2}-1\right)\left(0\right)-\frac{3\mu J_2R_E^2z}{r^5}\left(0\right) \\
+		&=\left(0\right)-\left(0\right)=0
+	\end{split}
+	\label{eq:dRdx}
+\end{equation}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Thus the partial derivatives of $\mathcal{R}_{J_2}$ w.r.t. $(a,e,i,M,\omega,\Omega)$ are:
+	\begin{equation}
+		\begin{split}
+			\frac{\partial\mathcal{R}_{J_2}}{\partial a}&=\frac{3\mu J_2R_E^2}{2r^4}\left(\left(5\frac{z^2}{r^2}-1\right)\left(1-e\cos E\right)\right. \\
+			&\quad\left.-2\frac{z}{r}\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial e}&=\frac{3\mu J_2R_E^2a}{2r^4}\left(\left(5\frac{z^2}{r^2}-1\right)\left(-\cos E+\frac{e\sin^2 E}{1-e\cos E}\right)\right. \\
+			&\quad-2\frac{z}{r}\sin i\left(-\frac{\sin^2 E\sin\omega}{1-e\cos E}-\sin\omega\right. \\
+			&\quad\quad\left.\left.+\frac{\beta\sin E\cos E\cos\omega}{1-e\cos E}-\frac{e\sin E\cos\omega}{\beta}\right)\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial i}&=-\frac{3\mu J_2R_E^2a}{r^4}\frac{z}{r}\cos i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial M}&=\frac{3\mu J_2R_E^2a}{2r^4}\left(\left(5\frac{z^2}{r^2}-1\right)\frac{e\sin E}{1-e\cos E}\right. \\
+			&\quad\left.-2\frac{z}{r}\sin i\frac{-\sin E\sin\omega+\beta\cos E\cos\omega}{1-e\cos E}\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}&=-\frac{3\mu J_2R_E^2a}{r^4}\frac{z}{r}\sin i\left(\left(\cos E-e\right)\cos\omega-\beta\sin E\sin\omega\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}&=0 \\
+			\\
+			r&=a\left(1-e\cos E\right) \\
+			z&=a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right) \\
+			\beta&=\sqrt{1-e^2}
+		\end{split}
+		\label{eq:dRdxbox}
+	\end{equation}
+\end{mdframed}
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	So, the LPEs for this system are the results from Eq.~(\ref{eq:lpe1}), written in terms of $\beta=\sqrt{1-e^2}$:
+	\begin{equation}
+		\begin{split}
+			\dot{a}&=\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial M} \\
+			\dot{e}&=\frac{\beta^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial M}-\frac{\beta}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial\omega} \\
+			\dot{i}&=\frac{1}{na^2\beta\sin i}\cos i\frac{\partial\mathcal{R}_{J_2}}{\partial\omega} \\
+			\dot{M}&=n-\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial a}-\frac{\beta^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e} \\
+			\dot{\omega}&=\frac{\beta}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e}-\frac{\cos i}{na^2\beta\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i} \\
+			\dot{\Omega}&=\frac{1}{na^2\beta\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i}
+		\end{split}
+		\label{eq:lpefull}
+	\end{equation}
+	Where $\frac{\partial\mathcal{R}_{J_2}}{\partial a}$, $\frac{\partial\mathcal{R}_{J_2}}{\partial e}$, $\frac{\partial\mathcal{R}_{J_2}}{\partial i}$, $\frac{\partial\mathcal{R}_{J_2}}{\partial M}$, and $\frac{\partial\mathcal{R}_{J_2}}{\partial\omega}$ are the results from Eq.~(\ref{eq:dRdxbox}), and $n=\sqrt{\mu/a^3}$.\\
+	
+	Note that $\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}$ is removed from $\dot{i}$ versus Eq.~(\ref{eq:lpe1}) since $\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}=0$.
+\end{mdframed}
+
+\subsection*{(b.2): Find}
+
+Using the partials from (b.1), implement the unaveraged LPEs and numerically propagate the orbit for 5 days. Plot the time histories of each element, where use $M-2\pi t/T_0$ instead of $M$ to clearly show the departure from the Keplerian motion. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+The equations derived in (b.1) were implemented into Matlab. Since the partials in Eq.~(\ref{eq:dRdxbox}) are written in terms of the eccentric anomaly $E$, at every evaluation of the LPEs $E$ is first solved from the current $M$ and $e$ using Kepler's equation from Eq.~(\ref{eq:Mtonurelation}):
+\begin{equation}
+	M=E-e\sin E
+\end{equation}
+Which has no closed form solution for $E$, so it is solved numerically using the Newton-Raphson method. To run the simulation, the following computation found the value of the 5 day simulation in seconds:
+\begin{equation}
+	t_f=5\ \mathrm{days}\times\frac{24\ \mathrm{hr}}{1\ \mathrm{day}}\times\frac{60\ \mathrm{min}}{1\ \mathrm{hr}}\times\frac{60\ \mathrm{s}}{1\ \mathrm{min}}=432000\ \mathrm{s}
+\end{equation}
+
+Then, to compare the mean anomaly $M$ to the mean anomaly of the unperturbed orbit at any time $t$, we use the following expression given by the problem:
+\begin{equation}
+	M-\frac{2\pi t}{T_0}
+\end{equation}
+
+Where $T_0$ is the Keplerian period of the initial orbit, computed from the initial semi-major axis $a_0$:
+\begin{equation}
+	T_0=2\pi\sqrt{\frac{a_0^3}{\mu}}=2\pi\sqrt{\frac{(6978\ \mathrm{km})^3}{398600\ \mathrm{km^3/s^2}}}\approx5801.06\ \mathrm{s}
+\end{equation}
+
+Then the elements are propagated and recorded below: \\
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Below is the time history of the semi-major axis $a$, eccentricity $e$, and inclination $i$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b2_aei.png}
+		\caption{Semi-major axis $a$, eccentricity $e$, and inclination $i$ time histories over 5 days.}
+		\label{fig:b2_aei}
+	\end{figure}
+\end{mdframed}
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	And the time history of the right ascension of the ascending node $\Omega$, argument of periapsis $\omega$, and mean anomaly departure $M-2\pi t/T_0$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b2_Owm.png}
+		\caption{Right ascension of the ascending node $\Omega$, argument of periapsis $\omega$, and mean anomaly departure $M-2\pi t/T_0$ time histories over 5 days.}
+		\label{fig:b2_Owm}
+	\end{figure}
+\end{mdframed}
+
+\subsection*{(b.3): Find}
+
+Calculate and plot the time history of Delaunay variables using the results from (b.2). Verify conservation of the conjugate momentum identified in (a.1). \\
+
+\textbf{Analysis/Conclusions:}\\
+
+Recall the equations for the Delaunay variables in terms of Keplerian elements:
+\begin{equation}
+	L_D=\sqrt{\mu a},\quad G_D=L_D\sqrt{1-e^2},\quad H_D=G_D\cos i,\quad l=M,\quad g=\omega,\quad h=\Omega
+\end{equation}
+
+The above equations were implemented into the code from (b.2), and the following time histories were computed:
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Below is the time history of the Delaunay actions $L_D$, $G_D$, and $H_D$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b3_actions.png}
+		\caption{Delaunay actions $L_D$, $G_D$, and $H_D$ time histories over 5 days.}
+		\label{fig:b3_actions}
+	\end{figure}
+\end{mdframed}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	And the time history of the Delaunay angles $l$, $g$, and $h$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b3_angles.png}
+		\caption{Delaunay angles $l$, $g$, and $h$ time histories over 5 days.}
+		\label{fig:b3_angles}
+	\end{figure}
+\end{mdframed}
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Recall from (a.1), the identified conjugate momentum was $H_D$. We see from the above plots that $H_D$ does appear to be the only one of the momenta (action variables) that stay relatively consistent, despite some slight variations. We can verify these variations are consistent with numerical drift from the integration by looking at the variation of $H_D$ over time from its initial value. The below plot shows the time history of its difference from the initial value over time:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b3_HD.png}
+		\caption{Variation of the conjugate momentum $H_D(t)-H_D(0)$ over 5 days.}
+		\label{fig:b3_HD}
+	\end{figure}
+	Computing the initial $H_D(0)$ we get:
+	\begin{equation}
+		\begin{split}
+			L_D(0)&=\sqrt{\mu a_0}=\sqrt{\left(398600\right)\left(6978\right)}\approx52739.2719\ \mathrm{km^2/s} \\
+			G_D(0)&=L_D(0)\sqrt{1-e_0^2}=\left(52739.2719\right)\sqrt{1-0.01^2}\approx52736.6349\ \mathrm{km^2/s} \\
+			H_D(0)&=G_D(0)\cos i_0=\left(52736.6349\right)\cos\left(45^\circ\right)\approx37290.43\ \mathrm{km^2/s}
+		\end{split}
+	\label{eq:delaunayinitial}
+\end{equation}
+	
+	Which, when considered with the $H_D(t)-H_D(0)$ variation on the order of $10^{-10}\ \mathrm{km^2/s}$, gives a relative variation of:
+	\begin{equation}
+		\frac{10^{-10}\ \mathrm{km^2/s}}{37290.43\ \mathrm{km^2/s}}\approx3\times10^{-15}
+	\end{equation}
+	This is well below the integration tolerance of $10^{-12}$, so the slight variations in $H_D$ are consistent with numerical drift from the integrator. \textbf{This verifies that $H_D$ is conserved, as expected from $h$ being the only cyclic coordinate under $J_2$ identified in (a.1).}
+\end{mdframed}
+
+\subsection*{(b.4): Find}
+
+Implement the averaged LPEs from (a.4) and numerically propagate the orbit for 5 days, where use the same initial angles as in (b.2) while for the initial conditions of $a,e,i$, use the values obtained by the following procedure:
+\begin{itemize}
+	\item first, average the osculating Delaunay actions from (b.3) over $0\leq t\leq T_0$,
+	\item then convert them to classical orbital elements.
+\end{itemize}
+Plot the averaged and unaveraged time histories together (for classical elements). Discuss how these two results compare, in terms of the consistency (e.g., are the averaged behaviors consistent with the unaveraged ones? how do the slopes of element variations compare?) as well as the computational cost between the unaveraged and averaged EOM (e.g., time for computation, number of steps taken by adaptive integrator, number of numerical evaluation of nonlinear functions, etc). \\
+
+\textbf{Analysis/Conclusions:}\\
+
+Recall the averaged LPE's from (a.4):
+\begin{equation}
+	\begin{split}
+		\dot{\overline{a}}&=\dot{\overline{e}}=\dot{\overline{i}}=0 \\
+		\dot{\overline{M}}&=n+\frac{3C_{J_2}}{na^2}\left(3\cos^2 i-1\right) \\
+		\dot{\overline{\omega}}&=\frac{3C_{J_2}}{na^2\beta}\left(5\cos^2 i-1\right) \\
+		\dot{\overline{\Omega}}&=-\frac{6C_{J_2}\cos i}{na^2\beta}
+	\end{split}
+\end{equation}
+where $C_{J_2}=\frac{\mu J_2R_E^2}{4a^3\beta^3}$ and $\beta=\sqrt{1-e^2}$.\\
+
+To propagate these equations, since the average rates of change of $a$, $e$, and $i$ are all zero, we simply need their constant mean values, which are computed from the average values of the actions $L_D$, $G_D$, and $H_D$ over the first orbital period by using:
+\begin{equation}
+	\overline{L}_D=\frac{1}{N}\sum_{k=1}^{N}L_D(t_k),\quad\overline{G}_D=\frac{1}{N}\sum_{k=1}^{N}G_D(t_k),\quad\overline{H}_D=\frac{1}{N}\sum_{k=1}^{N}H_D(t_k)
+\end{equation}
+where the average is over the discrete time history of each of these elements recorded in the code written in (b.3) within $0\leq t\leq T_0$, and $N$ is the number of time steps in that interval.\\
+
+So, implementing the above expressions into code, the values of the averaged actions over the first orbital period are:
+\begin{equation}
+	\overline{L}_D\approx52720.7806\ \mathrm{km^2/s},\quad\overline{G}_D\approx52718.5993\ \mathrm{km^2/s},\quad\overline{H}_D\approx37290.4321\ \mathrm{km^2/s}
+	\label{eq:actionsaveraged}
+\end{equation}
+
+Then recall in Eq.~(\ref{eq:kep2delaunay}), the following expressions were found relating these actions to $a$, $e$, and $i$:
+\begin{equation}
+	a=\frac{L_D^2}{\mu},\quad e=\sqrt{1-\left(\frac{G_D}{L_D}\right)^2},\quad i=\cos^{-1}\left(\frac{H_D}{G_D}\right)
+\end{equation}
+
+So, plugging in the values recorded in Eq.~(\ref{eq:actionsaveraged}), we get the following computation for $\overline{a}$, $\overline{e}$, and $\overline{i}$:
+\begin{equation}
+	\begin{split}
+		\overline{a}&=\frac{\overline{L}_D^2}{\mu}=\frac{\left(52720.7806\right)^2}{398600}\approx6973.108\ \mathrm{km} \\
+		\overline{e}&=\sqrt{1-\left(\frac{\overline{G}_D}{\overline{L}_D}\right)^2}=\sqrt{1-\left(\frac{52718.5993}{52720.7806}\right)^2}\approx0.009097 \\
+		\overline{i}&=\cos^{-1}\left(\frac{\overline{H}_D}{\overline{G}_D}\right)=\cos^{-1}\left(\frac{37290.4321}{52718.5993}\right)\approx44.980^\circ
+	\end{split}
+	\label{eq:elementsaveraged}
+\end{equation}
+
+So, using the above averaged values of $a$, $e$, and $i$, and the same initial conditions for the angles $\Omega$, $\omega$, and $M$ as in (b.2), the propagation was run for the averaged LPEs over the same 5 day period, and their results were compared with the unaveraged LPEs from (b.2) on the following plots:
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Below is the time history of the unaveraged and averaged semi-major axis $a$, eccentricity $e$, and inclination $i$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b4_aei.png}
+		\caption{Unaveraged and averaged semi-major axis $a$, eccentricity $e$, and inclination $i$ time histories over 5 days.}
+		\label{fig:b4_aei}
+	\end{figure}
+\end{mdframed}
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	And the time history of the unaveraged and averaged right ascension of the ascending node $\Omega$, argument of periapsis $\omega$, and mean anomaly departure $M-2\pi t/T_0$:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b4_Owm.png}
+		\caption{Unaveraged and averaged right ascension of the ascending node $\Omega$, argument of periapsis $\omega$, and mean anomaly departure $M-2\pi t/T_0$ time histories over 5 days.}
+		\label{fig:b4_Owm}
+	\end{figure}
+\end{mdframed}
+
+The exact trend of the unaveraged elements can be difficult to see on the above plots, so below is the same plot with the scale zoomed in for comparison:
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	And the same angle time histories zoomed in over the first two orbital periods:
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b4_Owm_zoom.png}
+		\caption{Unaveraged and averaged right ascension of the ascending node $\Omega$, argument of periapsis $\omega$, and mean anomaly departure $M-2\pi t/T_0$ time histories over the first two orbital periods.}
+		\label{fig:b4_Owm_zoom}
+	\end{figure}
+\end{mdframed}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	In terms of consistency, \textbf{the averaged behaviors do follow the same general trend as the unaveraged ones}. While the unaveraged behaviors oscillate to varying degrees, the averaged values trace through the center of the oscillation, which is most clearly seen in the zoomed view in Figure~\ref{fig:b4_Owm_zoom}. For $a$, $e$, and $i$, the averaged values stay constant, matching the zero rates found in (a.4), while the unaveraged values oscillate around them. For $\Omega$, $\omega$, and $M-2\pi t/T_0$, \textbf{the slope of the trend of both lines appears to be the same from viewing the plots}. These averaged values change at a constant, non-zero rate, which is consistent with the expected behavior of the averaged LPE's, where $\dot{\overline{M}}$, $\dot{\overline{\omega}}$, and $\dot{\overline{\Omega}}$ depend only on $a$, $e$, and $i$, which are constant in the averaged dynamics, so their rates are also constant.
+\end{mdframed}
+
+\newpage
+
+To compare the computational cost, each propagation was timed using MATLAB's \texttt{tic} and \texttt{toc} functions, and the total number of steps and function evaluations were taken from the statistics recorded by \texttt{ode45} for each run. Both propagations used the same integration tolerance of $10^{-12}$ over the same 5 day period. The results are recorded in the table below:
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	\begin{table}[H]
+		\centering
+		\caption{Computational cost of the unaveraged and averaged propagations over 5 days}
+		\label{tab:b4_cost}
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Quantity & Unaveraged & Averaged & Ratio \\
+			\hline
+			Computation time [s] & $0.0613$ & $0.0016$ & $\approx38$ \\
+			\hline
+			Total steps & $21870$ & $16$ & $\approx1367$ \\
+			\hline
+			Function evaluations & $131221$ & $97$ & $\approx1353$ \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	We see that the averaged EOM are far cheaper to propagate than the unaveraged EOM in every metric. \textbf{The unaveraged propagation took over a thousand times more steps and function evaluations than the averaged propagation, and about 38 times longer to compute}. \\
+	
+	The difference in the number of steps is likely due to the oscillations in the unaveraged dynamics. Since the unaveraged elements oscillate within every orbit, the adaptive integrator has to take small steps to resolve each oscillation to the given tolerance. On the other hand, the averaged elements change at constant rates, so the integrator is able to take very large steps, needing only 16 steps to cover the full 5 days. \\
+	
+	The cost of each function evaluation is also very different. Every evaluation of the unaveraged EOM requires solving Kepler's equation for $E$ with Newton's method, which is an iterative nonlinear solve, followed by the long partial derivative expressions from (b.1). This means the unaveraged propagation required 131221 numerical solutions of Kepler's equation, while the averaged EOM require no Kepler solve at all, and only evaluate the short closed form secular rates from (a.4). \\
+	
+	So, the averaged EOM give the same general trend of the orbit at a small fraction of the computational cost, with the tradeoff that they do not capture the oscillations of the Keplerian elements within each orbit that the unaveraged EOM do.
+\end{mdframed}
+
+\newpage
+
+\subsection*{(b.5): Find}
+
+Calculate the partials of $\mathcal{R}_{J_2}$ w.r.t. Delaunay variables, where some differential relations between Delaunay and classical elements you calculated in (a.2) as well as the result of (b.1) are useful. Implement the EOM from (a.1) and propagate the same orbit as in (b.2) for 5 days. Compare the result against the one obtained in (b.3) (e.g., take differences on a common time grid). \\
+
+\textbf{Analysis/Conclusions:}\\
+
+For this problem we must find the following partials:
+\begin{equation}
+	\frac{\partial\mathcal{R}_{J_2}}{\partial l},\quad\frac{\partial\mathcal{R}_{J_2}}{\partial g},\quad\frac{\partial\mathcal{R}_{J_2}}{\partial h},\quad\frac{\partial\mathcal{R}_{J_2}}{\partial L_D},\quad\frac{\partial\mathcal{R}_{J_2}}{\partial G_D},\quad\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}
+\end{equation}
+
+Recall that the Delaunay angles are equal in the following ways to the Keplerian elements $M$, $\omega$, and $\Omega$:
+\begin{equation}
+	l=M,\quad g=\omega,\quad h=\Omega
+\end{equation}
+
+And recall that the partials of $\mathcal{R}_{J_2}$ w.r.t. $M$, $\omega$, and $\Omega$ were already found in (b.1), so since the actions are held fixed when taking partials w.r.t. the angles (which is equivalent to holding $a$, $e$, and $i$ fixed since the actions are functions of those values), the partials w.r.t. the Delaunay angles are simply the results from Eq.~(\ref{eq:dRdxbox}):
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	\begin{equation}
+		\begin{split}
+			\frac{\partial\mathcal{R}_{J_2}}{\partial l}&=\frac{\partial\mathcal{R}_{J_2}}{\partial M} \\
+			&=\frac{3\mu J_2R_E^2a}{2r^4}\left(\left(5\frac{z^2}{r^2}-1\right)\frac{e\sin E}{1-e\cos E}\right. \\
+			&\quad\left.-2\frac{z}{r}\sin i\frac{-\sin E\sin\omega+\beta\cos E\cos\omega}{1-e\cos E}\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial g}&=\frac{\partial\mathcal{R}_{J_2}}{\partial\omega} \\
+			&=-\frac{3\mu J_2R_E^2a}{r^4}\frac{z}{r}\sin i\left(\left(\cos E-e\right)\cos\omega-\beta\sin E\sin\omega\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial h}&=\frac{\partial\mathcal{R}_{J_2}}{\partial\Omega}=0
+		\end{split}
+		\label{eq:dRdangles}
+	\end{equation}
+\end{mdframed}
+Where $r=a\left(1-e\cos E\right)$, $z=a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)$, and $\beta=\sqrt{1-e^2}$. \\
+
+Then for the partials w.r.t. the Delaunay actions, recall from (a.2) that the differential relations between the Delaunay actions and the Keplerian elements in Eq.~(\ref{eq:keplerdifferentialclassical}) gave the chain rule expressions in Eqs.~(\ref{eq:dRdLD}), (\ref{eq:dRdGD}), and (\ref{eq:dRdHD}), written here in terms of $\beta=\sqrt{1-e^2}$:
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	\begin{equation}
+		\begin{split}
+			\frac{\partial\mathcal{R}_{J_2}}{\partial L_D}&=\frac{2}{na}\frac{\partial\mathcal{R}_{J_2}}{\partial a}+\frac{\beta^2}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e} \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial G_D}&=-\frac{\beta}{na^2e}\frac{\partial\mathcal{R}_{J_2}}{\partial e}+\frac{\cos i}{na^2\beta\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i} \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial H_D}&=-\frac{1}{na^2\beta\sin i}\frac{\partial\mathcal{R}_{J_2}}{\partial i}
+		\end{split}
+		\label{eq:dRdactions}
+	\end{equation}
+\end{mdframed}
+Where $\frac{\partial\mathcal{R}_{J_2}}{\partial a}$, $\frac{\partial\mathcal{R}_{J_2}}{\partial e}$, and $\frac{\partial\mathcal{R}_{J_2}}{\partial i}$ are the results from Eq.~(\ref{eq:dRdxbox}):
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	\begin{equation}
+		\begin{split}
+			\frac{\partial\mathcal{R}_{J_2}}{\partial a}&=\frac{3\mu J_2R_E^2}{2r^4}\left(\left(5\frac{z^2}{r^2}-1\right)\left(1-e\cos E\right)\right. \\
+			&\quad\left.-2\frac{z}{r}\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial e}&=\frac{3\mu J_2R_E^2a}{2r^4}\left(\left(5\frac{z^2}{r^2}-1\right)\left(-\cos E+\frac{e\sin^2 E}{1-e\cos E}\right)\right. \\
+			&\quad-2\frac{z}{r}\sin i\left(-\frac{\sin^2 E\sin\omega}{1-e\cos E}-\sin\omega\right. \\
+			&\quad\quad\left.\left.+\frac{\beta\sin E\cos E\cos\omega}{1-e\cos E}-\frac{e\sin E\cos\omega}{\beta}\right)\right) \\
+			\\
+			\frac{\partial\mathcal{R}_{J_2}}{\partial i}&=-\frac{3\mu J_2R_E^2a}{r^4}\frac{z}{r}\cos i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)
+		\end{split}
+		\label{eq:dRdaei}
+	\end{equation}
+\end{mdframed}
+Where $r=a\left(1-e\cos E\right)$, $z=a\sin i\left(\left(\cos E-e\right)\sin\omega+\beta\sin E\cos\omega\right)$, $\beta=\sqrt{1-e^2}$, and $n=\sqrt{\mu/a^3}$.
+
+These partials are then substituted into the equations of motion from (a.1):
+\begin{equation}
+	\begin{aligned}
+		\dot{l}&=\frac{\mu^2}{L_D^3}-\frac{\partial\mathcal{R}_{J_2}}{\partial L_D} &\qquad \dot{L}_D&=\frac{\partial\mathcal{R}_{J_2}}{\partial l} \\
+		\dot{g}&=-\frac{\partial\mathcal{R}_{J_2}}{\partial G_D} &\qquad \dot{G}_D&=\frac{\partial\mathcal{R}_{J_2}}{\partial g} \\
+		\dot{h}&=-\frac{\partial\mathcal{R}_{J_2}}{\partial H_D} &\qquad \dot{H}_D&=0
+	\end{aligned}
+\end{equation}
+
+The above equations were implemented into code, and the orbit was propagated for the same 5 day period as in (b.2), using the initial Delaunay actions computed in Eq.~(\ref{eq:delaunayinitial}) and the initial angles $l(0)=M_0=0$, $g(0)=\omega_0=0$, and $h(0)=\Omega_0=0$. \\
+
+To compare against the results of (b.3), both solutions were evaluated on a common time grid, and the absolute differences of each Delaunay variable were computed at every point on this grid using the following equations:
+\begin{equation}
+	\begin{split}
+		\left|\Delta L_D\right|&=\left|L_D^{(b.5)}-L_D^{(b.3)}\right|,\quad\left|\Delta G_D\right|=\left|G_D^{(b.5)}-G_D^{(b.3)}\right|,\quad\left|\Delta H_D\right|=\left|H_D^{(b.5)}-H_D^{(b.3)}\right| \\
+		\left|\Delta l\right|&=\left|l^{(b.5)}-l^{(b.3)}\right|,\quad\left|\Delta g\right|=\left|g^{(b.5)}-g^{(b.3)}\right|,\quad\left|\Delta h\right|=\left|h^{(b.5)}-h^{(b.3)}\right|
+	\end{split}
+\end{equation}
+
+Thus below we see these absolute differences plotted:
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	Below is the time history of the absolute differences in the Delaunay actions $L_D$, $G_D$, and $H_D$ between (b.5) and (b.3):
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b5_dactions.png}
+		\caption{Absolute differences in the Delaunay actions $L_D$, $G_D$, and $H_D$ between the (b.5) and (b.3) solutions over 5 days.}
+		\label{fig:b5_dactions}
+	\end{figure}
+\end{mdframed}
+
+\newpage
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	And the time history of the absolute differences in the Delaunay angles $l$, $g$, and $h$ between (b.5) and (b.3):
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{b5_dangles.png}
+		\caption{Absolute differences in the Delaunay angles $l$, $g$, and $h$ between the (b.5) and (b.3) solutions over 5 days.}
+		\label{fig:b5_dangles}
+	\end{figure}
+\end{mdframed}
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	From the above plots, we see that the absolute differences between the (b.5) and (b.3) solutions remain very small over the full 5 day period. The differences in $L_D$ and $G_D$ are on the order of $10^{-9}\ \mathrm{km^2/s}$ and the difference in $H_D$ is on the order of $10^{-10}\ \mathrm{km^2/s}$, while the differences in $l$ and $g$ are on the order of $10^{-11}\ \mathrm{rad}$ and the difference in $h$ is on the order of $10^{-13}\ \mathrm{rad}$. Since the actions themselves are on the order of $10^4\ \mathrm{km^2/s}$, their relative differences are on the order of $10^{-13}$, and all of the differences appear as noise without any steady growth over time. These are consistent with numerical drift within the integration tolerance of $10^{-12}$. \\
+	
+	\textbf{This shows that the Delaunay EOM from (a.1) and the unaveraged LPEs from (b.2) model the same physics}.
+\end{mdframed}
+
+\newpage
+
+\subsection*{(b.6): Find}
+
+Discuss when unaveraged and averaged models are useful respectively. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+\begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
+	\textbf{The unaveraged model is useful when the exact state of the spacecraft at a specific time is needed}. Since it captures the oscillations of the elements within each orbit, it predicts where the spacecraft actually is at any given epoch. Furthermore, the averaged model assumes the slow elements change little over one orbit so they can be held constant during the averaging, so if the perturbation is too large, this assumption may not hold and the averaged results may not be accurate. The tradeoff, as seen in (b.4), is that the unaveraged model is much more expensive to propagate. \\
+	
+	\textbf{The averaged model is useful when the long-term, overall behavior of the orbit is of interest rather than its exact state at any given time}. In many applications, the exact position of the spacecraft at a given epoch is not as important as whether the orbit is stable or how much it drifts over time. 	For example, when analyzing hundreds of orbital revolutions, the unaveraged results oscillate so much that the overall trend becomes difficult to see, while the averaged results trace directly through the center of these oscillations and clearly show the general trend. On top of this, as seen in (b.4), the averaged model is far cheaper to propagate. \\
+	
+	So, the unaveraged model should be used when accuracy at a specific time is needed, while the averaged model should be used to understand and design for the long-term trends of an orbit.
+\end{mdframed}
+
+\newpage
+
+\section*{(c): Given}
+
+Now, let us consider the same $J_2$ problem using Poincar\'e elements derived in class, which allows us to consider orbits with $e=0$ or $i=0$. Recall from class that they are expressed in terms of Delaunay variables as
+\begin{equation}
+	\begin{split}
+		(\lambda,\Lambda)&=(l+g+h,L_D),\quad\varpi=g+h \\
+		\Gamma&=L_D-G_D,\quad Z=G_D-H_D \\
+		[\xi,\eta]^\top&=\sqrt{2\Gamma}\left[-\sin\varpi,\cos\varpi\right]^\top \\
+		[u,v]^\top&=\sqrt{2Z}\left[-\sin h,\cos h\right]^\top
+	\end{split}
+	\label{eq:poincare}
+\end{equation}
+where the canonical coordinate-momentum pairs are $(\lambda,\Lambda)$, $(\xi,\eta)$, and $(u,v)$.
+
+\subsection*{(c.1): Find}
+
+Noting that $H_0=-\mu^2/(2\Lambda^2)$, derive the EOM in Poincar\'e elements using Hamilton's equations. Calculate the partial derivatives of $\mathcal{R}_{J_2}$ w.r.t. Poincar\'e elements. Discuss why the resulting EOM are well defined at $e=0$ and $i=0$, and compare with the singularities in (a.2). \\
+
+Hint: You may use existing literature to support the calculation of the partials of $V_{J_2}$. In that case, be sure to cite references appropriately. \\
+
+\textbf{Analysis/Conclusions:}\\
+
+\end{document}

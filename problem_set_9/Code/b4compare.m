@@ -66,7 +66,7 @@ tgrid = linspace(0, TM, Ngrid);
 %% Run both simulations on the common time grid
 tol = 10^(-12);
 opt = odeset('RelTol', tol, 'AbsTol', tol);
-[~, xext] = ode45(@(t,x) threeBodyPhaseSpace(t, x, mu, muM, dM, nM, phiM), tgrid, x0ext, opt);
+[simtime, xext] = ode45(@(t,x) threeBodyPhaseSpace(t, x, mu, muM, dM, nM, phiM), tgrid, x0ext, opt);
 [~,       xreg] = ode45(@(t,x) threeBodyNonExtended(t, x, mu, muM, dM, nM, phiM), tgrid, x0reg, opt);
 
 %% Position and velocity differences between the two solutions
@@ -78,6 +78,38 @@ dp    = vecnorm(xext(:,4:6) - xreg(:,4:6), 2, 2);   % velocity difference magnit
 %% Maximum differences over the common time grid
 dqmax = max(dqvec);   % [max |dx|, max |dy|, max |dz|]
 dpmax = max(dpvec);   % [max |dpx|, max |dpy|, max |dpz|]
+
+%% Time in days for plotting
+tdays = simtime/86400;
+
+%% Plot 1: position difference magnitude
+figure
+plot(tdays, dq)
+xlabel('Time [days]')
+ylabel('$\|\Delta\mathbf{q}\|_2$ [km]')
+title('Position difference (extended minus non-extended)')
+grid on
+xlim([tdays(1) tdays(end)])
+
+%% Plot 2: velocity difference magnitude
+figure
+plot(tdays, dp)
+xlabel('Time [days]')
+ylabel('$\|\Delta\mathbf{p}\|_2$ [km/s]')
+title('Velocity difference (extended minus non-extended)')
+grid on
+xlim([tdays(1) tdays(end)])
+
+%% Export figures to ../Report
+outdir = fullfile('..', 'Report');
+if ~exist(outdir, 'dir')
+    mkdir(outdir);
+end
+
+fig = figure(1);
+exportgraphics(fig, fullfile(outdir, 'b4_dq.png'), 'Resolution', 300);
+fig = figure(2);
+exportgraphics(fig, fullfile(outdir, 'b4_dp.png'), 'Resolution', 300);
 
 %% Report the maximum differences
 fprintf('Common time grid points        = %d\n\n', Ngrid);

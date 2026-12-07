@@ -1080,7 +1080,9 @@ Thus below we see these absolute differences plotted:
 \end{mdframed}
 
 \begin{mdframed}[linewidth=1pt, innertopmargin=10pt, innerbottommargin=10pt]
-	From the above plots, we see that the absolute differences between the (b.5) and (b.3) solutions remain very small over the full 5 day period. The differences in $L_D$ and $G_D$ are on the order of $10^{-9}\ \mathrm{km^2/s}$ and the difference in $H_D$ is on the order of $10^{-10}\ \mathrm{km^2/s}$, while the differences in $l$ and $g$ are on the order of $10^{-11}\ \mathrm{rad}$ and the difference in $h$ is on the order of $10^{-13}\ \mathrm{rad}$. Since the actions themselves are on the order of $10^4\ \mathrm{km^2/s}$, their relative differences are on the order of $10^{-13}$, and all of the differences appear as noise without any steady growth over time. These are consistent with numerical drift within the integration tolerance of $10^{-12}$. \\
+	From the above plots, we see that the absolute differences between the (b.5) and (b.3) solutions remain very small over the full 5 day period. The differences in $L_D$ and $G_D$ are on the order of $10^{-9}$ km$^2$/s and the difference in $H_D$ is on the order of $10^{-10}$ km$^2$/s, while the differences in $l$ and $g$ are on the order of $10^{-11}$ rad and the difference in $h$ is on the order of $10^{-13}$ rad. Since the actions themselves are on the order of $10^4$ km$^2$/s, their relative differences are on the order of $10^{-13}$, and most of the differences appear as noise without any steady growth over time. These are consistent with numerical drift within the integration tolerance of $10^{-12}$. \\
+	
+	The one exception is $|\Delta H_D|$, which slowly wanders up and down rather than appearing as noise. Since $\dot{H}_D = 0$ exactly in (b.5), this is the same numerical drift of $H_D$ that was seen in (b.3) in Figure~\ref{fig:b3_HD}, which was already shown to be well within the integration tolerance. We expect this because $H_D$ is held exactly constant in (b.5), so $|\Delta H_D|$ only shows the numerical drift from the (b.3) solution. \\
 	
 	\textbf{This shows that the Delaunay EOM from (a.1) and the unaveraged LPEs from (b.2) model the same physics}.
 \end{mdframed}
@@ -1100,29 +1102,5 @@ Discuss when unaveraged and averaged models are useful respectively. \\
 	
 	So, the unaveraged model should be used when accuracy at a specific time is needed, while the averaged model should be used to understand and design for the long-term trends of an orbit.
 \end{mdframed}
-
-\newpage
-
-\section*{(c): Given}
-
-Now, let us consider the same $J_2$ problem using Poincar\'e elements derived in class, which allows us to consider orbits with $e=0$ or $i=0$. Recall from class that they are expressed in terms of Delaunay variables as
-\begin{equation}
-	\begin{split}
-		(\lambda,\Lambda)&=(l+g+h,L_D),\quad\varpi=g+h \\
-		\Gamma&=L_D-G_D,\quad Z=G_D-H_D \\
-		[\xi,\eta]^\top&=\sqrt{2\Gamma}\left[-\sin\varpi,\cos\varpi\right]^\top \\
-		[u,v]^\top&=\sqrt{2Z}\left[-\sin h,\cos h\right]^\top
-	\end{split}
-	\label{eq:poincare}
-\end{equation}
-where the canonical coordinate-momentum pairs are $(\lambda,\Lambda)$, $(\xi,\eta)$, and $(u,v)$.
-
-\subsection*{(c.1): Find}
-
-Noting that $H_0=-\mu^2/(2\Lambda^2)$, derive the EOM in Poincar\'e elements using Hamilton's equations. Calculate the partial derivatives of $\mathcal{R}_{J_2}$ w.r.t. Poincar\'e elements. Discuss why the resulting EOM are well defined at $e=0$ and $i=0$, and compare with the singularities in (a.2). \\
-
-Hint: You may use existing literature to support the calculation of the partials of $V_{J_2}$. In that case, be sure to cite references appropriately. \\
-
-\textbf{Analysis/Conclusions:}\\
 
 \end{document}

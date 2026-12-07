@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\usepackage{amsmath, amssymb, bm}
+
+\usepackage{graphicx}
+\usepackage{caption, subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{indentfirst}
+
+\usepackage{siunitx}
+
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\title{Doubly-Averaged Dynamics of Elliptical Lunar Frozen Orbits\\
+	and Application to Europa Orbiters}
+\author{Dylan Ashby\\
+	School of Aeronautics and Astronautics, Purdue University\\
+	AAE 50700: Principles of Dynamics}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\begin{abstract}
+	\end{abstract}
+	
+	\section{Introduction}
+	
+	Satellite constellations are becoming a key point of interest for Lunar exploration and continued presence on the Moon as the scale and quantity of missions in cislunar space increase, with efforts such as NASA's LunaNet and China's Queqiao relay constellation already underway. Unlike constellations for use on Earth, Lunar constellations need to handle large perturbations coming from both the shape of the Lunar gravity field and the strong third-body perturbation from the Earth. While constellations near Earth are designed around a dominant but well-behaved $J_2$ perturbation (bringing in perturbations from other bodies later in the design process), the magnitude of perturbations near the Moon drives the need for orbit design to be done from a view of the full Moon-Earth system. 
+	
+	One class of orbits that emerges from this full-system view is the Elliptical Lunar Frozen Orbit (ELFO), whose stability arises from the very Earth perturbation that makes circular inclined Lunar orbits, typical of Terrestrial constellation design, difficult to maintain. ELFOs are trajectories that stay bounded with quasi-constant eccentricity $e$, inclination $i$, and argument of periapsis $\omega$. Their bounded behavior maintains an inclined, eccentric orbit whose apolune can linger over either of the Lunar poles, giving consistent coverage that is considered ideal for satellite constellations providing communication and navigation.
+	
+	The frozen trajectories are designed through a doubly-averaged model of the Earth's perturbation, which reduces the motion to a single degree of freedom where frozen orbits appear as fixed points with constant $e$, $i$, and $\omega$. This paper will recreate the method of designing orbits first considering the doubly-averaged model and its frozen points, and then further extend this to include $J_2$ to observe the impact of the Moon's $J_2$, as well as a system like Europa where the $J_2$ perturbation is more pronounced relative to Jupiter's perturbation. 
+	
+	\section{Background}
+	
+	\begin{itemize}
+		\item Relevant reference frame description
+		\item Hamiltonian derivation
+		\item Delaunay variables (cyclic $\Omega$ $\Rightarrow$ conserved $H_D$, i.e., $z$-angular momentum)
+		\item Lagrange Planetary Equations
+		\item The doubly averaged LPEs (we average every fast variable)
+		\item Integrals of motion/conserved quantities (emphasize that since this is an averaged system, we have constant energy)
+		\item Phase portrait (cite Broucke if not covered in class)
+	\end{itemize}
+	
+	\section{Theory and Analysis}
+	
+	\begin{itemize}
+		\item Introduce the paper. Elaborate on the problem and outline the methods used and why
+		\item Doubly averaged Hamiltonian (potential taken as given, Park et al.\ Eq. 4 / Broucke Eq. 12)
+		\item Derivation of the DADM
+		\item Derivation of the integrals of motion
+		\item Frozen condition ($\dot e = \dot i = \dot\omega = 0$, Eq. 13)
+		\item Mathematical setup to the phase portrait and AL metric
+		\item Phase portrait results and analysis
+	\end{itemize}
+	
+	\section{Aerospace Application}
+	
+	\begin{itemize}
+		\item Introduce the motivation for J2, mention and show numerical justification for considering more J2 relevant systems like Europa
+		\item Schematic of the Europa--Jupiter system
+		\item Orbit-averaged J2 potential (taken as given, PS10); unchanged by the second average
+		\item Derivation of the DADM+J2
+		\item Derivation of the new integrals of motion ($C_1$ unchanged; $C_2 \to \tilde C_2$ gains an $\varepsilon$ term, still a function of $e$, $i$, $\omega$)
+		\item Acknowledge that the J2 perturbation is a function of $\varepsilon = (n/N)^2 J_2 (R/a)^2$, i.e., the orbit's size relative to the body ($a/R$) and the body's oblateness, and thus we would expect greater results for lower orbits or more oblate bodies
+	\end{itemize}
+	\section{Numerical Results}
+	
+	\begin{itemize}
+		\item Validation against Park et al.\ Table 2 ($A_L \approx 0.096$, $T_L \approx 174$ d)
+		\item Conservation checks: $C_1$, $C_2$ (DADM) and $C_1$, $\tilde C_2$ (DADM+J2)
+		\item Phase portrait comparing the DADM and DADM+J2
+		\item J2 frozen-point check ($A_L \approx 0$ when started at the J2 frozen point)
+		\item Do the same for Europa but include the change in initial conditions and why, and briefly mention the expected change in J2 as the reason for the test case
+		\item Triple-pane time histories of $e$, $i$, $\omega$ across cases
+		\item Results table: frozen $e$, $A_L$, $T_L$ for each case
+		\item Perilune check for Europa
+	\end{itemize}
+	
+	\section{Discussion}
+	
+	\begin{itemize}
+		\item What the $A_L$ shift means (perilune swing; coverage thresholds of $10^{-3}$ and $0.01$)
+		\item Limitations: averaging assumptions, J2 only (no $C_{22}$, zero obliquity), surface not modeled
+		\item AI-use note
+	\end{itemize}
+	
+	\section{Conclusions}
+	
+	Ditto
+	
+	\bibliographystyle{unsrtnat}
+	\bibliography{references}
+	
+\end{document}

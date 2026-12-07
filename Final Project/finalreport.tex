@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\usepackage{amsmath, amssymb, bm}
+
+\usepackage{graphicx}
+\usepackage{caption, subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{indentfirst}
+\setlength{\parskip}{0.5\baselineskip}
+
+\usepackage{siunitx}
+
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\title{Doubly-Averaged Dynamics of Elliptical Lunar Frozen Orbits\\
+	and Application to Europa Orbiters}
+\author{Dylan Ashby\\
+	School of Aeronautics and Astronautics, Purdue University\\
+	AAE 50700: Principles of Dynamics}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Satellite constellations are becoming a key point of interest for Lunar exploration and continued presence on the Moon as the scale and quantity of missions in cislunar space increase, with efforts such as NASA's LunaNet and China's Queqiao relay constellation already underway. Unlike constellations for use on Earth, Lunar constellations need to handle large perturbations coming from both the shape of the Lunar gravity field and the strong third-body perturbation from the Earth. While constellations near Earth are designed around a dominant but well-behaved $J_2$ perturbation (bringing in perturbations from other bodies later in the design process), the magnitude of perturbations near the Moon drives the need for orbit design to be done from a view of the full Moon-Earth system.
+
+One class of orbits that emerges from this full-system view is the Elliptical Lunar Frozen Orbit (ELFO), whose stability arises from the very Earth perturbation that makes circular inclined Lunar orbits, typical of Terrestrial constellation design, difficult to maintain. ELFOs are trajectories that stay bounded with quasi-constant eccentricity $e$, inclination $i$, and argument of periapsis $\omega$. Their bounded behavior maintains an inclined, eccentric orbit whose apolune can linger over either of the Lunar poles, giving consistent coverage that is considered ideal for satellite constellations providing communication and navigation. These frozen trajectories are designed through a doubly-averaged model of the Earth's perturbation, which reduces the motion to a single degree of freedom where frozen orbits appear as fixed points with constant $e$, $i$, and $\omega$.
+
+Beyond the Moon, the same dynamics govern orbiters around other planetary moons. Europa, a prime target in the search for habitable environments, is currently being approached by NASA's Europa Clipper through repeated flybys rather than from orbit. Unlike the lunar case, where the Earth's perturbation dominates the Moon's $J_2$ at ELFO altitudes, Jupiter's perturbation and Europa's own $J_2$ are much closer in magnitude, making long-lived Europa orbits a continuing design challenge for future missions.
+
+This paper will recreate the method of designing orbits first considering the doubly-averaged model and its frozen points, and then further extend this to include $J_2$ to observe the impact of the Moon's $J_2$, as well as a system like Europa where the $J_2$ perturbation is more pronounced relative to Jupiter's perturbation.
+	
+\section{Background}
+
+The processes and analysis in this paper cover quite a few topics for applications of Hamiltonian mechanics discussed in class. Over the course of this section, we will review the motivations and fundamentals of Hamiltonian formulation and Delaunay variables, the Lagrange planetary equations, orbit averaging, and conserved quantities which make up the foundation of the doubly-averaged model (DADM). Then we will also briefly touch on how these relate to phase portraits, which are the core of the numerical analysis this paper seeks to both recreate and utilize.
+
+\subsection{Reference Frames}
+
+\begin{itemize}
+	\item Moon-centered Earth-orbit frame (EOF), inertial in the DADM
+\end{itemize}
+
+\subsection{Hamiltonian Formulation}
+
+\begin{itemize}
+	\item Forming a Hamiltonian and its meaning
+\end{itemize}
+
+\subsection{Delaunay Variables}
+
+\begin{itemize}
+	\item The Hamilton-Jacobi Equation
+	\item Action and Angle variables
+	\item Their connection to Delaunay
+	\item Delaunay variables retain their Keplerian definitions under perturbation; the perturbation enters only through the Hamiltonian
+\end{itemize}
+
+\subsection{Orbit Averaging}
+
+\begin{itemize}
+	\item General concept of orbit averaging (fast variables).
+	\item Integral for $M$.
+	\item Integral for $D=\Omega-M$.
+\end{itemize}
+
+\subsection{Lagrange Planetary Equations}
+
+\begin{itemize}
+	\item Purpose of the equations
+	\item General form of the equations
+	\item Using an averaged potential automatically derived the doubly averaged equations
+\end{itemize}
+
+\subsection{Integrals of Motion and Conserved Quantities}
+
+\begin{itemize}
+	\item Integrals of motion
+	\item Noether's theorem
+	\item Conserved Hamiltonian
+	\item Connection to Delaunay
+\end{itemize}
+
+\subsection{Phase Portraits}
+
+\begin{itemize}
+	\item What are phase portraits (phase space of the reduced $(G_D, g)$ pair, with $L_D$ and $H_D$ fixed)
+	\item Libration vs.\ rotation
+	\item Elliptic (stable) vs.\ hyperbolic (unstable) fixed points
+	\item Physical meaning of periodicity in the phase portrait
+	\item Frozen points
+\end{itemize}
+
+\section{Theory and Analysis}
+
+The paper Elliptical Lunar Frozen Orbit Constellations: Torus-Based Design and Analysis by Park, Howell, and Brack sought to perform several layers of analysis on ELFO constellations by using three dynamical models of increasing fidelity (a doubly-averaged model, the CR3BP, and a high-fidelity ephemeris model) and a torus-based, frequency-domain framework. The result I sought to recreate was the doubly averaged model, which they used to identify frozen orbits and characterize the libration of nearby orbits as the foundation for their constellation design. The following sections will run through the derivation of the doubly averaged model, the process for identifying the integrals of motion of said model, and relating the integrals of motion to the desired frozen orbit conditions. This will be done by using a phase portrait of the reduced dynamics in $(e\cos\omega, e\sin\omega)$, which relate to the $(G_D, g)$ Delaunay pair under the averaged dynamics with $L_D$ and $H_D$ held fixed.
+
+\subsection{The Doubly-Averaged Model}
+
+To derive the doubly-averaged model, we can consider the general form of the Lagrange planetary equations, where $\mathcal{R}$ is some perturbing potential:
+\begin{equation}
+	\begin{aligned}
+		\dot a &= \frac{2}{na}\frac{\partial \mathcal{R}}{\partial M} \\
+		\dot e &= \frac{\beta^2}{na^2 e}\frac{\partial \mathcal{R}}{\partial M} - \frac{\beta}{na^2 e}\frac{\partial \mathcal{R}}{\partial \omega} \\
+		\dot i &= \frac{1}{na^2\beta\sin i}\left(\cos i\,\frac{\partial \mathcal{R}}{\partial \omega} - \frac{\partial \mathcal{R}}{\partial \Omega}\right) \\
+		\dot \omega &= \frac{\beta}{na^2 e}\frac{\partial \mathcal{R}}{\partial e} - \frac{\cos i}{na^2\beta\sin i}\frac{\partial \mathcal{R}}{\partial i} \\
+		\dot \Omega &= \frac{1}{na^2\beta\sin i}\frac{\partial \mathcal{R}}{\partial i} \\
+		\dot M &= n - \frac{2}{na}\frac{\partial \mathcal{R}}{\partial a} - \frac{\beta^2}{na^2 e}\frac{\partial \mathcal{R}}{\partial e}
+	\end{aligned}
+\end{equation}
+
+In the case of this model, the potential $\mathcal{R}$ is a second order Legendre polynomial which represents the motion of the Earth with respect to the Moon:
+\begin{equation}
+	\mathcal{R} = \frac{\mu_E\, r^2}{2\,r_E^3}\left(3\cos^2\varphi - 1\right), \qquad \cos\varphi = \hat{\mathbf r}\cdot\hat{\mathbf r}_E
+\end{equation}
+
+This model is then averaged over two fast variables: the motion of the spacecraft around the Moon, represented by its mean anomaly $M$, and the motion of the Earth around the Moon, represented by the Earth's mean anomaly $M_{Earth}$. Because the Earth's circular orbit lies in the Earth–Moon orbital plane, $M_{Earth}$ enters the potential only through $D = \Omega - M_{Earth}$, so averaging over $M_{Earth}$ also removes $\Omega$. The doubly-averaged potential is therefore:
+\begin{equation}
+	\bar{\bar{\mathcal{R}}} = \frac{1}{(2\pi)^2}\int_0^{2\pi}\!\!\int_0^{2\pi} \mathcal{R}\, dM\, dM_{Earth}
+\end{equation}
+
+So, following the above averaging, the doubly averaged Earth perturbing potential is:
+\begin{equation}
+	\bar{\bar{\mathcal{R}}} = \frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[(1+3\cos 2i)(2+3e^2) + 30e^2\sin^2 i\cos 2\omega\Big]
+\end{equation}
+
+Then, we can evaluate the partial derivatives in the LPE framework above to obtain the doubly averaged equations of motion. The following is the evaluation of those partials:
+\begin{equation}
+	\begin{aligned}
+		\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial a} &= \frac{1}{16}(1-\mu)\,n_E^2\, a\Big[(1+3\cos 2i)(2+3e^2) + 30e^2\sin^2 i\cos 2\omega\Big] \\
+		\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial e} &= \frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[6e(1+3\cos 2i) + 60e\sin^2 i\cos 2\omega\Big] \\
+		\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial i} &= \frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[-6(2+3e^2)\sin 2i + 30e^2\sin 2i\cos 2\omega\Big] \\
+		\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial \omega} &= -\frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[60e^2\sin^2 i\sin 2\omega\Big] \\
+		\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial \Omega} &= \frac{\partial \bar{\bar{\mathcal{R}}}}{\partial M} = 0
+	\end{aligned}
+\end{equation}
+
+Substituting these partials into the LPEs, and noting that $\partial\bar{\bar{\mathcal{R}}}/\partial M = \partial\bar{\bar{\mathcal{R}}}/\partial\Omega = 0$ so that only the $\omega$ partial survives in $\dot e$ and $\dot i$, gives:
+\begin{equation}
+	\begin{aligned}
+		\dot a &= 0 \\
+		\dot e &= -\frac{\beta}{na^2e}\left(-\frac{60}{32}(1-\mu)n_E^2a^2e^2\sin^2 i\sin 2\omega\right) = \frac{15}{8}\frac{(1-\mu)n_E^2}{n}\,e\beta\sin^2 i\sin 2\omega \\
+		\dot i &= \frac{\cos i}{na^2\beta\sin i}\left(-\frac{60}{32}(1-\mu)n_E^2a^2e^2\sin^2 i\sin 2\omega\right) = -\frac{15}{16}\frac{(1-\mu)n_E^2}{n}\frac{e^2}{\beta}\sin 2i\sin 2\omega \\
+		\dot \Omega &= \frac{(1-\mu)n_E^2\cos i}{16\,n\beta}\Big[-6(2+3e^2) + 30e^2\cos 2\omega\Big] = \frac{3}{8}\frac{(1-\mu)n_E^2}{n}\frac{1}{\beta}\cos i\left(5e^2\cos 2\omega - 3e^2 - 2\right)
+	\end{aligned}
+\end{equation}
+
+For $\dot\omega$, both terms are placed over $\beta$, using $\sin 2i/\sin i = 2\cos i$:
+\begin{equation}
+	\dot\omega = \frac{(1-\mu)n_E^2}{32\,n\beta}\Big[\beta^2\left(6+18\cos 2i+60\sin^2 i\cos 2\omega\right) + 12\cos^2 i\,(2+3e^2) - 60e^2\cos^2 i\cos 2\omega\Big]
+\end{equation}
+
+Substituting $\sin^2 i = \frac{1}{2}(1-\cos 2i)$, $\cos^2 i = \frac{1}{2}(1+\cos 2i)$, and $\beta^2 = 1-e^2$, the terms independent of $\omega$ collect to $6(3+2e^2+5\cos 2i)$ and the $\cos 2\omega$ terms to $30(1-2e^2-\cos 2i)\cos 2\omega$, so
+\begin{equation}
+	\dot\omega = \frac{3}{16}\frac{(1-\mu)n_E^2}{n}\frac{1}{\beta}\Big[(3+2e^2+5\cos 2i) + 5(1-2e^2-\cos 2i)\cos 2\omega\Big]
+\end{equation}
+
+Following Park et al., the secular correction to the mean anomaly is neglected, so $\dot M = n$. Because $M$ has been averaged out of $\bar{\bar{\mathcal{R}}}$, this correction does not feed back into $(e, i, \omega, \Omega)$ and only offsets $n$ by a few percent.
+
+To express the rates with respect to nondimensional time $\tau = t/t^*$, where $n_E = 1/t^*$, each equation is multiplied by $t^*$, which reduces the coefficient $(1-\mu)n_E^2/n$ to $(1-\mu)n_E/n$. This results in the Doubly-Averaged Dynamical Model (DADM):
+\begin{equation}
+	\begin{aligned}
+		\dot a &= 0 \\
+		\dot e &= \frac{15}{8}(1-\mu)\frac{n_E}{n}\, e\sqrt{1-e^2}\sin^2 i\sin 2\omega \\
+		\dot i &= -\frac{15}{16}(1-\mu)\frac{n_E}{n}\frac{e^2}{\sqrt{1-e^2}}\sin 2i\sin 2\omega \\
+		\dot \omega &= \frac{3}{16}(1-\mu)\frac{n_E}{n}\frac{1}{\sqrt{1-e^2}}\Big[(3+2e^2+5\cos 2i) + 5(1-2e^2-\cos 2i)\cos 2\omega\Big] \\
+		\dot \Omega &= \frac{3}{8}(1-\mu)\frac{n_E}{n}\frac{1}{\sqrt{1-e^2}}\left(5e^2\cos 2\omega - 3e^2 - 2\right)\cos i \\
+		\dot M &= n t^* = \sqrt{\frac{\tilde\mu_M}{a^3}}\,t^*
+	\end{aligned}
+\end{equation}
+
+\subsection{Integrals of Motion}
+
+From the earlier equations, we can write the new Hamiltonian $H$ under the averaged dynamics as:
+\begin{equation}
+	H = -\frac{\mu_M}{2a} - \frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[(1+3\cos 2i)(2+3e^2) + 30e^2\sin^2 i\cos 2\omega\Big]
+\end{equation}
+
+We see from this that two Delaunay angles, $l = M$ and $h = \Omega$, do not appear in this equation, thus they are cyclic and their conjugate momenta $L_D = \sqrt{\mu_M a}$ and $H_D = \sqrt{\mu_M a(1-e^2)}\cos i$ must be conserved. Since $a$ is the only variable in $L_D$, this means that $a$ is also conserved, which we see from the LPEs having $a$ be constant. Then, since $H_D$ is conserved, we can see from the following derivation that $H_D$ is equal to the angular momentum of the spacecraft about the $\hat{z}$-axis, normal to the Earth--Moon orbital plane:
+\begin{equation}
+	\begin{aligned}
+		\mathbf{h} &= \mathbf{r}\times\mathbf{v}, \qquad \|\mathbf{h}\| = \sqrt{\mu_M a(1-e^2)} = G_D \\
+		h_z &= \mathbf{h}\cdot\hat{z} = \|\mathbf{h}\|\cos i = \sqrt{\mu_M a(1-e^2)}\cos i = H_D
+	\end{aligned}
+\end{equation}
+
+So, this means two of our integrals of motion are $a$ and $H_D$. We can identify a third integral of motion by recognizing that the Hamiltonian $H$ is not an explicit function of time. This implies that the Hamiltonian is conserved, and by extension the energy of the system is conserved too. Thus we can write our three integrals of motion as:
+\begin{equation}
+	\begin{aligned}
+		a &= \text{const} \\
+		H_D &= \sqrt{\mu_M a(1-e^2)}\cos i = \text{const} \\
+		H &= -\frac{\mu_M}{2a} - \frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[(1+3\cos 2i)(2+3e^2) + 30e^2\sin^2 i\cos 2\omega\Big] = \text{const}
+	\end{aligned}
+\end{equation}
+
+For the purposes of analysis, we only really care about the non-constant values of these conserved quantities. $a$ is conserved and is not a function of anything else, so we can ignore it. This alongside the other constants $\mu_M$ and $n_E$ can be factored out of the other two integrals of motion, reducing them to the values $C_1$ and $C_2$, which depend only on the evolving elements $e$, $i$, and $\omega$. For $H_D$, the constant $\sqrt{\mu_M a}$ is factored out and the result squared:
+\begin{equation}
+	C_1 = \left(\frac{H_D}{\sqrt{\mu_M a}}\right)^2 = (1-e^2)\cos^2 i
+\end{equation}
+
+For $H$, the Keplerian term $-\mu_M/(2a)$ is constant and dropped, and $\frac{1}{32}(1-\mu)n_E^2a^2$ is factored out of the remaining potential, leaving the bracketed term as a constant. Using $1+3\cos 2i = 6\cos^2 i - 2$ and $\cos 2\omega = 1 - 2\sin^2\omega$, this bracket expands to
+\begin{equation}
+	(1+3\cos 2i)(2+3e^2) + 30e^2\sin^2 i\cos 2\omega = 12C_1 - 4 + 60e^2\left(\frac{2}{5} - \sin^2 i\sin^2\omega\right)
+\end{equation}
+
+Since $C_1$ is already constant, the remaining $e$, $i$, $\omega$ dependence is factored into the second value:
+\begin{equation}
+	C_2 = e^2\left(\frac{2}{5} - \sin^2 i\sin^2\omega\right)
+\end{equation}
+
+With $a$ fixed, $C_1$ and $C_2$ fully describe the evolution of $e$, $i$, and $\omega$. Of the three Delaunay pairs, $l$ and $h$ are cyclic, so $L_D$ and $H_D$ are constant and $l$ and $h$ drift without affecting the other elements. Only $g = \omega$ appears in $H$, leaving $(G_D, g)$ as the single evolving pair and reducing the DADM to one degree of freedom. In terms of the elements, $C_1$ gives $i = \cos^{-1}\sqrt{C_1/(1-e^2)}$, so $C_2$ becomes a function of $e$ and $\omega$ alone.
+
+Since $e$, $i$, and $\omega$ are the orbital elements that set the shape and orientation of the orbit, and thus where apolune sits, a frozen orbit is simply a fixed point of this reduced system, regardless of the drift in $\Omega$ and $M$.
+
+The reduced system is plotted as the phase space of $(G_D, g)$, using $e$ in place of $G_D$ since the two map one-to-one for fixed $L_D$. Both the flat $(\omega, e)$ and polar $(e\cos\omega, e\sin\omega)$ planes are valid views, but the polar form collapses all circular orbits, where $\omega$ is undefined, into a single fixed point at the origin. The stability of each fixed point can then be read from the surrounding curves: ovals mark a stable, elliptic point and hyperbolas an unstable, hyperbolic one. The frozen orbit is thus an elliptic point, and each nearby ELFO a closed loop around it.
+
+Each portrait is built at a constant $C_1$ by sweeping $e_0$ at $\omega_0 = 90^\circ$, solving $i_0$ from $C_1$, and propagating the DADM. Each initial condition sets a different $C_2$, so each trajectory traces a different level curve. Since $C_1$ and $C_2$ are dimensionless, orbits around different bodies can be compared directly.	
+
+\subsection{Frozen Orbit Condition}
+
+A frozen orbit is an equilibrium of the reduced dynamics, where $\dot e = \dot i = \dot\omega = 0$. Both $\dot e$ and $\dot i$ are proportional to $\sin 2\omega$, but $\dot\omega$ can only vanish alongside them when $\cos 2\omega = -1$, restricting the solutions to $\omega = 90^\circ$ or $270^\circ$. Substituting into $\dot\omega = 0$ gives the frozen-orbit condition,
+\begin{equation}
+	e = \sqrt{1 - \frac{5}{3}\cos^2 i}
+\end{equation}
+
+Since $e^2 \geq 0$, these equilibria only exist for $\cos^2 i < 3/5$, or $i > 39.23^\circ$, corresponding to $0 < C_1 < 0.6$. They are elliptic fixed points in the phase portrait, with nearby trajectories librating around them, and $\omega = 90^\circ$ is adopted here as motivated by lunar south pole coverage. A second, circular equilibrium exists at $e = 0$, but is outside the scope of this work.
+
+A frozen point holds $e$, $i$, and $\omega$ exactly constant only within the averaged dynamics. In the true motion, the averaged-out short- and medium-period effects return as oscillations about these values, so the elements are instead quasi-constant and the orbit quasi-periodic. The lower-fidelity DADM is therefore leveraged to locate quasi-periodic solutions that may remain close enough to frozen in the full system.
+
+\subsection{Phase Portrait}
+
+The phase portrait plots the reduced $(G_D, g)$ dynamics as $(e\cos\omega, e\sin\omega)$ at a fixed $C_1$, with each trajectory a level curve of $C_2$. For the reference ELFO family ($C_1 \approx 0.2728$), the portrait contains five features:
+\begin{itemize}
+	\item \textbf{Frozen point:} an elliptic fixed point on the vertical axis at $\omega = 90^\circ$, where $e$, $i$, and $\omega$ are constant in the averaged dynamics.
+	\item \textbf{Librating orbits:} closed loops about the frozen point that do not enclose the origin. Here $\omega$ oscillates about $90^\circ$, and $e$ and $i$ oscillate with it at the long-period frequency $\nu_L$.
+	\item \textbf{Rotating orbits:} loops that enclose the origin, along which $\omega$ circulates through $360^\circ$.
+	\item \textbf{Separatrix:} the boundary between the librating and rotating families.
+	\item \textbf{Saddle at $e = 0$:} a hyperbolic fixed point for $C_1 < 0.6$, so near-circular orbits at these inclinations are unstable and their eccentricity grows.
+\end{itemize}
+
+Loops farther from the frozen point span wider excursions in $(e, i, \omega)$ and have longer libration periods $T_L$, while $\nu_L$ is undefined at the frozen point itself. The deviation from frozen is therefore measured by the libration amplitude,
+\begin{equation}
+	A_L \approx \frac{e_{max} - e_{min}}{2},
+\end{equation}
+read directly from the radial width of each loop, with $A_L = 0$ at the frozen point. The two reference orbits sit at $A_L = 0$ and $A_L \approx 0.096$.
+
+Adding the central-body $J_2$ term is expected to preserve this structure for small $\varepsilon$, while shifting the frozen point along the vertical axis to lower $e$ for $i < 63.4^\circ$ and flattening the librating loops. For sufficiently large $\varepsilon$, the frozen point is expected to vanish entirely.
+	
+\section{Aerospace Application}
+
+The below section is an extension of the recreated results above. The two extensions are (1) adding the central-body $J_2$ perturbation to the DADM and evaluating its effect on the reference lunar ELFOs, and (2) applying the $J_2$-extended model to the Europa--Jupiter system, where the oblateness of the central body is significantly larger relative to the third-body perturbation.
+
+\subsection{Motivation: Central-Body Oblateness}
+
+The DADM assumes the Earth is the sole perturber, neglecting the oblateness ($J_2$) of the Moon itself. Whether this is justified depends on the strength of the central-body $J_2$ relative to the third-body perturbation, measured by the ratio
+\begin{equation}
+	\varepsilon = \frac{\mu J_2 R^2}{N^2 a^5} = 3J_2\left(\frac{R}{r_H}\right)^2\left(\frac{r_H}{a}\right)^5,
+\end{equation}
+where $R$ is the radius of the central body, $N$ is the mean motion of the perturbing body, and $r_H$ is the Hill radius of the central body. The second form separates $\varepsilon$ into a body factor, $3J_2(R/r_H)^2$, which depends only on the central body, and an orbit factor, $(r_H/a)^5$, which depends only on the size of the orbit relative to the Hill radius. For the Moon, the body factor is approximately $5\times10^{-7}$, giving $\varepsilon \approx 7\times10^{-4}$ for the reference ELFO, so the central-body $J_2$ is expected to be negligible. For Europa, the body factor is approximately $1.7\times10^{-5}$, about 35 times larger, because Europa is both more oblate and larger relative to its Hill radius under Jupiter. As $\varepsilon$ scales with $a^{-5}$, the central-body $J_2$ is expected to become significant for orbits around Europa, particularly at low altitudes, motivating its inclusion in the DADM.
+
+\subsection{The Europa--Jupiter System}
+
+The same DADM framework is applied to the Europa--Jupiter system, with Europa as the central body and Jupiter as the perturbing body. As in the lunar case, both bodies are treated as point masses in mutual circular orbits, with Jupiter as the sole perturber, and the central-body $J_2$ is added with Europa's equator assumed to lie in its orbital plane. The physical constants are $GM_{Europa} = 3201$~km$^3$/s$^2$, $GM_{Jupiter} = 1.267\times10^{8}$~km$^3$/s$^2$, $R = 1565$~km, $J_2 \approx 4.29\times10^{-4}$, and an orbital period of 3.552~days, giving characteristic quantities of $l^* \approx 671{,}000$~km and $t^* = 1/N$, with mass ratio $\mu \approx 2.53\times10^{-5}$.
+
+Since the DADM without $J_2$ depends only on nondimensional quantities, the reference ELFO is mapped to Europa by holding its nondimensional mean motion $\tilde n$ fixed, so that the orbit completes the same number of revolutions per perturber period in both systems. This gives $a \approx 3161$~km, with the same $e$, $i$, and $\omega$, and therefore the same $C_1$ and an identical phase portrait without $J_2$. Any difference between the two systems then arises solely from the central-body $J_2$, which for this orbit gives $\varepsilon \approx 0.025$, about 35 times larger than in the lunar case. Lower semi-major axes are also considered to examine how the effect grows with $\varepsilon$. Although perilune for this orbit lies below Europa's surface, the case is retained because it isolates the effect of $\varepsilon$ on an otherwise identical orbit.
+
+\subsection{Doubly-Averaged Model with $J_2$}
+
+For the new doubly-averaged model, we reuse the same Hamiltonian $H$, but add an additional perturbing potential which is the $J_2$ potential of the central body:
+\begin{equation}
+	H = -\frac{\mu_M}{2a} - \bar{\bar{\mathcal{R}}}_E - \bar{\bar{\mathcal{R}}}_{J_2}
+\end{equation}
+
+To obtain the averaged $J_2$ potential, we start with the unaveraged potential of the central body,
+\begin{equation}
+	\mathcal{R}_{J_2} = \frac{\mu_M J_2 R^2}{2r^3}\left(1 - 3\sin^2 i\,\sin^2(\omega + \nu)\right)
+\end{equation}
+where $\nu$ is the true anomaly. Averaging over the spacecraft's mean anomaly, and changing variables to $\nu$ using $dM = \frac{r^2}{a^2\sqrt{1-e^2}}\,d\nu$, gives
+\begin{equation}
+	\bar{\mathcal{R}}_{J_2} = \frac{1}{2\pi}\int_0^{2\pi}\mathcal{R}_{J_2}\,dM = \frac{\mu_M J_2 R^2}{2a^3}\left[\left\langle\frac{a^3}{r^3}\right\rangle - 3\sin^2 i\left\langle\frac{a^3}{r^3}\sin^2(\omega+\nu)\right\rangle\right]
+\end{equation}
+
+With $r = a(1-e^2)/(1+e\cos\nu)$, the averages evaluate to $\langle a^3/r^3\rangle = (1-e^2)^{-3/2}$ and $\langle (a^3/r^3)\sin^2(\omega+\nu)\rangle = \frac{1}{2}(1-e^2)^{-3/2}$, so
+\begin{equation}
+	\bar{\mathcal{R}}_{J_2} = \frac{\mu_M J_2 R^2}{4a^3(1-e^2)^{3/2}}\left(2 - 3\sin^2 i\right)
+\end{equation}
+
+Since this contains no dependence on the Earth's position, the second average over $M_{Earth}$ leaves it unchanged, and $\bar{\bar{\mathcal{R}}}_{J_2} = \bar{\mathcal{R}}_{J_2}$.
+
+So then recall the LPEs are of the following form, where $\bar{\bar{\mathcal{R}}} = \bar{\bar{\mathcal{R}}}_E + \bar{\bar{\mathcal{R}}}_{J_2}$:
+\begin{equation}
+	\begin{aligned}
+		\dot a &= \frac{2}{na}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial M} \\
+		\dot e &= \frac{\beta^2}{na^2 e}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial M} - \frac{\beta}{na^2 e}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial \omega} \\
+		\dot i &= \frac{1}{na^2\beta\sin i}\left(\cos i\,\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial \omega} - \frac{\partial \bar{\bar{\mathcal{R}}}}{\partial \Omega}\right) \\
+		\dot \omega &= \frac{\beta}{na^2 e}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial e} - \frac{\cos i}{na^2\beta\sin i}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial i} \\
+		\dot \Omega &= \frac{1}{na^2\beta\sin i}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial i} \\
+		\dot M &= n - \frac{2}{na}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial a} - \frac{\beta^2}{na^2 e}\frac{\partial \bar{\bar{\mathcal{R}}}}{\partial e}
+	\end{aligned}
+\end{equation}
+
+Since the partial derivatives separate linearly, we can simply add the $\bar{\bar{\mathcal{R}}}_{J_2}$ partials to those of the original DADM. As $\bar{\bar{\mathcal{R}}}_{J_2}$ depends only on $a$, $e$, and $i$, its nonzero partials are
+\begin{equation}
+	\begin{aligned}
+		\frac{\partial \bar{\bar{\mathcal{R}}}_{J_2}}{\partial a} &= -\frac{3\mu_M J_2 R^2}{4a^4\beta^3}\left(2 - 3\sin^2 i\right) \\
+		\frac{\partial \bar{\bar{\mathcal{R}}}_{J_2}}{\partial e} &= \frac{3\mu_M J_2 R^2\, e}{4a^3\beta^5}\left(2 - 3\sin^2 i\right) \\
+		\frac{\partial \bar{\bar{\mathcal{R}}}_{J_2}}{\partial i} &= -\frac{3\mu_M J_2 R^2}{2a^3\beta^3}\sin i\cos i
+	\end{aligned}
+\end{equation}
+with $\partial \bar{\bar{\mathcal{R}}}_{J_2}/\partial M = \partial \bar{\bar{\mathcal{R}}}_{J_2}/\partial \omega = \partial \bar{\bar{\mathcal{R}}}_{J_2}/\partial \Omega = 0$. Since $\dot e$ and $\dot i$ depend only on the $\omega$, $\Omega$, and $M$ partials, they are unchanged, and only $\dot\omega$, $\dot\Omega$, and $\dot M$ gain additional terms. Using $n^2 = \mu_M/a^3$, these are the first-order secular $J_2$ rates:
+\begin{equation}
+	\begin{aligned}
+		\dot\omega_{J_2} &= \frac{3}{4}\,n J_2\left(\frac{R}{a}\right)^2\frac{5\cos^2 i - 1}{\beta^4} \\
+		\dot\Omega_{J_2} &= -\frac{3}{2}\,n J_2\left(\frac{R}{a}\right)^2\frac{\cos i}{\beta^4} \\
+		\dot M_{J_2} &= \frac{3}{4}\,n J_2\left(\frac{R}{a}\right)^2\frac{3\cos^2 i - 1}{\beta^3}
+	\end{aligned}
+\end{equation}
+which are added to Eqs.~(8)--(10) of the DADM. The nondimensional form follows the same substitution as before, with $n \to \tilde n$ and $R/a$ unchanged.
+
+The resulting $J_2$-extended DADM, with rates taken with respect to nondimensional time, is therefore
+\begin{equation}
+	\begin{aligned}
+		\dot a &= 0 \\
+		\dot e &= \frac{15}{8}(1-\mu)\frac{n_E}{n}\, e\beta\sin^2 i\sin 2\omega \\
+		\dot i &= -\frac{15}{16}(1-\mu)\frac{n_E}{n}\frac{e^2}{\beta}\sin 2i\sin 2\omega \\
+		\dot \omega &= \frac{3}{16}(1-\mu)\frac{n_E}{n}\frac{1}{\beta}\Big[(3+2e^2+5\cos 2i) + 5(1-2e^2-\cos 2i)\cos 2\omega\Big] + \frac{3}{4}\frac{n}{n_E} J_2\left(\frac{R}{a}\right)^2\frac{5\cos^2 i - 1}{\beta^4} \\
+		\dot \Omega &= \frac{3}{8}(1-\mu)\frac{n_E}{n}\frac{1}{\beta}\left(5e^2\cos 2\omega - 3e^2 - 2\right)\cos i - \frac{3}{2}\frac{n}{n_E} J_2\left(\frac{R}{a}\right)^2\frac{\cos i}{\beta^4} \\
+		\dot M &= \frac{n}{n_E}\left[1 + \frac{3}{4} J_2\left(\frac{R}{a}\right)^2\frac{3\cos^2 i - 1}{\beta^3}\right]
+	\end{aligned}
+\end{equation}
+
+Since $\bar{\bar{\mathcal{R}}}_{J_2}$ depends only on $a$, $e$, and $i$, the Delaunay angles $l$ and $h$ remain cyclic, so $a$ and $C_1 = (1-e^2)\cos^2 i$ are conserved exactly as before. The Hamiltonian is also still not an explicit function of time, so it remains conserved. Factoring out the constants in the same manner as before, the second integral gains an additional term,
+\begin{equation}
+	\tilde C_2 = e^2\left(\frac{2}{5} - \sin^2 i\sin^2\omega\right) + \frac{2\varepsilon}{15}\frac{2 - 3\sin^2 i}{(1-e^2)^{3/2}}, \qquad \varepsilon = \frac{\mu_M J_2 R^2}{(1-\mu)\,n_E^2 a^5}
+\end{equation}
+The system therefore remains a single degree of freedom in $(G_D, g)$, and its phase portrait is plotted on the same $(e\cos\omega, e\sin\omega)$ axes at the same $C_1$, built by the same sweep in $e_0$. The $J_2$ term only deforms the level curves of $\tilde C_2$, so the two portraits can be compared directly.
+
+Since $\dot e$ and $\dot i$ are unchanged, the frozen orbits still require $\omega = 90^\circ$ or $270^\circ$. Substituting $\cos 2\omega = -1$ into $\dot\omega = 0$ now gives the modified frozen-orbit condition
+\begin{equation}
+	3(1-e^2) - 5\cos^2 i = \varepsilon\,\frac{5\cos^2 i - 1}{(1-e^2)^{3/2}}
+\end{equation}
+which recovers the original condition when $\varepsilon = 0$. This condition is implicit in $e$ and is solved numerically at fixed $C_1$. For $i < 63.4^\circ$, the right-hand side is positive, so the frozen eccentricity shifts below its original value. As $\varepsilon$ grows, the frozen point moves toward $e = 0$, where it vanishes when $\cos^2 i = (3+\varepsilon)/\left(5(1+\varepsilon)\right)$, which, since $\cos^2 i \to C_1$ as $e \to 0$, occurs at $\varepsilon \approx 4.5$ for the reference $C_1 \approx 0.2728$.
+
+The libration amplitude $A_L$ is defined as before. Propagating the original frozen orbit within the $J_2$-extended DADM measures how far it lies from the new frozen point, so its $A_L$ quantifies the error of neglecting the central-body $J_2$ in the design.
+
+\subsection{Modified Integrals of Motion}
+
+The integrals of motion are found in the same manner as for the original DADM. Substituting the averaged $J_2$ potential, the Hamiltonian becomes
+\begin{equation}
+	H = -\frac{\mu_M}{2a} - \frac{1}{32}(1-\mu)\,n_E^2 a^2\Big[(1+3\cos 2i)(2+3e^2) + 30e^2\sin^2 i\cos 2\omega\Big] - \frac{\mu_M J_2 R^2}{4a^3(1-e^2)^{3/2}}\left(2 - 3\sin^2 i\right)
+\end{equation}
+
+Since $\bar{\bar{\mathcal{R}}}_{J_2}$ depends only on $a$, $e$, and $i$, the Delaunay angles $l = M$ and $h = \Omega$ still do not appear in this equation, so they remain cyclic and their conjugate momenta $L_D$ and $H_D$ are conserved. Thus $a$ and $H_D$ remain integrals of motion. The Hamiltonian is also still not an explicit function of time, so it is conserved as well, giving the three integrals of motion:
+\begin{equation}
+	\begin{aligned}
+		a &= \text{const} \\
+		H_D &= \sqrt{\mu_M a(1-e^2)}\cos i = \text{const} \\
+		H &= -\frac{\mu_M}{2a} - \bar{\bar{\mathcal{R}}}_E - \bar{\bar{\mathcal{R}}}_{J_2} = \text{const}
+	\end{aligned}
+\end{equation}
+
+Since $H_D$ is unchanged, factoring out $\sqrt{\mu_M a}$ gives the same first integral, $C_1 = (1-e^2)\cos^2 i$. For $H$, the Keplerian term is again dropped and $\frac{1}{32}(1-\mu)n_E^2 a^2$ is factored out. The Earth's bracket expands as before to $12C_1 - 4 + 60C_2$, while the $J_2$ term becomes
+\begin{equation}
+	\frac{32}{(1-\mu)n_E^2 a^2}\,\bar{\bar{\mathcal{R}}}_{J_2} = 8\varepsilon\,\frac{2 - 3\sin^2 i}{(1-e^2)^{3/2}}, \qquad \varepsilon = \frac{\mu_M J_2 R^2}{(1-\mu)\,n_E^2 a^5}
+\end{equation}
+so the conserved bracket is $12C_1 - 4 + 60C_2 + 8\varepsilon(2 - 3\sin^2 i)/(1-e^2)^{3/2}$. Since $C_1$ is constant, the remaining $e$, $i$, $\omega$ dependence is factored into the modified second integral:
+\begin{equation}
+	\tilde C_2 = e^2\left(\frac{2}{5} - \sin^2 i\sin^2\omega\right) + \frac{2\varepsilon}{15}\,\frac{2 - 3\sin^2 i}{(1-e^2)^{3/2}}
+\end{equation}
+which recovers $C_2$ when $\varepsilon = 0$. The ratio $\varepsilon$ appears here naturally as the relative weight of the central-body $J_2$ against the third-body perturbation.
+
+With $a$ and $C_1$ fixed, $\tilde C_2$ is again a function of $e$ and $\omega$ alone, so the system remains a single degree of freedom in $(G_D, g)$. The phase portrait is therefore plotted on the same $(e\cos\omega, e\sin\omega)$ axes at the same $C_1$, built by the same sweep in $e_0$, with the $J_2$ term only deforming the level curves. This allows the two portraits to be compared directly.
+
+\subsection{Dependence on Orbit Size and Oblateness}
+
+Since the original DADM depends only on nondimensional quantities, its phase portrait at a given $C_1$ is identical for any central body or orbit size, with $a$ and the body setting only the rate at which trajectories are traversed. The $J_2$ extension breaks this universality through the single parameter $\varepsilon$, which combines the oblateness of the central body with the size of the orbit. From the Hill form of $\varepsilon$, the body enters only through $3J_2(R/r_H)^2$, while the orbit enters through $(r_H/a)^5$. The effect of $J_2$ is therefore far more sensitive to orbit size than to the choice of body: halving $a$ increases $\varepsilon$ by a factor of 32.
+
+To examine this dependence, the reference orbit is evaluated at several semi-major axes, holding $e$, $i$, and $\omega$ fixed so that $C_1$ is unchanged. The resulting values of $\varepsilon$ and the frozen eccentricity predicted by the modified frozen-orbit condition are summarized in the table below.
+\begin{table}[H]
+	\centering
+	\caption{Values of $\varepsilon$ and the $J_2$-modified frozen eccentricity at $C_1 \approx 0.2728$ (original frozen $e = 0.5707$).}
+	\begin{tabular}{lccc}
+		\toprule
+		System & $a$ [km] & $\varepsilon$ & Frozen $e$ \\
+		\midrule
+		Moon   & 14{,}200 & $7\times10^{-4}$ & 0.5705 \\
+		Europa & 3{,}161  & 0.025 & 0.5640 \\
+		Europa & 2{,}500  & 0.082 & 0.5503 \\
+		Europa & 2{,}000  & 0.25  & 0.516 \\
+		Europa & 1{,}765  & 0.47  & 0.480 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+The lunar case lies deep in the regime where the frozen point is effectively unchanged, while the Europa cases span a range in which the shift grows from a few thousandths to nearly 0.1 in eccentricity. In every case listed, $\varepsilon$ remains well below the value of approximately 4.5 at which the frozen point vanishes at this $C_1$, so a $J_2$-modified frozen orbit always exists and can be found from the modified condition. Whether this shift is significant is determined in the numerical results by the libration amplitude $A_L$ that the original frozen orbit acquires under the $J_2$-extended model.
+	
+\section{Numerical Results}
+\subsection{Validation of the Doubly-Averaged Model}
+\subsection{Conservation of the Integrals of Motion}
+\subsection{Phase Portraits with Lunar $J_2$}
+\subsection{Application to Europa}
+\subsection{Time Histories}
+\subsection{Summary of Results}
+	
+\section{Discussion}
+\subsection{Physical Significance of the Libration Shift}
+\subsection{Limitations}
+\subsection{Use of AI Tools}
+	
+\section{Conclusions}
+	
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+	
+\end{document}

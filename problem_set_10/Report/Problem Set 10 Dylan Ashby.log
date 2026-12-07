@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.24)  30 NOV 2026 01:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.24)  30 NOV 2026 17:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -940,55 +940,45 @@ Underfull \hbox (badness 10000) in paragraph at lines 1083--1084
 
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 1085--1086
+
+ []
+
 [38 <./b5_dangles.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 1092--1093
+Underfull \hbox (badness 10000) in paragraph at lines 1094--1095
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1094--1095
+Underfull \hbox (badness 10000) in paragraph at lines 1096--1097
 
  []
 
 Package mdframed Info: mdframed detected package amsthm 
  changed the theorem header of amsthm
-(mdframed)              on input line 1096.
-
-Underfull \hbox (badness 10000) in paragraph at lines 1097--1098
-
- []
-
+(mdframed)              on input line 1098.
 
 Underfull \hbox (badness 10000) in paragraph at lines 1099--1100
 
  []
 
-[39]
-Underfull \hbox (badness 10000) in paragraph at lines 1122--1123
+
+Underfull \hbox (badness 10000) in paragraph at lines 1101--1102
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 1124--1125
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1126--1127
-
- []
-
-[40] (./Problem Set 10 Dylan Ashby.aux)
+[39] (./Problem Set 10 Dylan Ashby.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 8653 strings out of 469263
- 143114 string characters out of 5464810
+ 8651 strings out of 469263
+ 143093 string characters out of 5464810
  780458 words of memory out of 6000000
- 37352 multiletter control sequences out of 15000+600000
+ 37350 multiletter control sequences out of 15000+600000
  638536 words of font info for 81 fonts, out of 8000000 for 9000
  56 hyphenation exceptions out of 8191
  84i,19n,93p,995b,495s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1007,10 +997,10 @@ cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on "Problem Set 10 Dylan Ashby.pdf" (41 pages, 3372037 bytes).
+Output written on "Problem Set 10 Dylan Ashby.pdf" (40 pages, 3368775 bytes).
 PDF statistics:
- 229 PDF objects out of 1000 (max. 8388607)
- 142 compressed objects within 2 object streams
+ 226 PDF objects out of 1000 (max. 8388607)
+ 140 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  51 words of extra memory for PDF output out of 10000 (max. 10000000)
 

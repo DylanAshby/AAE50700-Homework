@@ -1,0 +1,94 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Israel et~al.(2020)Israel, Mauldin, Roberts, Mitchell, Pulkkinen,
+  Cooper, Johnson, Christe, and Gramling]{israel_lunanet_2020}
+David~J. Israel, Kendall~D. Mauldin, Christopher~J. Roberts, Jason~W. Mitchell,
+  Antti~A. Pulkkinen, La~Vida~D. Cooper, Michael~A. Johnson, Steven~D. Christe,
+  and Cheryl~J. Gramling.
+\newblock {LunaNet}: a {Flexible} and {Extensible} {Lunar} {Exploration}
+  {Communications} and {Navigation} {Infrastructure}.
+\newblock In \emph{2020 {IEEE} {Aerospace} {Conference}}, pages 1--14, Big Sky,
+  MT, USA, March 2020. IEEE.
+\newblock ISBN 978-1-7281-2734-7.
+\newblock \doi{10.1109/AERO47225.2020.9172509}.
+\newblock URL \url{https://ieeexplore.ieee.org/document/9172509/}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Xiong, Sun, Chen, Xiao, Zhou, Wang, Liu,
+  Guan, Chen, Yu, Xu, Chen, and Cao]{zhang_system_2024}
+Lihua Zhang, Liang Xiong, Ji~Sun, Luojing Chen, Chuan Xiao, Wenyan Zhou, Yong
+  Wang, Wangwang Liu, Yifeng Guan, Tao Chen, Xiaochuan Yu, Jin Xu, Guohui Chen,
+  and Xiaoping Cao.
+\newblock System {Design} and {Validation} of {Queqiao}-2 {Lunar} {Relay}
+  {Communication} {Satellite}.
+\newblock \emph{Chinese Space Science and Technology}, 44\penalty0
+  (5):\penalty0 23--39, October 2024.
+\newblock ISSN 1000-758X.
+\newblock \doi{10.16708/j.cnki.1000-758X.2024.0071}.
+\newblock URL
+  \url{https://journal26.magtechjournal.com/kjkxjs/EN/10.16708/j.cnki.1000-758X.2024.0071}.
+\newblock In Chinese with English abstract.
+
+\bibitem[Longuski et~al.(2022)Longuski, Hoots, and
+  Pollock~Iv]{longuski_periodic_2022}
+James~M. Longuski, Felix~R. Hoots, and George~E. Pollock~Iv.
+\newblock Periodic {Solutions} in {Nonlinear} {Oscillations}.
+\newblock In \emph{Introduction to {Orbital} {Perturbations}}, volume~40 of
+  \emph{Space {Technology} {Library}}, pages 217--242. Springer International
+  Publishing, Cham, 2022.
+\newblock ISBN 978-3-030-89757-4 978-3-030-89758-1.
+\newblock \doi{10.1007/978-3-030-89758-1_9}.
+\newblock URL \url{https://link.springer.com/10.1007/978-3-030-89758-1_9}.
+
+\bibitem[Ely(2005)]{ely_stable_2005}
+Todd~A. Ely.
+\newblock Stable {Constellations} of {Frozen} {Elliptical} {Inclined} {Lunar}
+  {Orbits}.
+\newblock \emph{The Journal of the Astronautical Sciences}, 53\penalty0
+  (3):\penalty0 301--316, September 2005.
+\newblock ISSN 0021-9142, 2195-0571.
+\newblock \doi{10.1007/BF03546355}.
+\newblock URL \url{https://link.springer.com/10.1007/BF03546355}.
+
+\bibitem[Folta and Quinn(2006)]{folta_lunar_2006}
+David Folta and David Quinn.
+\newblock Lunar {Frozen} {Orbits}.
+\newblock In \emph{{AIAA}/{AAS} {Astrodynamics} {Specialist} {Conference} and
+  {Exhibit}}, Keystone, Colorado, August 2006. American Institute of
+  Aeronautics and Astronautics.
+\newblock ISBN 978-1-62410-048-2.
+\newblock \doi{10.2514/6.2006-6749}.
+\newblock URL \url{https://arc.aiaa.org/doi/10.2514/6.2006-6749}.
+
+\bibitem[Park et~al.(2026)Park, Howell, and Brack]{park_elliptical_2026}
+Beom Park, Kathleen~C. Howell, and Daniel Brack.
+\newblock Elliptical {Lunar} {Frozen} {Orbit} {Constellations}: {Torus}-{Based}
+  {Design} and {Analysis}, August 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.10417}.
+\newblock Version Number: 1.
+
+\bibitem[Broucke(2003)]{broucke_long-term_2003}
+Roger~A. Broucke.
+\newblock Long-{Term} {Third}-{Body} {Effects} via {Double} {Averaging}.
+\newblock \emph{Journal of Guidance, Control, and Dynamics}, 26\penalty0
+  (1):\penalty0 27--32, January 2003.
+\newblock ISSN 0731-5090, 1533-3884.
+\newblock \doi{10.2514/2.5041}.
+\newblock URL \url{https://arc.aiaa.org/doi/10.2514/2.5041}.
+
+\bibitem[Scheeres et~al.(2001)Scheeres, Guman, and
+  Villac]{scheeres_stability_2001}
+D.~J. Scheeres, M.~D. Guman, and B.~F. Villac.
+\newblock Stability {Analysis} of {Planetary} {Satellite} {Orbiters}:
+  {Application} to the {Europa} {Orbiter}.
+\newblock \emph{Journal of Guidance, Control, and Dynamics}, 24\penalty0
+  (4):\penalty0 778--787, July 2001.
+\newblock ISSN 0731-5090, 1533-3884.
+\newblock \doi{10.2514/2.4778}.
+\newblock URL \url{https://arc.aiaa.org/doi/10.2514/2.4778}.
+
+\end{thebibliography}

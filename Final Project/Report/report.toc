@@ -1,0 +1,9 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Background}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Reference Frames}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Hamiltonian Formulation}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Delaunay Variables}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Orbit Averaging}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Lagrange Planetary Equations}{6}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Integrals of Motion and Conserved Quantities}{6}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Phase Portraits}{6}{subsection.2.7}%

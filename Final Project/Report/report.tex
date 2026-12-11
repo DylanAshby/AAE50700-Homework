@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+\usepackage{amsmath, amssymb, bm}
+
+\usepackage{graphicx}
+\usepackage{caption, subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{indentfirst}
+\setlength{\parskip}{0.5\baselineskip}
+
+\usepackage{siunitx}
+
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+
+\title{Doubly-Averaged Dynamics of Elliptical Lunar Frozen Orbits\\
+	and Application to Europa Orbiters}
+\author{Dylan Ashby\\
+	School of Aeronautics and Astronautics, Purdue University\\
+	AAE 50700: Principles of Dynamics}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	
+	\begin{abstract}
+	\end{abstract}
+	
+	\newpage
+	\tableofcontents
+	\newpage
+	
+	\section{Introduction}
+	
+	Satellite constellations are becoming a key point of interest for lunar exploration and a continued presence on the Moon. As the scale and number of missions in cislunar space increase, lunar satellite networks such as NASA's LunaNet and CNSA's Queqiao relay system are already under development to provide future lunar missions with communication and navigation support~\cite{israel_lunanet_2020,zhang_system_2024}. This growing interest in Moon-orbiting satellites has increased the need for stable, long-lived orbit designs. Unlike Earth orbits, whose stable designs are built around the Earth's dominant oblateness ($J_2$)~\cite[Sec.~8.4]{longuski_periodic_2022}, lunar orbits at higher altitudes are shaped primarily by the Earth's third-body perturbation. Thus, because of the dominance of the Earth's gravity even near the Moon, stable lunar orbit design must consider the full Earth-Moon design~\cite{ely_stable_2005, folta_lunar_2006}.
+
+	One class of orbits that emerges from this full Earth-Moon view is the Elliptical Lunar Frozen Orbit (ELFO), whose stability stems from the same Earth perturbation that makes the near-circular orbits common in Earth satellite design difficult to maintain near the Moon~\cite{folta_lunar_2006, ely_stable_2005, park_elliptical_2026}. ELFOs are trajectories that stay bounded with quasi-constant eccentricity $e$, inclination $i$, and argument of periapsis $\omega$~\cite{park_elliptical_2026}. Their bounded behavior maintains an inclined, eccentric orbit whose apolune can linger over either lunar pole~\cite{ely_stable_2005}, giving consistent coverage that makes ELFOs desirable for lunar communication and navigation constellations~\cite{park_elliptical_2026}.
+	
+	The frozen trajectories are designed through a doubly-averaged model of the Earth's perturbation, whose integrals of motion reduce the dynamics to a single degree of freedom where frozen orbits appear as fixed points with constant $e$, $i$, and $\omega$~\cite{park_elliptical_2026, broucke_long-term_2003}. This model only includes the third-body perturbation and does not include zonal gravity terms like the central body's oblateness due to its relatively small contribution to acceleration at ELFO altitudes~\cite{folta_lunar_2006, ely_stable_2005}. However, for orbiters around planetary satellites such as Europa, the planetary body's $J_2$ may become non-negligible, depending on the orbiter's semi-major axis and the satellite's mean motion about its planet. When the $J_2$ effect becomes comparable to or larger than the third-body effect, it changes the range of inclinations over which near-circular orbits remain stable~\cite{scheeres_stability_2001}. By extension, $J_2$ may also shift which combinations of $e$, $i$, and $\omega$ produce frozen orbits in the doubly-averaged model.
+	
+	Likewise, to study this idea, this paper recreates the doubly-averaged model and phase portraits used to design frozen and librating orbits from Park, Howell, and Brack's \textit{Elliptical Lunar Frozen Orbit Constellations: Torus-Based Design and Analysis}~\cite{park_elliptical_2026}, and then extends the model to include central-body $J_2$ to observe its impact on where stable elliptical frozen orbits around both the Moon and Europa are found.
+	
+	\section{Background}
+	
+	The processes and analysis in this paper cover several topics for applications of Hamiltonian mechanics discussed in class. Over the course of this section, we will review the motivations and fundamentals of Hamiltonian formulation and Delaunay variables, the Lagrange planetary equations, orbit averaging, and conserved quantities which make up the foundation of the doubly-averaged model (DADM). Then we will also briefly touch on how these relate to phase portraits, which are the core of the numerical analysis this paper seeks to both recreate and utilize.
+	
+	\subsection{Reference Frames}
+	
+	When deriving equations of motion for any dynamical system, you must define a frame of reference for the physics so that the values can all be related to some physical meaning. Likewise, in studies like these that involve multiple equations for perturbing accelerations, it is important to ensure they are all considered from the same frames of reference. For this study, all equations and models are derived in an inertial frame centered on the Moon. However, there are a few orbital plots that are displayed in a Moon-centered rotating reference frame purely for comparison to the original reference paper \cite{park_elliptical_2026}, so any considerations of the rotating frame is purely to aid in understanding those few visuals.
+	
+	\textbf{Moon-Centered Earth Orbit Frame (EOF):} As mentioned, the inertial frame considered in this paper is centered on the Moon. This places the origin at the Moon's attractive center, and while it is more correct to consider the Earth and the Moon orbiting a common point between themselves, for this reference frame we consider the Earth's motion from the Moon's perspective approximated as circular motion around the Moon's center. While this seems unusual, this is actually a comparable approximation to the consideration of the Moon orbiting the Earth instead, and both have similar inaccuracies. The Earth being viewed as orbiting the Moon will serve to keep later derivations of the Earth gravity perturbing acceleration simpler.
+	
+	\textbf{Moon-Centered Rotating Frame (MRF):} The rotating frame used for a few of the plots keeps the central body and the perturbing body fixed in place, with the origin still at the central body. The reference frame then treats the $-\hat{x}$ axis as always pointing at the perturbing body, and the following DCM maps the position in the inertial frame to wherever the rotating frame would be oriented with respect to it:
+	\begin{equation}
+		\mathbf{r} = C_{\hat{z}}^{T}(t)\,\mathbf{R}, \qquad
+		C_{\hat{z}}(t) =
+		\begin{bmatrix}
+			\cos t & -\sin t & 0 \\
+			\sin t & \cos t & 0 \\
+			0 & 0 & 1
+		\end{bmatrix}.
+	\end{equation}
+	Time $t$ in this above example is non-dimensionalized, but can be redimensionalized by $\tilde{t} = t\,t^*$, where $t^* = 1/n_P$ is the characteristic time of the system and $n_P$ is the mean motion of the perturbing body, so that $t$ is simply the angle the perturbing body has swept through in its orbit.
+	
+	\subsection{Hamiltonian Formulation}
+	
+	The Hamiltonian is the central mathematical structure used in Hamiltonian mechanics. To understand it, one must first understand the concepts of generalized coordinates and the Lagrangian from Lagrangian mechanics.
+	
+	Lagrangian mechanics is based around the concept of deriving the equations of motion of a system from a single scalar function built from its energies. This function is always in terms of some set of generalized coordinates $\boldsymbol{q}$ and their first derivatives $\dot{\boldsymbol{q}}$. Generalized coordinates can effectively be anything that represents change in the system, and as long as you can find expressions for the kinetic energy $T$ and potential energy $V$ in terms of the coordinate set, you can use them to form a Lagrangian $L$:
+	\begin{equation}
+		L(\boldsymbol{q},\dot{\boldsymbol{q}}) = T(\boldsymbol{q},\dot{\boldsymbol{q}}) - V(\boldsymbol{q})
+	\end{equation}
+	Then, using Lagrange's equations, you can form a second-order system of differential equations:
+	\begin{equation}
+		\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\boldsymbol{q}}}\right) - \frac{\partial L}{\partial \boldsymbol{q}} = \boldsymbol{0}
+	\end{equation}
+	This explanation is simplifying the concept to not include non-minimal coordinate sets and non-conservative forces, but they are not concepts needed to understand how the Hamiltonian works in this study.
+	
+	So, the Hamiltonian then builds on these concepts by forming a similar construct to the Lagrangian, but instead of being a function of the generalized coordinates and their derivatives $(\boldsymbol{q},\dot{\boldsymbol{q}})$, it is instead a function of the coordinates and their conjugate momenta $(\boldsymbol{q},\boldsymbol{p})$. Starting from the Lagrangian, the Hamiltonian can be written through a Legendre transform as:
+	\begin{equation}
+		H(\boldsymbol{q},\boldsymbol{p}) = \boldsymbol{p}^{T}\dot{\boldsymbol{q}} - L(\boldsymbol{q},\dot{\boldsymbol{q}})
+	\end{equation}
+	which, for conservative systems that do not depend explicitly on time and whose kinetic energy is quadratic in $\dot{\boldsymbol{q}}$, reduces to the total energy $H = T + V$. This Hamiltonian can then be formed into equations of motion using Hamilton's canonical equations:
+	\begin{equation}
+		\dot{\boldsymbol{q}} = \frac{\partial H}{\partial \boldsymbol{p}}, \qquad
+		\dot{\boldsymbol{p}} = -\frac{\partial H}{\partial \boldsymbol{q}}
+	\end{equation}
+	or into some other system of equations by relating $(\boldsymbol{q},\boldsymbol{p})$ to another set of variables, as will be discussed with the Lagrange planetary equations.
+	
+	The Legendre transform above relies on the definition of the generalized momenta, $\boldsymbol{p} = \partial L / \partial \dot{\boldsymbol{q}}$. However, if you already have an expression of the energy in terms of $(\boldsymbol{q},\boldsymbol{p})$, this transform is not needed. In the case of this study, the system will be written in Delaunay variables, which are themselves canonical coordinate--momentum pairs, and thus can be incorporated directly into the Hamiltonian.
+	
+	\subsection{Delaunay Variables}
+	
+	\begin{itemize}
+		\item Canonical transformation
+		\item The Hamilton-Jacobi Equation
+		\item Action and Angle variables
+		\item Their connection to Delaunay
+		\item Delaunay variables retain their Keplerian definitions under perturbation; the perturbation enters only through the Hamiltonian
+	\end{itemize}
+	
+	\subsection{Orbit Averaging}
+	
+	\begin{itemize}
+		\item General concept of orbit averaging (fast variables).
+		\item Integral for $M$.
+		\item Integral for $D=\Omega-M$.
+	\end{itemize}
+	
+	\subsection{Lagrange Planetary Equations}
+	
+	\begin{itemize}
+		\item Purpose of the equations
+		\item General form of the equations
+		\item Using an averaged potential automatically derived the doubly averaged equations
+	\end{itemize}
+	
+	\subsection{Integrals of Motion and Conserved Quantities}
+	
+	\begin{itemize}
+		\item Integrals of motion
+		\item Noether's theorem
+		\item Conserved Hamiltonian
+		\item Connection to Delaunay
+	\end{itemize}
+	
+	\subsection{Phase Portraits}
+	
+	\begin{itemize}
+		\item What are phase portraits (phase space of the reduced $(G_D, g)$ pair, with $L_D$ and $H_D$ fixed)
+		\item Libration vs.\ rotation
+		\item Elliptic (stable) vs.\ hyperbolic (unstable) fixed points
+		\item Physical meaning of periodicity in the phase portrait
+		\item Frozen points
+	\end{itemize}
+	
+	\newpage
+	
+	\bibliographystyle{unsrtnat}
+	\bibliography{Final507}
+	
+\end{document}
